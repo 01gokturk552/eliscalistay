@@ -16,33 +16,27 @@ export default function HakkimizdaPage() {
             <div>
               <p className="eyebrow">KİMİZ?</p>
               <h1>
-                Sınırlar
+                Sorgulama
                 <br />
-                <span>kırılıyor.</span>
+                <span>Kültürü.</span>
               </h1>
             </div>
             <p className="page-heading-copy">
-              ELİS ÇALIŞTAY; yaratıcı düşüncelerin, ilhamın ve keşfetmenin
-              birleştiği yeni nesil bir çalıştay.
+              ELİS "SORGULAMA" Çalıştayı 2027: Dijital çağda eleştirel düşünme, medya okuryazarlığı ve etik üzerine odaklanan prestijli bir çalıştay.
             </p>
           </div>
           <div className="about-grid">
             <div className="about-copy">
-              <p>
-                ELİS ÇALIŞTAY; yaratıcı düşüncelerin, ilhamın ve keşfetmenin
-                birleştiği yeni nesil bir çalıştay.
+              <p className="eyebrow" style={{ color: "var(--accent)", marginBottom: "16px", fontSize: "14px", fontWeight: "600" }}>
+                BİR FİKİR, BİN DEĞİŞİM
               </p>
+              <h3 style={{ fontSize: "28px", marginBottom: "16px" }}>MİSYONUMUZ</h3>
               <p>
-                Farklı disiplinlerden insanları aynı masada bir araya getiriyor;
-                kısıtlamaları aşarak, birlikte yeni yollar açıyoruz.
+                ELİS Çalıştayı'nın misyonu; sorgulama kavramını çok boyutlu bir bakış açısıyla ele alarak gençlerin düşüncelerini, sorularını ve çözüm önerilerini özgürce ifade edebilecekleri üretken bir ortam oluşturmaktır. Bilimsel yaklaşımı toplumsal sorumlulukla buluşturarak katılımcıların eleştirel düşünme becerilerini geliştirmelerini, dijital çağda farkındalık kazanmalarını ve geleceğe yönelik somut katkılar sunmalarını amaçlıyoruz.
               </p>
+              <h3 style={{ fontSize: "28px", marginBottom: "16px", marginTop: "32px" }}>VİZYONUMUZ</h3>
               <p>
-                Medya, iletişim, tasarım, sanat ve teknoloji alanlarında çalışan
-                profesyonellerle iş birliği yapıyor, bilgi paylaşımını teşvik ediyoruz.
-              </p>
-              <p>
-                Katılımcılarımız için öğrenme fırsatları sunuyor, mentorluk programları
-                ve atölye çalışmalarıyla pratik deneyim kazanmalarını sağlıyoruz.
+                ELİS Çalıştayı'nın vizyonu; sorgulama kültürünü ulusal ve uluslararası düzeyde yaygınlaştıran, gençlerin fikirleriyle toplumsal dönüşüme yön verdiği prestijli bir düşünce ve gelişim platformu olmaktır. Gençlerin yalnızca bugünü anlamalarını değil, geleceği şekillendiren, özgün fikirler üreten ve kalıcı değerler ortaya koyan bireyler olarak yetişmelerine öncelik etmeyi hedefliyoruz.
               </p>
               <Link className="underlined-link" href="/basvuru">
                 Bu buluşmanın parçası ol <span aria-hidden="true">↗</span>
@@ -51,16 +45,16 @@ export default function HakkimizdaPage() {
           </div>
           <div className="about-stats" aria-label="Çalıştay başlıkları">
             <div>
+              <span className="stat-number">10</span>
+span className="stat-caption">Komisyon</span>
+            </div>
+            <div>
               <span className="stat-number">01</span>
-              <span className="stat-caption">Kırılan sınırlar</span>
+              <span className="stat-caption">Tema</span>
             </div>
             <div>
-              <span className="stat-number">02</span>
-              <span className="stat-caption">Gerçek bağlantılar</span>
-            </div>
-            <div>
-              <span className="stat-number">03</span>
-              <span className="stat-caption">Ortak bir gelecek</span>
+              <span className="stat-number">2027</span>
+              <span className="stat-caption">Yıl</span>
             </div>
             <span className="stat-aside">
               BİRLİKTE

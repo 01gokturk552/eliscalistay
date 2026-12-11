@@ -181,7 +181,7 @@ export default function PublicHome() {
         >
           <div className="section-label">
             <span>02 / KOMİSYONLAR</span>
-            <span>ETKİNLİK YÖNETİMİ</span>
+            <span>ÇALIŞTAY KOMİSYONLARI</span>
           </div>
           <div className="commissions-intro">
             <div>
@@ -219,26 +219,50 @@ export default function PublicHome() {
             </div>
             <div className="commission-card">
               <span className="card-index">03</span>
-              <h3>Teknik Komisyon</h3>
-              <p>Ses, ışık ve sahne düzenlemelerinden sorumlu teknik ekip.</p>
+              <h3>Black Mirror</h3>
+              <p>Bilim, Teknoloji Etiği ve Dijital Sosyoloji</p>
               <span className="card-link">Detaylar <span aria-hidden="true">↗</span></span>
             </div>
             <div className="commission-card">
               <span className="card-index">04</span>
-              <h3>Konaklama Komisyonu</h3>
-              <p>Katılımcı konaklaması ve lojistik koordinasyonundan sorumlu komisyon.</p>
+              <h3>Uluslararası İlişkiler</h3>
+              <p>Küresel Siyaset, Diplomasi ve Uluslararası Güvenlik</p>
               <span className="card-link">Detaylar <span aria-hidden="true">↗</span></span>
             </div>
             <div className="commission-card">
               <span className="card-index">05</span>
-              <h3>Güvenlik Komisyonu</h3>
-              <p>Etkinlik güvenliği ve acil durum yönetiminden sorumlu komisyon.</p>
+              <h3>Siyaset ve Kamu Politikaları</h3>
+              <p>Siyaset Bilimi, Kamu Yönetimi ve Yönetim Organizasyonu</p>
               <span className="card-link">Detaylar <span aria-hidden="true">↗</span></span>
             </div>
             <div className="commission-card">
               <span className="card-index">06</span>
-              <h3>Sosyal Medya Komisyonu</h3>
-              <p>Sosyal medya içerikleri ve dijital pazarlamadan sorumlu komisyon.</p>
+              <h3>Hukuk ve İnsan Hakları</h3>
+              <p>Evrensel Hukuk, Siber Hukuk ve Ceza Adaleti</p>
+              <span className="card-link">Detaylar <span aria-hidden="true">↗</span></span>
+            </div>
+            <div className="commission-card">
+              <span className="card-index">07</span>
+              <h3>Ekonomi ve Küresel Finans</h3>
+              <p>Dijital Ekonomi, Finansal Teknolojiler ve Ekonomi Politik</p>
+              <span className="card-link">Detaylar <span aria-hidden="true">↗</span></span>
+            </div>
+            <div className="commission-card">
+              <span className="card-index">08</span>
+              <h3>Toplum ve Psikoloji</h3>
+              <p>Sosyoloji, Sosyal Psikoloji ve Toplumsal Dönüşüm</p>
+              <span className="card-link">Detaylar <span aria-hidden="true">↗</span></span>
+            </div>
+            <div className="commission-card">
+              <span className="card-index">09</span>
+              <h3>Kültür ve Sanat</h3>
+              <p>Sanat Felsefesi, Dijital Kültür ve Telif Hukuku</p>
+              <span className="card-link">Detaylar <span aria-hidden="true">↗</span></span>
+            </div>
+            <div className="commission-card">
+              <span className="card-index">10</span>
+              <h3>Soğuk Savaş</h3>
+              <p>Yakın Çağ Siyasi Tarihi, İdeolojiler ve Stratejik Analiz</p>
               <span className="card-link">Detaylar <span aria-hidden="true">↗</span></span>
             </div>
           </div>
