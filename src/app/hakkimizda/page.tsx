@@ -46,7 +46,7 @@ export default function HakkimizdaPage() {
           <div className="about-stats" aria-label="Çalıştay başlıkları">
             <div>
               <span className="stat-number">10</span>
-span className="stat-caption">Komisyon</span>
+              <span className="stat-caption">Komisyon</span>
             </div>
             <div>
               <span className="stat-number">01</span>
