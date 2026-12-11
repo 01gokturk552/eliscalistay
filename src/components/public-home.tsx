@@ -101,22 +101,21 @@ export default function PublicHome() {
         >
           <div className="hero-topline">
             <span className="eyebrow">
-              <span className="live-dot" /> YARATICILIK · İLHAM · KEŞFETME
+              <span className="live-dot" /> ELİS ÇALIŞTAY 2027
             </span>
             <span className="hero-edition">
-              YENİ NESİL ÇALIŞTAY <span>№ 01</span>
+              SORGULAMA <span>TEMASI</span>
             </span>
           </div>
           <div className="hero-main home-hero-main">
             <div className="hero-copy home-hero-copy">
-              <p className="hero-kicker">FİKİRLERİN PARLADIĞI YER</p>
+              <p className="hero-kicker">BİR FİKİR, BİN DEĞİŞİM</p>
               <h1 id="hero-title">
                 ELİS
                 <br /> <span>ÇALIŞTAY</span>
               </h1>
               <p className="hero-description">
-                Sınırları kırarak, yeni yollar açarak ve birlikte yaratıcı
-                bir gelecek inşa etmek için bir araya geliyoruz.
+                Dijital çağda eleştirel düşünme, medya okuryazarlığı ve etik üzerine gençlerin sorgulama kültürünü geliştirmek için bir araya geliyoruz.
               </p>
               <div className="event-details">
                 <div className="event-detail">
@@ -186,37 +185,36 @@ export default function PublicHome() {
           </div>
           <div className="commissions-intro">
             <div>
-              <p className="eyebrow">KOMİSYONLARIMIZ</p>
+              <p className="eyebrow">ÇALIŞTAY KOMİSYONLARI</p>
               <h2 id="commissions-title">
-                Her komisyon
+                10 Komisyon,
                 <br />
-                <span>kendi alanında.</span>
+                <span>10 Farklı Perspektif.</span>
               </h2>
             </div>
             <div className="commissions-copy">
               <p>
-                ELİS ÇALIŞTAY'ın her yönünü yöneten profesyonel komisyonlarımız
-                ile tanışın.
+                Dijital çağda eleştirel düşünme, medya okuryazarlığı ve etik üzerine odaklanan 10 farklı komisyonumuz ile tanışın.
               </p>
               <a
                 className="underlined-link"
-                href="#ekip"
+                href="/komisyonlar"
               >
-                Ekip yapısını gör <span aria-hidden="true">↗</span>
+                Tüm komisyonları gör <span aria-hidden="true">↗</span>
               </a>
             </div>
           </div>
           <div className="commission-grid">
             <div className="commission-card">
               <span className="card-index">01</span>
-              <h3>Program Komisyonu</h3>
-              <p>Etkinlik programını, konuşmacıları ve atölyeleri planlayan komisyon.</p>
+              <h3>Mars 2050</h3>
+              <p>Uzay Hukuku, Fütürizm ve Gelecek Çalışmaları</p>
               <span className="card-link">Detaylar <span aria-hidden="true">↗</span></span>
             </div>
             <div className="commission-card">
               <span className="card-index">02</span>
-              <h3>İletişim Komisyonu</h3>
-              <p>Dış ilişkiler, sponsorluklar ve medya iletişiminden sorumlu komisyon.</p>
+              <h3>Matrix</h3>
+              <p>Felsefe, Epistemoloji ve Yapay Zekâ Etiği</p>
               <span className="card-link">Detaylar <span aria-hidden="true">↗</span></span>
             </div>
             <div className="commission-card">

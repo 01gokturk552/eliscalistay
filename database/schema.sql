@@ -170,12 +170,16 @@ CREATE TABLE IF NOT EXISTS commissions (
 
 INSERT INTO commissions (slug, name, description, president_name, topics, sort_order)
 VALUES
-  ('program', 'Program Komisyonu', 'Etkinlik programını, konuşmacıları ve atölyeleri planlayan komisyon.', 'Ahmet Yılmaz', '["Konuşmacı davetleri ve iletişimi", "Program akışı planlama", "Atölye oturumları tasarımı", "Zaman çizelgesi yönetimi", "Etkinlik akışı koordinasyonu"]'::jsonb, 1),
-  ('iletisim', 'İletişim Komisyonu', 'Dış ilişkiler, sponsorluklar ve medya iletişiminden sorumlu komisyon.', 'Zeynep Demir', '["Sponsor görüşmeleri", "Medya basın bülteni", "Sosyal medya yönetimi", "Basın açıklamaları", "Dış ilişkiler"]'::jsonb, 2),
-  ('teknik', 'Teknik Komisyonu', 'Ses, ışık ve sahne düzenlemelerinden sorumlu teknik ekip.', 'Mehmet Kaya', '["Ses sistemi kurulumu", "Işık tasarımı", "Sahne düzenlemeleri", "Teknik ekip koordinasyonu", "Ekipman yönetimi"]'::jsonb, 3),
-  ('konaklama', 'Konaklama Komisyonu', 'Katılımcı konaklaması ve lojistik koordinasyonundan sorumlu komisyon.', 'Ayşe Çelik', '["Konaklama yerleri tespiti", "Lojistik planlama", "Ulaşım koordinasyonu", "Konaklama yönetimi", "Katılımcı karşılanması"]'::jsonb, 4),
-  ('guvenlik', 'Güvenlik Komisyonu', 'Etkinlik güvenliği ve acil durum yönetiminden sorumlu komisyon.', 'Caner Öztürk', '["Güvenlik planlaması", "Acil durum senaryoları", "Güvenlik ekibi koordinasyonu", "Risk değerlendirmesi", "Katılımcı güvenliği"]'::jsonb, 5),
-  ('sosyal-medya', 'Sosyal Medya Komisyonu', 'Sosyal medya içerikleri ve dijital pazarlamadan sorumlu komisyon.', 'Elif Şahin', '["Sosyal medya stratejisi", "İçerik üretimi", "Dijital pazarlama", "Topluluk yönetimi", "Hashtag kampanyaları"]'::jsonb, 6)
+  ('mars-2050', 'Mars 2050 Komisyonu', 'Uzay Hukuku, Fütürizm ve Gelecek Çalışmaları', '', '["Uzay Hukuku", "Fütürizm", "Gelecek Çalışmaları", "Uzay Madenciliği", "Gezegen Kolonileşmesi"]'::jsonb, 1),
+  ('matrix', 'Matrix Komisyonu', 'Felsefe, Epistemoloji ve Yapay Zekâ Etiği', '', '["Felsefe", "Epistemoloji", "Yapay Zekâ Etiği", "Bilinç Teorisi", "Ontoloji"]'::jsonb, 2),
+  ('black-mirror', 'Black Mirror Komisyonu', 'Bilim, Teknoloji Etiği ve Dijital Sosyoloji', '', '["Bilim Etiği", "Teknoloji Etiği", "Dijital Sosyoloji", "Veri Gizliliği", "Yapay Zekâ"]'::jsonb, 3),
+  ('uluslararasi', 'Uluslararası İlişkiler ve Jeopolitik Komisyonu', 'Küresel Siyaset, Diplomasi ve Uluslararası Güvenlik', '', '["Küresel Siyaset", "Diplomasi", "Uluslararası Güvenlik", "Jeopolitik", "Bölgesel Çatışmalar"]'::jsonb, 4),
+  ('siyaset', 'Siyaset ve Kamu Politikaları Komisyonu', 'Siyaset Bilimi, Kamu Yönetimi ve Yönetim Organizasyonu', '', '["Siyaset Bilimi", "Kamu Yönetimi", "Yönetim Organizasyonu", "Seçim Sistemleri", "Kamu Politikaları"]'::jsonb, 5),
+  ('hukuk', 'Hukuk ve İnsan Hakları Komisyonu', 'Evrensel Hukuk, Siber Hukuk ve Ceza Adaleti', '', '["Evrensel Hukuk", "Siber Hukuk", "Ceza Adaleti", "İnsan Hakları", "Uluslararası Hukuk"]'::jsonb, 6),
+  ('ekonomi', 'Ekonomi ve Küresel Finans Komisyonu', 'Dijital Ekonomi, Finansal Teknolojiler ve Ekonomi Politik', '', '["Dijital Ekonomi", "Finansal Teknolojiler", "Ekonomi Politik", "Kripto Para", "Merkez Bankası"]'::jsonb, 7),
+  ('toplum', 'Toplum ve Psikoloji Komisyonu', 'Sosyoloji, Sosyal Psikoloji ve Toplumsal Dönüşüm', '', '["Sosyoloji", "Sosyal Psikoloji", "Toplumsal Dönüşüm", "Kültürel Antropoloji", "Sosyal Adalet"]'::jsonb, 8),
+  ('kultur', 'Kültür ve Sanat Komisyonu', 'Sanat Felsefesi, Dijital Kültür ve Telif Hukuku', '', '["Sanat Felsefesi", "Dijital Kültür", "Telif Hukuku", "Sanat Esinleme", "Kültürel Miras"]'::jsonb, 9),
+  ('soguk-savas', 'Soğuk Savaş Komisyonu', 'Yakın Çağ Siyasi Tarihi, İdeolojiler ve Stratejik Analiz', '', '["Yakın Çağ Siyasi Tarihi", "İdeolojiler", "Stratejik Analiz", "Soğuk Savaş", "Jeopolitik"]'::jsonb, 10)
 ON CONFLICT (slug) DO NOTHING;
 
 CREATE TABLE IF NOT EXISTS academy_presidents (
