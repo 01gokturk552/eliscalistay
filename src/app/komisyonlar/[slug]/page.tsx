@@ -82,8 +82,9 @@ const commissions: Record<string, {
   }
 };
 
-export default function CommissionPage({ params }: { params: { slug: string } }) {
-  const commission = commissions[params.slug];
+export default async function CommissionPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const commission = commissions[slug];
 
   if (!commission) {
     notFound();
