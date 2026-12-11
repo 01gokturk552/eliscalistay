@@ -230,3 +230,28 @@ export const initialPublicSiteData: PublicSiteData = {
   speakers: [],
   sponsors: [],
 };
+
+export type Commission = {
+  id: string;
+  slug: string;
+  name: string;
+  description: string;
+  presidentName: string;
+  topics: string[];
+  sortOrder: number;
+  visible: boolean;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type AcademyPresident = {
+  id: string;
+  email: string;
+  name: string;
+  commissionSlug: string | null;
+  role: "president" | "co_president";
+  allowedIps: string[];
+  lastIp: string | null;
+  lastSeenAt: string | null;
+  createdAt: string;
+};

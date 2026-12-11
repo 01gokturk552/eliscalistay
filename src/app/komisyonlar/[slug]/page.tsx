@@ -1,90 +1,37 @@
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { notFound } from "next/navigation";
+import { neon } from "@neondatabase/serverless";
+import type { Commission } from "@/lib/content-types";
 
-const commissions: Record<string, {
-  name: string;
-  description: string;
-  president: string;
-  topics: string[];
-}> = {
-  "program": {
-    name: "Program Komisyonu",
-    description: "Etkinlik programını, konuşmacıları ve atölyeleri planlayan komisyon.",
-    president: "Ahmet Yılmaz",
-    topics: [
-      "Konuşmacı davetleri ve iletişimi",
-      "Program akışı planlama",
-      "Atölye oturumları tasarımı",
-      "Zaman çizelgesi yönetimi",
-      "Etkinlik akışı koordinasyonu"
-    ]
-  },
-  "iletisim": {
-    name: "İletişim Komisyonu",
-    description: "Dış ilişkiler, sponsorluklar ve medya iletişiminden sorumlu komisyon.",
-    president: "Zeynep Demir",
-    topics: [
-      "Sponsor görüşmeleri",
-      "Medya basın bülteni",
-      "Sosyal medya yönetimi",
-      "Basın açıklamaları",
-      "Dış ilişkiler"
-    ]
-  },
-  "teknik": {
-    name: "Teknik Komisyonu",
-    description: "Ses, ışık ve sahne düzenlemelerinden sorumlu teknik ekip.",
-    president: "Mehmet Kaya",
-    topics: [
-      "Ses sistemi kurulumu",
-      "Işık tasarımı",
-      "Sahne düzenlemeleri",
-      "Teknik ekip koordinasyonu",
-      "Ekipman yönetimi"
-    ]
-  },
-  "konaklama": {
-    name: "Konaklama Komisyonu",
-    description: "Katılımcı konaklaması ve lojistik koordinasyonundan sorumlu komisyon.",
-    president: "Ayşe Çelik",
-    topics: [
-      "Konaklama yerleri tespiti",
-      "Lojistik planlama",
-      "Ulaşım koordinasyonu",
-      "Konaklama yönetimi",
-      "Katılımcı karşılanması"
-    ]
-  },
-  "guvenlik": {
-    name: "Güvenlik Komisyonu",
-    description: "Etkinlik güvenliği ve acil durum yönetiminden sorumlu komisyon.",
-    president: "Caner Öztürk",
-    topics: [
-      "Güvenlik planlaması",
-      "Acil durum senaryoları",
-      "Güvenlik ekibi koordinasyonu",
-      "Risk değerlendirmesi",
-      "Katılımcı güvenliği"
-    ]
-  },
-  "sosyal-medya": {
-    name: "Sosyal Medya Komisyonu",
-    description: "Sosyal medya içerikleri ve dijital pazarlamadan sorumlu komisyon.",
-    president: "Elif Şahin",
-    topics: [
-      "Sosyal medya stratejisi",
-      "İçerik üretimi",
-      "Dijital pazarlama",
-      "Topluluk yönetimi",
-      "Hashtag kampanyaları"
-    ]
+async function getCommission(slug: string): Promise<Commission | null> {
+  try {
+    const sql = neon(process.env.DATABASE_URL!);
+    const result = await sql`
+      SELECT
+        id,
+        slug,
+        name,
+        description,
+        president_name as "presidentName",
+        topics,
+        sort_order as "sortOrder",
+        visible,
+        created_at as "createdAt",
+        updated_at as "updatedAt"
+      FROM commissions
+      WHERE slug = ${slug} AND visible = true
+    `;
+    return result.length > 0 ? (result[0] as Commission) : null;
+  } catch (error) {
+    console.error("Error fetching commission:", error);
+    return null;
   }
-};
+}
 
 export default async function CommissionPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const commission = commissions[slug];
+  const commission = await getCommission(slug);
 
   if (!commission) {
     notFound();
@@ -117,7 +64,7 @@ export default async function CommissionPage({ params }: { params: Promise<{ slu
                 KOMİSYON BAŞKANI
               </p>
               <h3 style={{ fontSize: "24px", marginBottom: "12px" }}>
-                {commission.president}
+                {commission.presidentName}
               </h3>
               <p>
                 Komisyon başkanı olarak {commission.name}'ın tüm faaliyetlerini

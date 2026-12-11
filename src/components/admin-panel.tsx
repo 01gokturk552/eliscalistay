@@ -74,6 +74,19 @@ type MemberRecord = {
   createdAt: string;
 };
 
+type CommissionRecord = {
+  id: string;
+  slug: string;
+  name: string;
+  description: string;
+  presidentName: string;
+  topics: string[];
+  sortOrder: number;
+  visible: boolean;
+  createdAt: string;
+  updatedAt: string;
+};
+
 type ApplicationData = { total: number; items: ApplicationRecord[] };
 type PanelSection =
   | "settings"
@@ -88,7 +101,8 @@ type PanelSection =
   | "team"
   | "speakers"
   | "sponsors"
-  | "members";
+  | "members"
+  | "commissions";
 
 type PanelRole = "owner" | "admin" | "president" | "member";
 
@@ -100,6 +114,7 @@ const allSections: { id: PanelSection; label: string }[] = [
   { id: "speakers", label: "Konuşmacılar" },
   { id: "sponsors", label: "Sponsorlar" },
   { id: "members", label: "Üyeler & IP" },
+  { id: "commissions", label: "Komisyonlar" },
 ];
 
 export async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
@@ -173,7 +188,7 @@ export default function AdminPanel({
         ),
         ...moduleSections,
         ...allSections.filter((section) =>
-          ["team", "speakers", "sponsors", "members"].includes(section.id),
+          ["team", "speakers", "sponsors", "members", "commissions"].includes(section.id),
         ),
       ]
     : [
@@ -204,6 +219,7 @@ export default function AdminPanel({
   const [speakers, setSpeakers] = useState<PersonRecord[]>([]);
   const [sponsors, setSponsors] = useState<SponsorRecord[]>([]);
   const [members, setMembers] = useState<MemberRecord[]>([]);
+  const [commissions, setCommissions] = useState<CommissionRecord[]>([]);
   const [qrModal, setQrModal] = useState<{
     name: string;
     url: string;
@@ -227,6 +243,7 @@ export default function AdminPanel({
           nextSpeakers,
           nextSponsors,
           nextMembers,
+          nextCommissions,
         ] = await Promise.all([
           requestJson<SiteSettings>("/api/admin/settings"),
           requestJson<AnnouncementRecord[]>("/api/admin/announcements"),
@@ -235,6 +252,7 @@ export default function AdminPanel({
           requestJson<PersonRecord[]>("/api/admin/people?section=speaker"),
           requestJson<SponsorRecord[]>("/api/admin/sponsors"),
           requestJson<MemberRecord[]>("/api/admin/members"),
+          requestJson<CommissionRecord[]>("/api/admin/commissions"),
         ]);
         setSettings(nextSettings);
         setAnnouncements(nextAnnouncements);
@@ -243,6 +261,7 @@ export default function AdminPanel({
         setSpeakers(nextSpeakers);
         setSponsors(nextSponsors);
         setMembers(nextMembers);
+        setCommissions(nextCommissions);
         setApplicationDeadline(settings.applicationDeadline || "");
       } else {
         const [nextApplications, nextAnnouncements] = await Promise.all([
@@ -385,6 +404,9 @@ export default function AdminPanel({
     if (!window.confirm("Bu kayıt kalıcı olarak silinsin mi?")) return;
     await runAction(async () => {
       await requestJson(`/api/admin/${resource}/${id}`, { method: "DELETE" });
+      if (resource === "commissions") {
+        setCommissions(commissions.filter((c) => c.id !== id));
+      }
     }, "Kayıt silindi.");
   }
 
@@ -881,6 +903,59 @@ export default function AdminPanel({
               </div>
             </div>
           )}
+
+          {!loading && activeSection === "commissions" && canManageContent && (
+            <div className="admin-stack">
+              <form className="admin-form" onSubmit={saveCommission}>
+                <h3>Yeni komisyon</h3>
+                <label>Slug (URL için)<input name="slug" required maxLength={50} placeholder="program" /></label>
+                <label>Komisyon adı<input name="name" required maxLength={100} placeholder="Program Komisyonu" /></label>
+                <label>Açıklama<textarea name="description" required maxLength={500} placeholder="Komisyonun görevi..." /></label>
+                <label>Başkan<input name="presidentName" maxLength={100} placeholder="Başkan adı" /></label>
+                <label className="form-wide">
+                  Konular (her satıra bir konu)
+                  <textarea name="topics" rows={5} placeholder="Konuşmacı davetleri&#10;Program akışı planlama&#10;..." />
+                </label>
+                <label>Sıra numarası<input name="sortOrder" type="number" defaultValue={commissions.length + 1} /></label>
+                <label className="admin-checkbox">
+                  <input name="visible" type="checkbox" defaultChecked />
+                  Görünür
+                </label>
+                <button className="button button-dark" type="submit" disabled={saving}>Komisyon ekle <span aria-hidden="true">↗</span></button>
+              </form>
+              <div className="admin-record-list">
+                <h3>Komisyonlar ({commissions.length})</h3>
+                {commissions.length === 0 && <p>Henüz komisyon eklenmedi.</p>}
+                {commissions.map((item) => (
+                  <article className="admin-record" key={item.id}>
+                    <div className="application-record-main">
+                      <h4>{item.name}</h4>
+                      <p>{item.description}</p>
+                      <small>
+                        Slug: {item.slug}
+                        {item.presidentName ? ` · Başkan: ${item.presidentName}` : ""}
+                        {item.topics.length > 0 ? ` · ${item.topics.length} konu` : ""}
+                      </small>
+                      {item.topics.length > 0 && (
+                        <div className="application-department-answers">
+                          {item.topics.map((topic, idx) => (
+                            <div key={idx}>
+                              <dt>{idx + 1}. Konu</dt>
+                              <dd>{topic}</dd>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                    <div className="admin-record-actions">
+                      <button type="button" onClick={() => void updateCommission(item, { visible: !item.visible })}>{item.visible ? "Gizle" : "Göster"}</button>
+                      <button type="button" className="danger-link" onClick={() => void deleteRecord("commissions", item.id)}>Sil</button>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          )}
         </section>
       </div>
     </main>
@@ -902,5 +977,39 @@ export default function AdminPanel({
         body: JSON.stringify(patch),
       });
     }, "Kayıt güncellendi.");
+  }
+
+  async function updateCommission(item: CommissionRecord, patch: Partial<CommissionRecord>) {
+    await runAction(async () => {
+      await requestJson(`/api/admin/commissions/${item.id}`, {
+        method: "PATCH",
+        body: JSON.stringify(patch),
+      });
+    }, "Komisyon güncellendi.");
+  }
+
+  async function saveCommission(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const topicsText = formData.get("topics") as string;
+    const topics = topicsText ? topicsText.split("\n").filter(t => t.trim()) : [];
+
+    await runAction(async () => {
+      const newCommission = await requestJson<CommissionRecord>("/api/admin/commissions", {
+        method: "POST",
+        body: JSON.stringify({
+          slug: formData.get("slug"),
+          name: formData.get("name"),
+          description: formData.get("description"),
+          presidentName: formData.get("presidentName"),
+          topics,
+          sortOrder: Number(formData.get("sortOrder")),
+          visible: formData.get("visible") === "on",
+        }),
+      });
+      setCommissions([...commissions, newCommission]);
+      form.reset();
+    }, "Komisyon eklendi.");
   }
 }

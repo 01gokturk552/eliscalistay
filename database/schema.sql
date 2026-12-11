@@ -154,3 +154,38 @@ CREATE TABLE IF NOT EXISTS integrations (
   value jsonb NOT NULL,
   updated_at timestamptz NOT NULL DEFAULT now()
 );
+
+CREATE TABLE IF NOT EXISTS commissions (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  slug text NOT NULL UNIQUE,
+  name text NOT NULL,
+  description text NOT NULL,
+  president_name text NOT NULL DEFAULT '',
+  topics jsonb NOT NULL DEFAULT '[]'::jsonb,
+  sort_order integer NOT NULL DEFAULT 0,
+  visible boolean NOT NULL DEFAULT true,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+
+INSERT INTO commissions (slug, name, description, president_name, topics, sort_order)
+VALUES
+  ('program', 'Program Komisyonu', 'Etkinlik programını, konuşmacıları ve atölyeleri planlayan komisyon.', 'Ahmet Yılmaz', '["Konuşmacı davetleri ve iletişimi", "Program akışı planlama", "Atölye oturumları tasarımı", "Zaman çizelgesi yönetimi", "Etkinlik akışı koordinasyonu"]'::jsonb, 1),
+  ('iletisim', 'İletişim Komisyonu', 'Dış ilişkiler, sponsorluklar ve medya iletişiminden sorumlu komisyon.', 'Zeynep Demir', '["Sponsor görüşmeleri", "Medya basın bülteni", "Sosyal medya yönetimi", "Basın açıklamaları", "Dış ilişkiler"]'::jsonb, 2),
+  ('teknik', 'Teknik Komisyonu', 'Ses, ışık ve sahne düzenlemelerinden sorumlu teknik ekip.', 'Mehmet Kaya', '["Ses sistemi kurulumu", "Işık tasarımı", "Sahne düzenlemeleri", "Teknik ekip koordinasyonu", "Ekipman yönetimi"]'::jsonb, 3),
+  ('konaklama', 'Konaklama Komisyonu', 'Katılımcı konaklaması ve lojistik koordinasyonundan sorumlu komisyon.', 'Ayşe Çelik', '["Konaklama yerleri tespiti", "Lojistik planlama", "Ulaşım koordinasyonu", "Konaklama yönetimi", "Katılımcı karşılanması"]'::jsonb, 4),
+  ('guvenlik', 'Güvenlik Komisyonu', 'Etkinlik güvenliği ve acil durum yönetiminden sorumlu komisyon.', 'Caner Öztürk', '["Güvenlik planlaması", "Acil durum senaryoları", "Güvenlik ekibi koordinasyonu", "Risk değerlendirmesi", "Katılımcı güvenliği"]'::jsonb, 5),
+  ('sosyal-medya', 'Sosyal Medya Komisyonu', 'Sosyal medya içerikleri ve dijital pazarlamadan sorumlu komisyon.', 'Elif Şahin', '["Sosyal medya stratejisi", "İçerik üretimi", "Dijital pazarlama", "Topluluk yönetimi", "Hashtag kampanyaları"]'::jsonb, 6)
+ON CONFLICT (slug) DO NOTHING;
+
+CREATE TABLE IF NOT EXISTS academy_presidents (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  email text NOT NULL UNIQUE,
+  name text NOT NULL,
+  commission_slug text REFERENCES commissions(slug) ON DELETE SET NULL,
+  role text NOT NULL DEFAULT 'president' CHECK (role IN ('president', 'co_president')),
+  allowed_ips text[] NOT NULL DEFAULT '{}',
+  last_ip text,
+  last_seen_at timestamptz,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
