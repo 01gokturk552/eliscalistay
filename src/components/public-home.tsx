@@ -361,7 +361,7 @@ export default function PublicHome() {
           className="closing-cta"
           aria-labelledby="closing-title"
         >
-          <p className="eyebrow">17–18 NİSAN 2027 · BAĞCILAR</p>
+          <p className="eyebrow">YAKINDA</p>
           <h2 id="closing-title">
             Gelecek burada
             <br />
