@@ -205,66 +205,66 @@ export default function PublicHome() {
             </div>
           </div>
           <div className="commission-grid">
-            <div className="commission-card">
+            <Link className="commission-card" href="/komisyonlar/mars-2050">
               <span className="card-index">01</span>
               <h3>Mars 2050</h3>
               <p>Uzay Hukuku, Fütürizm ve Gelecek Çalışmaları</p>
               <span className="card-link">Detaylar <span aria-hidden="true">↗</span></span>
-            </div>
-            <div className="commission-card">
+            </Link>
+            <Link className="commission-card" href="/komisyonlar/matrix">
               <span className="card-index">02</span>
               <h3>Matrix</h3>
               <p>Felsefe, Epistemoloji ve Yapay Zekâ Etiği</p>
               <span className="card-link">Detaylar <span aria-hidden="true">↗</span></span>
-            </div>
-            <div className="commission-card">
+            </Link>
+            <Link className="commission-card" href="/komisyonlar/black-mirror">
               <span className="card-index">03</span>
               <h3>Black Mirror</h3>
               <p>Bilim, Teknoloji Etiği ve Dijital Sosyoloji</p>
               <span className="card-link">Detaylar <span aria-hidden="true">↗</span></span>
-            </div>
-            <div className="commission-card">
+            </Link>
+            <Link className="commission-card" href="/komisyonlar/uluslararasi">
               <span className="card-index">04</span>
               <h3>Uluslararası İlişkiler</h3>
               <p>Küresel Siyaset, Diplomasi ve Uluslararası Güvenlik</p>
               <span className="card-link">Detaylar <span aria-hidden="true">↗</span></span>
-            </div>
-            <div className="commission-card">
+            </Link>
+            <Link className="commission-card" href="/komisyonlar/siyaset">
               <span className="card-index">05</span>
               <h3>Siyaset ve Kamu Politikaları</h3>
               <p>Siyaset Bilimi, Kamu Yönetimi ve Yönetim Organizasyonu</p>
               <span className="card-link">Detaylar <span aria-hidden="true">↗</span></span>
-            </div>
-            <div className="commission-card">
+            </Link>
+            <Link className="commission-card" href="/komisyonlar/hukuk">
               <span className="card-index">06</span>
               <h3>Hukuk ve İnsan Hakları</h3>
               <p>Evrensel Hukuk, Siber Hukuk ve Ceza Adaleti</p>
               <span className="card-link">Detaylar <span aria-hidden="true">↗</span></span>
-            </div>
-            <div className="commission-card">
+            </Link>
+            <Link className="commission-card" href="/komisyonlar/ekonomi">
               <span className="card-index">07</span>
               <h3>Ekonomi ve Küresel Finans</h3>
               <p>Dijital Ekonomi, Finansal Teknolojiler ve Ekonomi Politik</p>
               <span className="card-link">Detaylar <span aria-hidden="true">↗</span></span>
-            </div>
-            <div className="commission-card">
+            </Link>
+            <Link className="commission-card" href="/komisyonlar/toplum">
               <span className="card-index">08</span>
               <h3>Toplum ve Psikoloji</h3>
               <p>Sosyoloji, Sosyal Psikoloji ve Toplumsal Dönüşüm</p>
               <span className="card-link">Detaylar <span aria-hidden="true">↗</span></span>
-            </div>
-            <div className="commission-card">
+            </Link>
+            <Link className="commission-card" href="/komisyonlar/kultur">
               <span className="card-index">09</span>
               <h3>Kültür ve Sanat</h3>
               <p>Sanat Felsefesi, Dijital Kültür ve Telif Hukuku</p>
               <span className="card-link">Detaylar <span aria-hidden="true">↗</span></span>
-            </div>
-            <div className="commission-card">
+            </Link>
+            <Link className="commission-card" href="/komisyonlar/soguk-savas">
               <span className="card-index">10</span>
               <h3>Soğuk Savaş</h3>
               <p>Yakın Çağ Siyasi Tarihi, İdeolojiler ve Stratejik Analiz</p>
               <span className="card-link">Detaylar <span aria-hidden="true">↗</span></span>
-            </div>
+            </Link>
           </div>
         </section>
 
