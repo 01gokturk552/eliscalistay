@@ -62,8 +62,8 @@ export function PersonCarousel({
         tabIndex={0}
         aria-label={
           kind === "team"
-            ? "MediaNext ekip üyeleri"
-            : "MediaNext konuşmacıları"
+            ? "ELİS ÇALIŞTAY ekip üyeleri"
+            : "ELİS ÇALIŞTAY konuşmacıları"
         }
       >
         {people.map((person, index) => (

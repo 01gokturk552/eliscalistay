@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import EkipPage from "@/components/ekip-page";
 
 export const metadata: Metadata = {
-  title: "Ekibimiz | MediaNext Zirvesi",
-  description: "MediaNext’i hayata geçiren ekibimizle tanış.",
+  title: "Ekibimiz | ELİS ÇALIŞTAY Zirvesi",
+  description: "ELİS ÇALIŞTAY’i hayata geçiren ekibimizle tanış.",
 };
 
 export default function Page() {

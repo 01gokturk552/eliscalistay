@@ -579,7 +579,7 @@ export default function AdminPanel({
 
       <div className="admin-layout">
         <aside className="admin-sidebar">
-          <p className="eyebrow">MEDIANEXT / YÖNETİM</p>
+          <p className="eyebrow">ELİS ÇALIŞTAY / YÖNETİM</p>
           <h1>Kontrol<br /><span>merkezi.</span></h1>
           <nav aria-label="Yönetim bölümleri">
             {sections.map((section) => (

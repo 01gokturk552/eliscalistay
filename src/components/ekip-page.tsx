@@ -19,7 +19,7 @@ export default function EkipPage() {
         >
           <div className="section-label">
             <span>EKİBİMİZ</span>
-            <span>MEDIANEXT’İ HAYATA GEÇİRENLER</span>
+            <span>ELİS ÇALIŞTAY’İ HAYATA GEÇİRENLER</span>
           </div>
           <div className="page-heading">
             <div>

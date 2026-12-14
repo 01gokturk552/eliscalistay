@@ -11,11 +11,11 @@ export async function generateMetadata({
 }: PageProps<"/basvuru/[departman]">): Promise<Metadata> {
   const { departman } = await params;
   if (!isApplicationDepartment(departman)) {
-    return { title: "Başvurular | MediaNext Zirvesi" };
+    return { title: "Başvurular | ELİS ÇALIŞTAY Zirvesi" };
   }
   const department = applicationDepartments[departman];
   return {
-    title: `${department.name} Başvurusu | MediaNext Zirvesi`,
+    title: `${department.name} Başvurusu | ELİS ÇALIŞTAY Zirvesi`,
     description: department.description,
   };
 }

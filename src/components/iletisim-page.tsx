@@ -18,7 +18,7 @@ export default function IletisimPage() {
         >
           <div className="section-label">
             <span>İLETİŞİM</span>
-            <span>MEDIANEXT ZİRVESİ</span>
+            <span>ELİS ÇALIŞTAY ZİRVESİ</span>
           </div>
           <div className="page-heading">
             <div>

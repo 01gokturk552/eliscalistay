@@ -1,6 +1,6 @@
-# MediaNext Zirvesi
+# ELİS ÇALIŞTAY
 
-MediaNext Zirvesi website built with Next.js, with an admin panel for event content and team applications.
+ELİS ÇALIŞTAY website built with Next.js, with an admin panel for event content and team applications.
 
 ## Local development
 
@@ -24,4 +24,4 @@ Set these variables in the local `.env.local` file and in the Vercel project env
 
 ## Instagram embeds
 
-The home page embeds three recent public MediaNext Instagram posts in the phone preview. Update the post URLs in `src/components/public-home.tsx` when the selected posts change. The profile button always links to the Instagram account. Instagram may restrict embedded posts based on its availability, privacy settings, or browser settings.
+The home page embeds three recent public ELİS ÇALIŞTAY Instagram posts in the phone preview. Update the post URLs in `src/components/public-home.tsx` when the selected posts change. The profile button always links to the Instagram account. Instagram may restrict embedded posts based on its availability, privacy settings, or browser settings.
