@@ -134,11 +134,13 @@ export default function FeedbackPage() {
                     type="button"
                     onClick={() => setRating(rating === num ? null : num)}
                     style={{
-                      padding: "8px 16px",
+                      padding: "10px 18px",
                       border: rating === num ? "2px solid var(--accent)" : "1px solid var(--line)",
                       background: rating === num ? "var(--accent)" : "transparent",
                       color: rating === num ? "black" : "white",
                       cursor: "pointer",
+                      fontWeight: "600",
+                      transition: "all 0.2s ease",
                     }}
                   >
                     {num}

@@ -112,11 +112,11 @@ export function SiteFooter() {
           height={768}
         />
       </Link>
-      <span className="footer-caption">FİKİRLERİN PARLADIĞI YER.</span>
+      <span className="footer-caption">BİR FİKİR, BİN DEĞİŞİM.</span>
       <Link className="back-top" href="/">
         BAŞA DÖN ↑
       </Link>
-      <span className="copyright">© ELİS ÇALIŞTAY</span>
+      <span className="copyright">© 2027 ELİS ÇALIŞTAY</span>
       <span className="footer-credit">
         Site tasarımı &amp; geliştirme:{" "}
         <a

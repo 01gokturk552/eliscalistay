@@ -104,7 +104,7 @@ export default function PublicHome() {
               <span className="live-dot" /> ELİS ÇALIŞTAY 2027
             </span>
             <span className="hero-edition">
-              SORGULAMA <span>TEMASI</span>
+              TEMA: <span>SORGULAMA</span>
             </span>
           </div>
           <div className="hero-main home-hero-main">
