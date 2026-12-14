@@ -87,6 +87,17 @@ type CommissionRecord = {
   updatedAt: string;
 };
 
+type FeedbackRecord = {
+  id: string;
+  name: string;
+  email: string;
+  feedbackType: string;
+  content: string;
+  rating: number | null;
+  visible: boolean;
+  createdAt: string;
+};
+
 type ApplicationData = { total: number; items: ApplicationRecord[] };
 type PanelSection =
   | "settings"
@@ -102,7 +113,8 @@ type PanelSection =
   | "speakers"
   | "sponsors"
   | "members"
-  | "commissions";
+  | "commissions"
+  | "feedback";
 
 type PanelRole = "owner" | "admin" | "president" | "member";
 
@@ -115,6 +127,7 @@ const allSections: { id: PanelSection; label: string }[] = [
   { id: "sponsors", label: "Sponsorlar" },
   { id: "members", label: "Üyeler & IP" },
   { id: "commissions", label: "Komisyonlar" },
+  { id: "feedback", label: "Feedback" },
 ];
 
 export async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
@@ -188,7 +201,7 @@ export default function AdminPanel({
         ),
         ...moduleSections,
         ...allSections.filter((section) =>
-          ["team", "speakers", "sponsors", "members", "commissions"].includes(section.id),
+          ["team", "speakers", "sponsors", "members", "commissions", "feedback"].includes(section.id),
         ),
       ]
     : [
@@ -220,6 +233,7 @@ export default function AdminPanel({
   const [sponsors, setSponsors] = useState<SponsorRecord[]>([]);
   const [members, setMembers] = useState<MemberRecord[]>([]);
   const [commissions, setCommissions] = useState<CommissionRecord[]>([]);
+  const [feedback, setFeedback] = useState<FeedbackRecord[]>([]);
   const [qrModal, setQrModal] = useState<{
     name: string;
     url: string;
@@ -244,6 +258,7 @@ export default function AdminPanel({
           nextSponsors,
           nextMembers,
           nextCommissions,
+          nextFeedback,
         ] = await Promise.all([
           requestJson<SiteSettings>("/api/admin/settings"),
           requestJson<AnnouncementRecord[]>("/api/admin/announcements"),
@@ -253,6 +268,7 @@ export default function AdminPanel({
           requestJson<SponsorRecord[]>("/api/admin/sponsors"),
           requestJson<MemberRecord[]>("/api/admin/members"),
           requestJson<CommissionRecord[]>("/api/admin/commissions"),
+          requestJson<FeedbackRecord[]>("/api/admin/feedback"),
         ]);
         setSettings(nextSettings);
         setAnnouncements(nextAnnouncements);
@@ -262,6 +278,7 @@ export default function AdminPanel({
         setSponsors(nextSponsors);
         setMembers(nextMembers);
         setCommissions(nextCommissions);
+        setFeedback(nextFeedback);
         setApplicationDeadline(settings.applicationDeadline || "");
       } else {
         const [nextApplications, nextAnnouncements] = await Promise.all([
@@ -406,6 +423,9 @@ export default function AdminPanel({
       await requestJson(`/api/admin/${resource}/${id}`, { method: "DELETE" });
       if (resource === "commissions") {
         setCommissions(commissions.filter((c) => c.id !== id));
+      }
+      if (resource === "feedback") {
+        setFeedback(feedback.filter((f) => f.id !== id));
       }
     }, "Kayıt silindi.");
   }
@@ -956,6 +976,31 @@ export default function AdminPanel({
               </div>
             </div>
           )}
+
+          {!loading && activeSection === "feedback" && canManageContent && (
+            <div className="admin-record-list">
+              <h3>Feedback ({feedback.length})</h3>
+              {feedback.length === 0 && <p>Henüz feedback yok.</p>}
+              {feedback.map((item) => (
+                <article className="admin-record" key={item.id}>
+                  <div className="application-record-main">
+                    <h4>{item.name || "İsimsiz"}</h4>
+                    <p>{item.email || "E-posta yok"}</p>
+                    <small>
+                      Tür: {item.feedbackType === "criticism" ? "Eleştiri" : item.feedbackType === "suggestion" ? "Öneri" : item.feedbackType === "idea" ? "Fikir" : "Diğer"}
+                      {item.rating ? ` · Puan: ${item.rating}/5` : ""}
+                      · {new Date(item.createdAt).toLocaleDateString("tr-TR")}
+                    </small>
+                    <p style={{ marginTop: "8px", fontSize: "14px", color: "#b7b1b2" }}>{item.content}</p>
+                  </div>
+                  <div className="admin-record-actions">
+                    <button type="button" onClick={() => void updateFeedback(item, { visible: !item.visible })}>{item.visible ? "Gizle" : "Göster"}</button>
+                    <button type="button" className="danger-link" onClick={() => void deleteRecord("feedback", item.id)}>Sil</button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
         </section>
       </div>
     </main>
@@ -986,6 +1031,15 @@ export default function AdminPanel({
         body: JSON.stringify(patch),
       });
     }, "Komisyon güncellendi.");
+  }
+
+  async function updateFeedback(item: FeedbackRecord, patch: Partial<FeedbackRecord>) {
+    await runAction(async () => {
+      await requestJson(`/api/admin/feedback/${item.id}`, {
+        method: "PATCH",
+        body: JSON.stringify(patch),
+      });
+    }, "Feedback güncellendi.");
   }
 
   async function saveCommission(event: FormEvent<HTMLFormElement>) {

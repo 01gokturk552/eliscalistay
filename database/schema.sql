@@ -193,3 +193,14 @@ CREATE TABLE IF NOT EXISTS academy_presidents (
   last_seen_at timestamptz,
   created_at timestamptz NOT NULL DEFAULT now()
 );
+
+CREATE TABLE IF NOT EXISTS feedback (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  name text NOT NULL DEFAULT '',
+  email text NOT NULL DEFAULT '',
+  feedback_type text NOT NULL CHECK (feedback_type IN ('criticism', 'suggestion', 'idea', 'other')),
+  content text NOT NULL,
+  rating integer CHECK (rating IS NULL OR (rating >= 1 AND rating <= 5)),
+  visible boolean NOT NULL DEFAULT true,
+  created_at timestamptz NOT NULL DEFAULT now()
+);

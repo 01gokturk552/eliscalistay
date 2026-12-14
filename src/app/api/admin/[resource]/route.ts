@@ -39,6 +39,7 @@ const allowedResources = new Set([
   "pr-inventory",
   "depot",
   "mail-campaigns",
+  "feedback",
 ]);
 
 function isoDate(value: unknown) {

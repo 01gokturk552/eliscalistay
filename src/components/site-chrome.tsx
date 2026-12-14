@@ -11,6 +11,7 @@ const navLinks = [
   { href: "/komisyonlar", label: "Komisyonlar" },
   { href: "/ekip", label: "Ekibimiz" },
   { href: "/basvuru", label: "Başvurular" },
+  { href: "/feedback", label: "Feedback" },
   { href: "/iletisim", label: "İletişim" },
 ];
 
