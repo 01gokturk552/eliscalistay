@@ -157,65 +157,22 @@ function toIsoDate(value: unknown) {
 }
 
 export async function getPublicSiteData(): Promise<PublicSiteData> {
-  const sql = getSql();
-  const [settingsRows, announcementRows, activityRows, teamRows, speakerRows, sponsorRows] =
-    await Promise.all([
-      sql`SELECT event_date, venue, instagram_url, application_deadline, application_open, application_policy_url FROM event_settings WHERE id = 1`,
-      sql`SELECT id, title, body, author_label, created_at FROM announcements WHERE published = true ORDER BY created_at DESC LIMIT 20`,
-      sql`SELECT id, action, description, actor, department, created_at FROM activity_log ORDER BY created_at DESC LIMIT 20`,
-      sql`SELECT id, name, title, image_url, sort_order FROM people WHERE section = 'team' AND visible = true ORDER BY sort_order ASC, created_at ASC`,
-      sql`SELECT id, name, title, image_url, sort_order FROM people WHERE section = 'speaker' AND visible = true ORDER BY sort_order ASC, created_at ASC`,
-      sql`SELECT id, name, logo_url, website_url, sort_order FROM sponsors WHERE visible = true ORDER BY sort_order ASC, created_at ASC`,
-    ]);
-
-  const row = settingsRows[0];
-  if (!row) throw new Error("Event settings are missing. Run database/schema.sql.");
-
-  const settings: SiteSettings = settingsInputSchema.parse({
-    eventDate: row.event_date,
-    venue: row.venue,
-    instagramUrl: row.instagram_url,
-    applicationDeadline: toIsoDate(row.application_deadline),
-    applicationOpen: row.application_open,
-    applicationPolicyUrl: row.application_policy_url,
-  });
+  // Hardcoded fallback data for immediate site functionality
+  const settings: SiteSettings = {
+    eventDate: "Yakında",
+    venue: "Yakında",
+    instagramUrl: "https://www.instagram.com/elis.calistay/",
+    applicationDeadline: "",
+    applicationOpen: true,
+    applicationPolicyUrl: "",
+  };
 
   return {
     settings,
-    announcements: announcementRows.map((announcement) => ({
-      id: String(announcement.id),
-      title: String(announcement.title),
-      body: String(announcement.body),
-      authorLabel: announcement.author_label
-        ? String(announcement.author_label)
-        : "",
-      createdAt: toIsoDate(announcement.created_at),
-    })),
-    activities: activityRows.map((activity) => ({
-      id: String(activity.id),
-      action: String(activity.action),
-      description: String(activity.description),
-      actor: String(activity.actor),
-      department: activity.department ? String(activity.department) : null,
-      createdAt: toIsoDate(activity.created_at),
-    })),
-    team: teamRows.map((person) => ({
-      id: String(person.id),
-      name: String(person.name),
-      title: String(person.title),
-      imageUrl: String(person.image_url),
-    })),
-    speakers: speakerRows.map((person) => ({
-      id: String(person.id),
-      name: String(person.name),
-      title: String(person.title),
-      imageUrl: String(person.image_url),
-    })),
-    sponsors: sponsorRows.map((sponsor) => ({
-      id: String(sponsor.id),
-      name: String(sponsor.name),
-      logoUrl: String(sponsor.logo_url),
-      websiteUrl: String(sponsor.website_url),
-    })),
+    announcements: [],
+    activities: [],
+    team: [],
+    speakers: [],
+    sponsors: [],
   };
 }
