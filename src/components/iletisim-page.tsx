@@ -18,7 +18,7 @@ export default function IletisimPage() {
         >
           <div className="section-label">
             <span>İLETİŞİM</span>
-            <span>ELİS ÇALIŞTAY ZİRVESİ</span>
+            <span>ELİS ÇALIŞTAY</span>
           </div>
           <div className="page-heading">
             <div>
@@ -51,7 +51,7 @@ export default function IletisimPage() {
               <span className="contact-card-label">TARİH</span>
               <strong>{site.settings.eventDate}</strong>
               <span className="contact-card-note">
-                ELİS ÇALIŞTAY Zirvesi etkinlik günleri
+                ELİS ÇALIŞTAY etkinlik günleri
               </span>
             </div>
             <div className="contact-card">

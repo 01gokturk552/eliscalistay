@@ -553,7 +553,7 @@ export default function AdminPanel({
     <main className="admin-shell">
       <header className="admin-topbar">
         <Link className="wordmark" href="/" aria-label="ELİS ÇALIŞTAY ana sayfa">
-          <Image className="brand-logo" src="/elis-calistay-logo.png" alt="ELİS ÇALIŞTAY Zirvesi" width={768} height={768} />
+          <Image className="brand-logo" src="/elis-calistay-logo.png" alt="ELİS ÇALIŞTAY" width={768} height={768} />
         </Link>
         <div className="admin-user">
           <span className="admin-role-badge">{roleLabel}</span>
@@ -637,7 +637,7 @@ export default function AdminPanel({
               onSubmit={saveSettings}
             >
               <label>
-                Zirve tarihi
+                Çalıştay tarihi
                 <input name="eventDate" required maxLength={100} defaultValue={settings.eventDate} />
               </label>
               <label>
