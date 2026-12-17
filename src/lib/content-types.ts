@@ -194,8 +194,8 @@ export const applicationDepartments: Record<ApplicationDepartmentId, Application
     description: "Komisyon tercihlerinde delege deneyimine katkı ver.",
     fields: [
       { key: "experience", label: "Deneyimleriniz nelerdir? (En az 2 adet)", type: "textarea", required: true, minLength: 10, maxLength: 1200 },
-      { key: "firstCommission", label: "1. Komisyon Tercihleriniz", type: "select", required: true, maxLength: 150, options: ["Mars 2050 Komisyonu", "Matrix Komisyonu", "Black Mirror Komisyonu", "Uluslararası İlişkiler ve Jeopolitik Komisyonu", "Siyaset ve Kamu Politikaları Komisyonu", "Hukuk ve İnsan Hakları Komisyonu", "Ekonomi ve Küresel Finans Komisyonu", "Toplum ve Psikoloji Komisyonu", "Kültür ve Sanat Komisyonu", "Soğuk Savaş Komisyonu"] },
-      { key: "secondCommission", label: "2. Komisyon Tercihleriniz", type: "select", required: true, maxLength: 150, options: ["Mars 2050 Komisyonu", "Matrix Komisyonu", "Black Mirror Komisyonu", "Uluslararası İlişkiler ve Jeopolitik Komisyonu", "Siyaset ve Kamu Politikaları Komisyonu", "Hukuk ve İnsan Hakları Komisyonu", "Ekonomi ve Küresel Finans Komisyonu", "Toplum ve Psikoloji Komisyonu", "Kültür ve Sanat Komisyonu", "Soğuk Savaş Komisyonu"] },
+      { key: "firstCommission", label: "1. Komisyon Tercihleriniz", type: "select", required: true, maxLength: 150, options: ["Mars 2050 Komisyonu", "Matrix Komisyonu", "Uluslararası İlişkiler Komisyonu", "Siyaset Komisyonu", "Hukuk ve İnsan Hakları Komisyonu", "Ekonomi Komisyonu", "Bilim ve Teknoloji Komisyonu", "Toplum ve Psikoloji Komisyonu", "Kültür ve Sanat Komisyonu"] },
+      { key: "secondCommission", label: "2. Komisyon Tercihleriniz", type: "select", required: true, maxLength: 150, options: ["Mars 2050 Komisyonu", "Matrix Komisyonu", "Uluslararası İlişkiler Komisyonu", "Siyaset Komisyonu", "Hukuk ve İnsan Hakları Komisyonu", "Ekonomi Komisyonu", "Bilim ve Teknoloji Komisyonu", "Toplum ve Psikoloji Komisyonu", "Kültür ve Sanat Komisyonu"] },
       { key: "extra", label: "Eklemek istedikleriniz?", type: "textarea", required: false, maxLength: 2000 },
     ],
   },

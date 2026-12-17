@@ -10,6 +10,18 @@ import {
 import { usePublicSiteData } from "@/components/use-public-site";
 import type { PublicSiteData } from "@/lib/content-types";
 
+const commissionHighlights = [
+  { slug: "mars-2050", name: "Mars 2050 Komisyonu", description: "Uzay, gelecek ve Mars çalışmaları" },
+  { slug: "matrix", name: "Matrix Komisyonu", description: "Felsefe, bilinç ve yapay zekâ etiği" },
+  { slug: "uluslararasi", name: "Uluslararası İlişkiler Komisyonu", description: "Küresel siyaset, diplomasi ve güvenlik" },
+  { slug: "siyaset", name: "Siyaset Komisyonu", description: "Siyaset bilimi ve kamu yönetimi" },
+  { slug: "hukuk", name: "Hukuk ve İnsan Hakları Komisyonu", description: "Hukuk, adalet ve insan hakları" },
+  { slug: "ekonomi", name: "Ekonomi Komisyonu", description: "Ekonomi, finans ve ekonomik politikalar" },
+  { slug: "black-mirror", name: "Bilim ve Teknoloji Komisyonu", description: "Bilim, teknoloji ve yenilik" },
+  { slug: "toplum", name: "Toplum ve Psikoloji Komisyonu", description: "Toplum, sosyoloji ve psikoloji" },
+  { slug: "kultur", name: "Kültür ve Sanat Komisyonu", description: "Kültür, sanat ve yaratıcı ifade" },
+];
+
 function AnnouncementsPhone({
   announcements,
   activities,
@@ -189,12 +201,12 @@ export default function PublicHome() {
               <h2 id="commissions-title">
                 10 Komisyon,
                 <br />
-                <span>10 Farklı Perspektif.</span>
+                <span>9 Farklı Perspektif.</span>
               </h2>
             </div>
             <div className="commissions-copy">
               <p>
-                Dijital çağda eleştirel düşünme, medya okuryazarlığı ve etik üzerine odaklanan 10 farklı komisyonumuz ile tanışın.
+                Farklı alanlarda çalışan 9 komisyonumuz ile tanışın.
               </p>
               <a
                 className="underlined-link"
@@ -205,66 +217,14 @@ export default function PublicHome() {
             </div>
           </div>
           <div className="commission-grid">
-            <Link className="commission-card" href="/komisyonlar/mars-2050">
-              <span className="card-index">01</span>
-              <h3>Mars 2050</h3>
-              <p>Uzay Hukuku, Fütürizm ve Gelecek Çalışmaları</p>
-              <span className="card-link">Detaylar <span aria-hidden="true">↗</span></span>
-            </Link>
-            <Link className="commission-card" href="/komisyonlar/matrix">
-              <span className="card-index">02</span>
-              <h3>Matrix</h3>
-              <p>Felsefe, Epistemoloji ve Yapay Zekâ Etiği</p>
-              <span className="card-link">Detaylar <span aria-hidden="true">↗</span></span>
-            </Link>
-            <Link className="commission-card" href="/komisyonlar/black-mirror">
-              <span className="card-index">03</span>
-              <h3>Black Mirror</h3>
-              <p>Bilim, Teknoloji Etiği ve Dijital Sosyoloji</p>
-              <span className="card-link">Detaylar <span aria-hidden="true">↗</span></span>
-            </Link>
-            <Link className="commission-card" href="/komisyonlar/uluslararasi">
-              <span className="card-index">04</span>
-              <h3>Uluslararası İlişkiler</h3>
-              <p>Küresel Siyaset, Diplomasi ve Uluslararası Güvenlik</p>
-              <span className="card-link">Detaylar <span aria-hidden="true">↗</span></span>
-            </Link>
-            <Link className="commission-card" href="/komisyonlar/siyaset">
-              <span className="card-index">05</span>
-              <h3>Siyaset ve Kamu Politikaları</h3>
-              <p>Siyaset Bilimi, Kamu Yönetimi ve Yönetim Organizasyonu</p>
-              <span className="card-link">Detaylar <span aria-hidden="true">↗</span></span>
-            </Link>
-            <Link className="commission-card" href="/komisyonlar/hukuk">
-              <span className="card-index">06</span>
-              <h3>Hukuk ve İnsan Hakları</h3>
-              <p>Evrensel Hukuk, Siber Hukuk ve Ceza Adaleti</p>
-              <span className="card-link">Detaylar <span aria-hidden="true">↗</span></span>
-            </Link>
-            <Link className="commission-card" href="/komisyonlar/ekonomi">
-              <span className="card-index">07</span>
-              <h3>Ekonomi ve Küresel Finans</h3>
-              <p>Dijital Ekonomi, Finansal Teknolojiler ve Ekonomi Politik</p>
-              <span className="card-link">Detaylar <span aria-hidden="true">↗</span></span>
-            </Link>
-            <Link className="commission-card" href="/komisyonlar/toplum">
-              <span className="card-index">08</span>
-              <h3>Toplum ve Psikoloji</h3>
-              <p>Sosyoloji, Sosyal Psikoloji ve Toplumsal Dönüşüm</p>
-              <span className="card-link">Detaylar <span aria-hidden="true">↗</span></span>
-            </Link>
-            <Link className="commission-card" href="/komisyonlar/kultur">
-              <span className="card-index">09</span>
-              <h3>Kültür ve Sanat</h3>
-              <p>Sanat Felsefesi, Dijital Kültür ve Telif Hukuku</p>
-              <span className="card-link">Detaylar <span aria-hidden="true">↗</span></span>
-            </Link>
-            <Link className="commission-card" href="/komisyonlar/soguk-savas">
-              <span className="card-index">10</span>
-              <h3>Soğuk Savaş</h3>
-              <p>Yakın Çağ Siyasi Tarihi, İdeolojiler ve Stratejik Analiz</p>
-              <span className="card-link">Detaylar <span aria-hidden="true">↗</span></span>
-            </Link>
+            {commissionHighlights.map((commission, index) => (
+              <Link className="commission-card" href={`/komisyonlar/${commission.slug}`} key={commission.slug}>
+                <span className="card-index">{String(index + 1).padStart(2, "0")}</span>
+                <h3>{commission.name}</h3>
+                <p>{commission.description}</p>
+                <span className="card-link">Detaylar <span aria-hidden="true">↗</span></span>
+              </Link>
+            ))}
           </div>
         </section>
 
