@@ -161,7 +161,7 @@ export async function getPublicSiteData(): Promise<PublicSiteData> {
   const settings: SiteSettings = {
     eventDate: "Yakında",
     venue: "Yakında",
-    instagramUrl: "https://www.instagram.com/elis.calistay/",
+    instagramUrl: "https://www.instagram.com/eliscalistay/",
     applicationDeadline: "",
     applicationOpen: true,
     applicationPolicyUrl: "",

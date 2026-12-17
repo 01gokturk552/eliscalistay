@@ -216,7 +216,7 @@ export type PublicSiteData = {
 export const defaultSiteSettings: SiteSettings = {
   eventDate: "Yakında",
   venue: "Yakında",
-  instagramUrl: "https://www.instagram.com/elis.calistay/",
+  instagramUrl: "https://www.instagram.com/eliscalistay/",
   applicationDeadline: "",
   applicationOpen: true,
   applicationPolicyUrl: "",

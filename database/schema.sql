@@ -16,7 +16,7 @@ VALUES (
   1,
   '17–18 Nisan 2027',
   'Bağcılar Belediyesi Başkanlık Salonu (Yeni Hizmet Binası)',
-  'https://www.instagram.com/elis.calistay/'
+  'https://www.instagram.com/eliscalistay/'
 )
 ON CONFLICT (id) DO NOTHING;
 

@@ -62,11 +62,11 @@ export default function AydinlatmaPage() {
               <br />
               <strong>Resmi Instagram:</strong>{" "}
               <a
-                href="https://www.instagram.com/elis.calistay/"
+                href="https://www.instagram.com/eliscalistay/"
                 target="_blank"
                 rel="noreferrer"
               >
-                @elis.calistay
+                @eliscalistay
               </a>
               <br />
               <strong>KVKK ve İletişim E-postası:</strong>{" "}
@@ -156,7 +156,7 @@ export default function AydinlatmaPage() {
                 Çalıştay çıktı ve raporlarının hazırlanması; açık rızanızın
                 bulunduğu hallerde etkinliğin tanıtımı amacıyla web sitesinde ve
                 resmi sosyal medya kanallarında (Instagram{" "}
-                <code>@elis.calistay</code> vb.) paylaşım yapılması,
+                <code>@eliscalistay</code> vb.) paylaşım yapılması,
               </li>
               <li>
                 Katılımcı ve ziyaretçi geri bildirimlerinin incelenerek
