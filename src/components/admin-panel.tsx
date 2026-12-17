@@ -130,6 +130,14 @@ const allSections: { id: PanelSection; label: string }[] = [
   { id: "feedback", label: "Feedback" },
 ];
 
+function toDatetimeLocalInput(value: string) {
+  if (!value) return "";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
 export async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
   const response = await fetch(url, {
     ...init,
@@ -279,7 +287,9 @@ export default function AdminPanel({
         setMembers(nextMembers);
         setCommissions(nextCommissions);
         setFeedback(nextFeedback);
-        setApplicationDeadline(settings.applicationDeadline || "");
+        setApplicationDeadline(
+          toDatetimeLocalInput(nextSettings.applicationDeadline),
+        );
       } else {
         const [nextApplications, nextAnnouncements] = await Promise.all([
           requestJson<ApplicationData>("/api/admin/applications"),
@@ -327,7 +337,9 @@ export default function AdminPanel({
           setSpeakers(nextSpeakers);
           setSponsors(nextSponsors);
           setMembers(nextMembers);
-          setApplicationDeadline(settings.applicationDeadline || "");
+          setApplicationDeadline(
+            toDatetimeLocalInput(nextSettings.applicationDeadline),
+          );
         } else {
           const [nextApplications, nextAnnouncements] = await Promise.all([
             requestJson<ApplicationData>("/api/admin/applications"),
@@ -619,7 +631,11 @@ export default function AdminPanel({
           {loading && <p className="admin-loading">İçerikler yükleniyor…</p>}
 
           {!loading && activeSection === "settings" && canManageContent && (
-            <form className="admin-form settings-form" onSubmit={saveSettings}>
+            <form
+              key={`${settings.eventDate}|${settings.venue}|${settings.instagramUrl}|${settings.applicationPolicyUrl}|${settings.applicationOpen}`}
+              className="admin-form settings-form"
+              onSubmit={saveSettings}
+            >
               <label>
                 Zirve tarihi
                 <input name="eventDate" required maxLength={100} defaultValue={settings.eventDate} />

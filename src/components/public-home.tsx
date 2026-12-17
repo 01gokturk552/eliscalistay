@@ -383,7 +383,9 @@ export default function PublicHome() {
           className="closing-cta"
           aria-labelledby="closing-title"
         >
-          <p className="eyebrow">YAKINDA</p>
+          <p className="eyebrow">
+            {site.settings.eventDate.toLocaleUpperCase("tr-TR")}
+          </p>
           <h2 id="closing-title">
             Gelecek burada
             <br />

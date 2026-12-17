@@ -173,17 +173,18 @@ export async function getPublicSiteData(): Promise<PublicSiteData> {
       await sql`SELECT event_date, venue, instagram_url, application_deadline, application_open, application_policy_url FROM event_settings WHERE id = 1`;
     const row = settingsRows[0];
     if (row) {
-      const parsed = settingsInputSchema.safeParse({
-        eventDate: String(row.event_date),
-        venue: String(row.venue),
-        instagramUrl: String(row.instagram_url),
+      settings = {
+        eventDate: row.event_date ? String(row.event_date) : settings.eventDate,
+        venue: row.venue ? String(row.venue) : settings.venue,
+        instagramUrl: row.instagram_url
+          ? String(row.instagram_url)
+          : settings.instagramUrl,
         applicationDeadline: toIsoDate(row.application_deadline),
         applicationOpen: Boolean(row.application_open),
-        applicationPolicyUrl: String(row.application_policy_url ?? ""),
-      });
-      if (parsed.success) {
-        settings = parsed.data;
-      }
+        applicationPolicyUrl: row.application_policy_url
+          ? String(row.application_policy_url)
+          : "",
+      };
     }
   } catch (error) {
     console.error("Failed to load event_settings from database, using fallback.", error);
