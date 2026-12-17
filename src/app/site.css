@@ -288,6 +288,9 @@ a.contact-card:hover { transform: translateY(-2px); border-color: var(--accent);
   font-size: var(--text-xs);
   line-height: var(--leading-relaxed);
 }
+.admin-form-note.is-ready {
+  color: #93d5aa;
+}
 .settings-form .button { width: fit-content; }
 .admin-record-list { display: grid; gap: 14px; }
 .admin-record-list > p { margin: 0; color: var(--muted); font-size: var(--text-sm); }

@@ -157,8 +157,8 @@ function toIsoDate(value: unknown) {
 }
 
 export async function getPublicSiteData(): Promise<PublicSiteData> {
-  // Hardcoded fallback data for immediate site functionality
-  const settings: SiteSettings = {
+  // Fallback settings if database is unavailable
+  let settings: SiteSettings = {
     eventDate: "Yakında",
     venue: "Yakında",
     instagramUrl: "https://www.instagram.com/eliscalistay/",
@@ -166,6 +166,28 @@ export async function getPublicSiteData(): Promise<PublicSiteData> {
     applicationOpen: true,
     applicationPolicyUrl: "",
   };
+
+  try {
+    const sql = getSql();
+    const settingsRows =
+      await sql`SELECT event_date, venue, instagram_url, application_deadline, application_open, application_policy_url FROM event_settings WHERE id = 1`;
+    const row = settingsRows[0];
+    if (row) {
+      const parsed = settingsInputSchema.safeParse({
+        eventDate: String(row.event_date),
+        venue: String(row.venue),
+        instagramUrl: String(row.instagram_url),
+        applicationDeadline: toIsoDate(row.application_deadline),
+        applicationOpen: Boolean(row.application_open),
+        applicationPolicyUrl: String(row.application_policy_url ?? ""),
+      });
+      if (parsed.success) {
+        settings = parsed.data;
+      }
+    }
+  } catch (error) {
+    console.error("Failed to load event_settings from database, using fallback.", error);
+  }
 
   return {
     settings,

@@ -644,8 +644,18 @@ export default function AdminPanel({
                 <input name="applicationOpen" type="checkbox" defaultChecked={settings.applicationOpen} />
                 Ekip başvuruları açık
               </label>
-              <p className="admin-form-note">
-                Aydınlatma metni bağlantısı eklenmeden başvuru formu gönderime açılmaz.
+              <p
+                className={
+                  settings.applicationPolicyUrl.trim()
+                    ? "admin-form-note is-ready"
+                    : "admin-form-note"
+                }
+              >
+                {settings.applicationPolicyUrl.trim()
+                  ? settings.applicationOpen
+                    ? "Aydınlatma metni bağlantısı eklendi; başvuru formu gönderime açık."
+                    : 'Aydınlatma metni bağlantısı eklendi; başvuruları açmak için "Ekip başvuruları açık" seçeneğini işaretleyip kaydedin.'
+                  : "Aydınlatma metni bağlantısı eklenmeden başvuru formu gönderime açılmaz."}
               </p>
               <button className="button button-dark" type="submit" disabled={saving}>
                 {saving ? "Kaydediliyor…" : "Ayarları kaydet"} <span aria-hidden="true">↗</span>
