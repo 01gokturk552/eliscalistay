@@ -116,6 +116,9 @@ export function BasvuruEkipPage() {
                 kendi sayfasından başvurunu tamamla.
               </p>
               <p className="application-private-note">
+                Formu yapay zekâ kullanmadan doldurmalısın; aksi hâlde başvurun geçersiz sayılır.
+              </p>
+              <p className="application-private-note">
                 <Link href="/basvuru">← Başka bir başvuru türü seç</Link>
               </p>
               <p className="application-private-note">

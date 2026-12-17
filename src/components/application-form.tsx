@@ -31,6 +31,8 @@ const emptyApplication = (department: ApplicationDepartmentId): ApplicationForm 
   website: "",
 });
 
+const teamDepartmentIds = ["SAHA", "FINANS", "PRESS", "PR", "AKADEMI"] as const;
+
 export function formatDeadline(value: string) {
   if (!value) return "Yakında açıklanacak";
   const date = new Date(value);
@@ -44,8 +46,8 @@ export function formatDeadline(value: string) {
 export function DepartmentPicker() {
   return (
     <div className="department-grid">
-      {applicationDepartmentIds
-        .filter((departmentId) => departmentId !== "DELEGE")
+      {teamDepartmentIds
+        .filter((departmentId) => applicationDepartmentIds.includes(departmentId))
         .map((departmentId) => {
         const department = applicationDepartments[departmentId];
         return (
@@ -84,6 +86,7 @@ export function ApplicationForm({
   const [applicationMessage, setApplicationMessage] = useState("");
   const [applicationError, setApplicationError] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [samplePhoto, setSamplePhoto] = useState<File | null>(null);
 
   const canSubmitApplication =
     !siteError &&
@@ -119,15 +122,31 @@ export function ApplicationForm({
 
   async function submitApplication(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (teamDepartmentIds.includes(application.department as (typeof teamDepartmentIds)[number]) && application.motivation.trim().split(/\s+/).filter(Boolean).length < 50) {
+      setApplicationError("Motivasyon yanıtı en az 50 kelime olmalı.");
+      return;
+    }
     setSubmitting(true);
     setApplicationError("");
     setApplicationMessage("");
 
     try {
+      let departmentAnswers = application.departmentAnswers;
+      if (application.department === "PRESS" && samplePhoto) {
+        const uploadBody = new FormData();
+        uploadBody.set("file", samplePhoto);
+        const uploadResponse = await fetch("/api/application-photo", { method: "POST", body: uploadBody });
+        const uploadResult: unknown = await uploadResponse.json();
+        if (!uploadResponse.ok || typeof uploadResult !== "object" || uploadResult === null || !("url" in uploadResult) || typeof uploadResult.url !== "string") {
+          throw new Error("Fotoğraf yüklenemedi. JPEG, PNG veya WebP dosyası seçip yeniden deneyin.");
+        }
+        departmentAnswers = { ...departmentAnswers, samplePhoto: uploadResult.url };
+      }
+
       const response = await fetch("/api/applications", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(application),
+        body: JSON.stringify({ ...application, departmentAnswers }),
       });
       const result: unknown = await response.json();
       if (!response.ok) {
@@ -142,6 +161,7 @@ export function ApplicationForm({
       }
 
       setApplication(emptyApplication(initialDepartment));
+      setSamplePhoto(null);
       setApplicationMessage("Başvurun alındı. İlgin için teşekkür ederiz.");
     } catch (error) {
       setApplicationError(
@@ -177,7 +197,7 @@ export function ApplicationForm({
         />
       </label>
       <label className="form-wide">
-        Okul / çalışma alanı
+        Hangi okulda okuyorsunuz? (Kısaltma kullanmayınız)
         <input
           required
           minLength={2}
@@ -188,10 +208,27 @@ export function ApplicationForm({
           }
         />
       </label>
+      {teamDepartmentIds.includes(application.department as (typeof teamDepartmentIds)[number]) && (
+        <>
+          <label className="form-wide">
+            Telefon numaranız nedir? (05xx xxx xx xx şeklinde yazınız)
+            <input type="tel" autoComplete="tel" required pattern="0[0-9]{3} ?[0-9]{3} ?[0-9]{2} ?[0-9]{2}" placeholder="05xx xxx xx xx" value={application.departmentAnswers.phone ?? ""} onChange={(event) => updateDepartmentAnswer("phone", event.target.value)} />
+          </label>
+          <label className="form-wide">
+            Kaçıncı sınıfsınız?
+            <select required value={application.departmentAnswers.grade ?? ""} onChange={(event) => updateDepartmentAnswer("grade", event.target.value)}>
+              <option value="">Bir seçenek seç</option>
+              {["Hazırlık", "9. Sınıf", "10. Sınıf", "11. Sınıf", "12. Sınıf"].map((grade) => <option key={grade} value={grade}>{grade}</option>)}
+            </select>
+          </label>
+        </>
+      )}
       {selectedDepartment.fields.map((field) => (
         <label className="form-wide" key={field.key}>
           {field.label}
-          {field.type === "textarea" ? (
+          {field.key === "samplePhoto" ? (
+            <input type="file" required accept="image/jpeg,image/png,image/webp" onChange={(event) => setSamplePhoto(event.target.files?.[0] ?? null)} />
+          ) : field.type === "textarea" ? (
             <textarea
               required={field.required}
               minLength={field.minLength}
@@ -234,12 +271,12 @@ export function ApplicationForm({
         </label>
       ))}
       <label className="form-wide">
-        Bu departmana neden başvuruyorsun?
+        Ekibimize katılma motivasyonunuz nedir? (En az 50 kelime)
         <textarea
           required
-          minLength={20}
           maxLength={2000}
           rows={4}
+          placeholder="Lütfen en az 50 kelimeyle yanıtlayın."
           value={application.motivation}
           onChange={(event) => updateApplication("motivation", event.target.value)}
         />

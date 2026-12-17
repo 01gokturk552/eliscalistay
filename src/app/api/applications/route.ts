@@ -61,7 +61,8 @@ export async function POST(request: Request) {
       return Response.json({ error: "Ekip başvuru süresi sona erdi." }, { status: 409 });
     }
 
-    await sql`INSERT INTO applications (full_name, email, school_or_workplace, interest_area, motivation, department, department_answers) VALUES (${application.fullName}, ${application.email}, ${application.schoolOrWorkplace}, ${application.department}, ${application.motivation}, ${application.department}, ${JSON.stringify(application.departmentAnswers)}::jsonb)`;
+    const referencePhoto = application.departmentAnswers.samplePhoto ?? null;
+    await sql`INSERT INTO applications (full_name, email, school_or_workplace, interest_area, motivation, department, department_answers, reference_photo) VALUES (${application.fullName}, ${application.email}, ${application.schoolOrWorkplace}, ${application.department}, ${application.motivation}, ${application.department}, ${JSON.stringify(application.departmentAnswers)}::jsonb, ${referencePhoto})`;
     return Response.json({ message: "Başvurunuz alındı." }, { status: 201 });
   } catch (error) {
     outcome = "error";

@@ -86,7 +86,20 @@ const baseApplicationInputSchema = z.object({
 export const applicationInputSchema = baseApplicationInputSchema.superRefine(
   (application, context) => {
     const department = applicationDepartments[application.department];
-    const allowedKeys = new Set(department.fields.map((field) => field.key));
+    const allowedKeys = new Set([...department.fields.map((field) => field.key), "phone", "grade"]);
+    const isFormTeam = ["PR", "SAHA", "FINANS", "PRESS", "AKADEMI"].includes(application.department);
+
+    if (isFormTeam) {
+      if (!/^0[0-9]{3} ?[0-9]{3} ?[0-9]{2} ?[0-9]{2}$/.test(application.departmentAnswers.phone ?? "")) {
+        context.addIssue({ code: "custom", path: ["departmentAnswers", "phone"], message: "Geçerli bir telefon numarası girin." });
+      }
+      if (!["Hazırlık", "9. Sınıf", "10. Sınıf", "11. Sınıf", "12. Sınıf"].includes(application.departmentAnswers.grade ?? "")) {
+        context.addIssue({ code: "custom", path: ["departmentAnswers", "grade"], message: "Sınıf seçin." });
+      }
+      if (application.motivation.split(/\s+/).filter(Boolean).length < 50) {
+        context.addIssue({ code: "custom", path: ["motivation"], message: "En az 50 kelime girin." });
+      }
+    }
 
     for (const field of department.fields) {
       const answer = application.departmentAnswers[field.key] ?? "";

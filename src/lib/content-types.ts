@@ -44,6 +44,8 @@ export const applicationDepartmentIds = [
   "IT",
   "FINANS",
   "IK",
+  "PRESS",
+  "AKADEMI",
   "DELEGE",
 ] as const;
 export type ApplicationDepartmentId = (typeof applicationDepartmentIds)[number];
@@ -70,21 +72,15 @@ export const applicationDepartments: Record<ApplicationDepartmentId, Application
     fields: [
       {
         key: "experience",
-        label: "İletişim, sosyal medya veya içerik üretimi deneyimini anlat",
+        label: "Deneyimleriniz nelerdir?",
         type: "textarea",
         required: true,
         minLength: 20,
         maxLength: 1200,
         placeholder: "Daha önce yaptığın işleri ve katkılarını paylaş.",
       },
-      {
-        key: "portfolioUrl",
-        label: "Portfolyo veya örnek çalışma bağlantısı (isteğe bağlı)",
-        type: "url",
-        required: false,
-        maxLength: 500,
-        placeholder: "https://...",
-      },
+      { key: "availability", label: "Verilen görevleri kaç gün içerisinde yerine getirebilirsiniz?", type: "text", required: true, minLength: 1, maxLength: 100 },
+      { key: "extra", label: "Eklemek istedikleriniz?", type: "textarea", required: false, maxLength: 2000 },
     ],
   },
   SAHA: {
@@ -92,27 +88,15 @@ export const applicationDepartments: Record<ApplicationDepartmentId, Application
     description: "Katılımcı karşılama, yönlendirme ve etkinlik akışını üstlen.",
     fields: [
       {
-        key: "preferredRole",
-        label: "Sahada hangi görevde yer almak istersin?",
-        type: "select",
-        required: true,
-        maxLength: 100,
-        options: [
-          "Katılımcı karşılama ve kayıt",
-          "Yönlendirme ve katılımcı desteği",
-          "Sahne ve konuşmacı koordinasyonu",
-          "Lojistik ve etkinlik akışı",
-        ],
-      },
-      {
         key: "experience",
-        label: "Etkinlik veya saha deneyimini ve uygunluğunu anlat",
+        label: "Deneyimleriniz nelerdir?",
         type: "textarea",
         required: true,
         minLength: 20,
         maxLength: 1200,
         placeholder: "Benzer etkinliklerdeki deneyiminden ve görev alabileceğin zamanlardan bahset.",
       },
+      { key: "extra", label: "Eklemek istedikleriniz.", type: "textarea", required: false, maxLength: 2000 },
     ],
   },
   IT: {
@@ -149,7 +133,7 @@ export const applicationDepartments: Record<ApplicationDepartmentId, Application
     fields: [
       {
         key: "experience",
-        label: "Finans, muhasebe veya bütçe deneyimini anlat",
+        label: "Deneyimleriniz nelerdir?",
         type: "textarea",
         required: true,
         minLength: 20,
@@ -157,14 +141,13 @@ export const applicationDepartments: Record<ApplicationDepartmentId, Application
         placeholder: "Daha önce yürüttüğün ilgili çalışmaları paylaş.",
       },
       {
-        key: "tools",
-        label: "Kullandığın raporlama veya bütçe araçları",
-        type: "text",
-        required: true,
-        minLength: 2,
-        maxLength: 300,
-        placeholder: "Örn. Excel, Google Sheets",
+        key: "sponsorship",
+        label: "Net olarak ayarlayabileceğiniz bir sponsorluk var mı?",
+        type: "textarea",
+        required: false,
+        maxLength: 1200,
       },
+      { key: "extra", label: "Eklemek istedikleriniz.", type: "textarea", required: false, maxLength: 2000 },
     ],
   },
   DELEGE: {
@@ -194,6 +177,26 @@ export const applicationDepartments: Record<ApplicationDepartmentId, Application
         maxLength: 1200,
         placeholder: "Yaklaşımını kısa bir örnekle anlat.",
       },
+    ],
+  },
+  PRESS: {
+    name: "Press Ekibi",
+    description: "Etkinlik fotoğrafçılığı ve görsel içerik üretiminde yer al.",
+    fields: [
+      { key: "experience", label: "Deneyimleriniz nelerdir?", type: "textarea", required: true, minLength: 20, maxLength: 1200 },
+      { key: "camera", label: "Kameranızın markası ve modeli nedir?", type: "text", required: true, maxLength: 200 },
+      { key: "samplePhoto", label: "Kameranızı kullanarak çektiğiniz örnek fotoğraf yükleyin", type: "url", required: true, maxLength: 1000 },
+      { key: "extra", label: "Eklemek istedikleriniz?", type: "textarea", required: false, maxLength: 2000 },
+    ],
+  },
+  AKADEMI: {
+    name: "Akademi Ekibi",
+    description: "Komisyon tercihlerinde delege deneyimine katkı ver.",
+    fields: [
+      { key: "experience", label: "Deneyimleriniz nelerdir? (En az 2 adet)", type: "textarea", required: true, minLength: 10, maxLength: 1200 },
+      { key: "firstCommission", label: "1. Komisyon Tercihleriniz", type: "select", required: true, maxLength: 150, options: ["Mars 2050 Komisyonu", "Matrix Komisyonu", "Black Mirror Komisyonu", "Uluslararası İlişkiler ve Jeopolitik Komisyonu", "Siyaset ve Kamu Politikaları Komisyonu", "Hukuk ve İnsan Hakları Komisyonu", "Ekonomi ve Küresel Finans Komisyonu", "Toplum ve Psikoloji Komisyonu", "Kültür ve Sanat Komisyonu", "Soğuk Savaş Komisyonu"] },
+      { key: "secondCommission", label: "2. Komisyon Tercihleriniz", type: "select", required: true, maxLength: 150, options: ["Mars 2050 Komisyonu", "Matrix Komisyonu", "Black Mirror Komisyonu", "Uluslararası İlişkiler ve Jeopolitik Komisyonu", "Siyaset ve Kamu Politikaları Komisyonu", "Hukuk ve İnsan Hakları Komisyonu", "Ekonomi ve Küresel Finans Komisyonu", "Toplum ve Psikoloji Komisyonu", "Kültür ve Sanat Komisyonu", "Soğuk Savaş Komisyonu"] },
+      { key: "extra", label: "Eklemek istedikleriniz?", type: "textarea", required: false, maxLength: 2000 },
     ],
   },
 };
