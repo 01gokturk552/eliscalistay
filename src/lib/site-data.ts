@@ -76,8 +76,8 @@ export const sponsorInputSchema = z.object({
 
 export const scheduleInputSchema = z.object({
   dayNumber: z.number().int().min(1).max(3),
-  startTime: z.string().max(5).regex(/^(?:[01]\\d|2[0-3]):[0-5]\\d$|^$/),
-  endTime: z.string().max(5).regex(/^(?:[01]\\d|2[0-3]):[0-5]\\d$|^$/),
+  startTime: z.string().max(5).regex(/^(?:[01]\d|2[0-3]):[0-5]\d$|^$/),
+  endTime: z.string().max(5).regex(/^(?:[01]\d|2[0-3]):[0-5]\d$|^$/),
   title: z.string().trim().min(2).max(160),
   category: z.enum(["opening", "conference", "committee", "meal", "break", "closing", "other"]),
   details: z.string().trim().max(1000),
