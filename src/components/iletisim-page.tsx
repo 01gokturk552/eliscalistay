@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { usePublicSiteData } from "@/components/use-public-site";
+import ContactForm from "@/components/contact-form";
 
 export default function IletisimPage() {
   const { site } = usePublicSiteData();
@@ -68,7 +69,9 @@ export default function IletisimPage() {
                 ELİS ÇALIŞTAY ekibine katılmak için başvuru sayfamızı kullan
               </span>
             </Link>
+            {site.settings.contactEmail && <a className="contact-card" href={`mailto:${site.settings.contactEmail}`}><span className="contact-card-label">E-POSTA</span><strong>{site.settings.contactEmail}</strong><span className="contact-card-note">Kurumsal iletişim ↗</span></a>}
           </div>
+          <ContactForm />
           <p className="contact-footer-note">
             İş birliği ve sponsorluk talepleri için Instagram üzerinden direct
             mesaj gönderebilir veya ekibimizin bir parçası olmak için{" "}

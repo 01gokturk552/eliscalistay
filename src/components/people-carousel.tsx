@@ -82,6 +82,7 @@ export function PersonCarousel({
             <div className="person-meta">
               <h3>{person.name}</h3>
               <span>{person.title}</span>
+              {person.bio && <p>{person.bio}</p>}
             </div>
           </article>
         ))}

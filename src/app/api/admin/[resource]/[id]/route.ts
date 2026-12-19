@@ -33,8 +33,11 @@ const patchMailCampaignSchema = mailCampaignInputSchema
   .omit({ department: true })
   .extend({ status: z.literal("cancelled").optional() });
 const patchApplicationSchema = z.object({
-  status: z.enum(["pending", "reviewing", "accepted", "rejected"]),
-});
+  status: z.enum(["pending", "reviewing", "accepted", "rejected"]).optional(),
+  paymentStatus: z.enum(["unpaid", "pending", "paid", "refunded", "not_required"]).optional(),
+  paymentReference: z.string().trim().max(160).optional(),
+}).refine((value) => Object.keys(value).length > 0);
+const legalPageSchema = z.object({ title: z.string().trim().min(3).max(160), body: z.string().trim().min(20).max(12000) });
 const photoInputSchema = z.object({
   photo: z
     .string()
@@ -103,18 +106,25 @@ export async function PATCH(request: Request, context: RouteContext) {
       }
       const parsed = patchApplicationSchema.safeParse(body);
       if (!parsed.success) return jsonError("Başvuru durumu geçersiz.", 400);
+      if ((parsed.data.paymentStatus !== undefined || parsed.data.paymentReference !== undefined) && !access.canManageContent) return jsonError("Ödeme durumunu güncelleme yetkiniz yok.", 403);
       if (!(await canAccessApplication(sql, access, id))) {
         return jsonError("Bu başvuruya erişim izniniz yok.", 403);
       }
-      const rows = await sql`UPDATE applications SET status = ${parsed.data.status} WHERE id = ${id} RETURNING id`;
+      const paymentChanged = parsed.data.paymentStatus !== undefined || parsed.data.paymentReference !== undefined;
+      const rows = await sql`UPDATE applications SET status = COALESCE(${parsed.data.status ?? null}, status), payment_status = COALESCE(${parsed.data.paymentStatus ?? null}, payment_status), payment_reference = COALESCE(${parsed.data.paymentReference ?? null}, payment_reference), payment_updated_by = CASE WHEN ${paymentChanged} THEN ${access.email} ELSE payment_updated_by END, payment_updated_at = CASE WHEN ${paymentChanged} THEN now() ELSE payment_updated_at END WHERE id = ${id} RETURNING id`;
       if (!rows.length) return jsonError("Başvuru bulunamadı.", 404);
-      await logActivity({
-        action: "Başvuru durumu değişti",
-        description: `Durum: ${parsed.data.status}`,
-        actor: access.email,
-        department: access.department,
-      });
+      if (parsed.data.status) await logActivity({ action: "Başvuru durumu değişti", description: `Durum: ${parsed.data.status}`, actor: access.email, department: access.department });
+      if (paymentChanged) await logActivity({ action: "Ödeme durumu güncellendi", description: `Ödeme durumu: ${parsed.data.paymentStatus ?? "referans güncellendi"}`, actor: access.email, department: access.department });
       return Response.json({ message: "Başvuru durumu güncellendi." });
+    }
+
+    if (resource === "legal-pages") {
+      if (!access.canManageContent) return jsonError("Bu işlem için yetkiniz yok.", 403);
+      const parsed = legalPageSchema.safeParse(body);
+      if (!parsed.success) return jsonError("Hukuki metin en az 20 karakter olmalı.", 400);
+      const rows = await sql`UPDATE legal_pages SET title = ${parsed.data.title}, body = ${parsed.data.body}, updated_at = now() WHERE slug = ${id} RETURNING slug`;
+      if (!rows.length) return jsonError("Hukuki sayfa bulunamadı.", 404);
+      return Response.json({ message: "Bilgilendirme metni güncellendi." });
     }
 
     if (resource === "announcements") {
@@ -236,7 +246,7 @@ export async function PATCH(request: Request, context: RouteContext) {
         return jsonError("Ekip/konuşmacı bilgileri geçersiz.", 400);
       }
       const person = parsed.data;
-      const rows = await sql`UPDATE people SET section = ${person.section}, name = COALESCE(${person.name ?? null}, name), title = COALESCE(${person.title ?? null}, title), image_url = COALESCE(${person.imageUrl ?? null}, image_url), sort_order = COALESCE(${person.sortOrder ?? null}, sort_order), visible = COALESCE(${person.visible ?? null}, visible) WHERE id = ${id} RETURNING id`;
+      const rows = await sql`UPDATE people SET section = ${person.section}, name = COALESCE(${person.name ?? null}, name), title = COALESCE(${person.title ?? null}, title), image_url = COALESCE(${person.imageUrl ?? null}, image_url), bio = COALESCE(${person.bio ?? null}, bio), sort_order = COALESCE(${person.sortOrder ?? null}, sort_order), visible = COALESCE(${person.visible ?? null}, visible) WHERE id = ${id} RETURNING id`;
       if (!rows.length) return jsonError("Kişi bulunamadı.", 404);
       return Response.json({ message: "Kişi bilgileri güncellendi." });
     }

@@ -138,6 +138,7 @@ export default function PublicHome() {
                   <span>LOKASYON</span>
                   <strong>{site.settings.venue}</strong>
                 </div>
+                <div className="event-detail"><span>SÜRE</span><strong>{site.settings.eventDurationDays} gün</strong></div>
               </div>
               <div className="hero-actions">
                 <Link className="button button-dark" href="/basvuru">

@@ -7,6 +7,7 @@ import Link from "next/link";
 import QRCode from "qrcode";
 import QrScanner from "@/components/qr-scanner";
 import ScheduleAdmin from "@/components/schedule-admin";
+import LegalAdmin from "@/components/legal-admin";
 import {
   DepotModule,
   MailModule,
@@ -41,6 +42,10 @@ type ApplicationRecord = {
   interestArea: string;
   motivation: string;
   status: "pending" | "reviewing" | "accepted" | "rejected";
+  paymentStatus: "unpaid" | "pending" | "paid" | "refunded" | "not_required";
+  paymentReference: string;
+  certificateNumber: string | null;
+  checkedInAt: string | null;
   hasPhoto: boolean;
   createdAt: string;
 };
@@ -50,6 +55,7 @@ type PersonRecord = {
   section: "team" | "speaker";
   name: string;
   title: string;
+  bio: string;
   imageUrl: string;
   sortOrder: number;
   visible: boolean;
@@ -116,7 +122,8 @@ type PanelSection =
   | "members"
   | "commissions"
   | "feedback"
-  | "program";
+  | "program"
+  | "legal";
 
 type PanelRole = "owner" | "admin" | "president" | "member";
 
@@ -124,6 +131,7 @@ const allSections: { id: PanelSection; label: string }[] = [
   { id: "settings", label: "Etkinlik ayarları" },
   { id: "announcements", label: "Duyurular" },
   { id: "program", label: "Etkinlik programı" },
+  { id: "legal", label: "Hukuki metin taslakları" },
   { id: "applications", label: "Ekip başvuruları" },
   { id: "team", label: "Ekibimiz" },
   { id: "speakers", label: "Konuşmacılar" },
@@ -212,7 +220,7 @@ export default function AdminPanel({
         ),
         ...moduleSections,
         ...allSections.filter((section) =>
-          ["team", "speakers", "sponsors", "members", "commissions", "feedback"].includes(section.id),
+          ["team", "speakers", "sponsors", "members", "commissions", "feedback", "legal"].includes(section.id),
         ),
       ]
     : [
@@ -245,6 +253,8 @@ export default function AdminPanel({
   const [members, setMembers] = useState<MemberRecord[]>([]);
   const [commissions, setCommissions] = useState<CommissionRecord[]>([]);
   const [feedback, setFeedback] = useState<FeedbackRecord[]>([]);
+  const [certificateLinks, setCertificateLinks] = useState<Record<string, string>>({});
+  const [paymentReferences, setPaymentReferences] = useState<Record<string, string>>({});
   const [qrModal, setQrModal] = useState<{
     name: string;
     url: string;
@@ -462,6 +472,14 @@ export default function AdminPanel({
     }, "Başvuru durumu güncellendi.");
   }
 
+  async function updatePaymentStatus(id: string, paymentStatus: ApplicationRecord["paymentStatus"], paymentReference: string) {
+    await runAction(async () => { await requestJson(`/api/admin/applications/${id}`, { method: "PATCH", body: JSON.stringify({ paymentStatus, paymentReference }) }); }, "Ödeme durumu kaydedildi.");
+  }
+
+  async function issueCertificate(id: string) {
+    await runAction(async () => { const result = await requestJson<{certificateNumber:string}>(`/api/admin/applications/${id}/certificate`, { method: "POST" }); setCertificateLinks(current => ({ ...current, [id]: result.certificateNumber })); }, "Sertifika düzenlendi.");
+  }
+
   async function showApplicationQr(item: ApplicationRecord) {
     const url = `${window.location.origin}/kapi/${item.id}`;
     try {
@@ -487,6 +505,7 @@ export default function AdminPanel({
       section,
       name: String(values.get("name") ?? ""),
       title: String(values.get("title") ?? ""),
+      bio: String(values.get("bio") ?? ""),
       imageUrl: String(values.get("imageUrl") ?? ""),
       sortOrder: Number(values.get("sortOrder") ?? 0),
       visible: values.get("visible") === "on",
@@ -726,6 +745,7 @@ export default function AdminPanel({
           )}
 
           {!loading && activeSection === "program" && canManageContent && <ScheduleAdmin />}
+          {!loading && activeSection === "legal" && canManageContent && <LegalAdmin />}
 
           {!loading && activeSection === "pr-videos" && <PrVideosModule />}
 
@@ -833,6 +853,7 @@ export default function AdminPanel({
                       <Link className="admin-record-action-btn" href={`/kapi/${item.id}`}>
                         Doğrula ↗
                       </Link>
+                      {canManageContent && item.status === "accepted" && <>{item.certificateNumber || certificateLinks[item.id] ? <Link className="admin-record-action-btn" href={`/sertifika/${item.certificateNumber || certificateLinks[item.id]}`}>Sertifikayı aç ↗</Link> : <button type="button" className="admin-record-action-btn" disabled={!item.checkedInAt} onClick={() => void issueCertificate(item.id)}>{item.checkedInAt ? "Sertifika düzenle" : "Giriş sonrası sertifika"}</button>}</>}
                       {canReviewApplications || canManageContent ? (
                         <label className="application-status">
                           Durum
@@ -848,6 +869,7 @@ export default function AdminPanel({
                           {item.status === "pending" ? "Yeni" : item.status === "reviewing" ? "İnceleniyor" : item.status === "accepted" ? "Kabul" : "Olumsuz"}
                         </span>
                       )}
+                      {canManageContent && <><label className="application-status">Ödeme durumu<select value={item.paymentStatus} onChange={(event) => void updatePaymentStatus(item.id, event.target.value as ApplicationRecord["paymentStatus"], paymentReferences[item.id] ?? item.paymentReference)}><option value="unpaid">Ödenmedi</option><option value="pending">Kontrol edilecek</option><option value="paid">Ödeme doğrulandı</option><option value="refunded">İade edildi</option><option value="not_required">Ücret alınmayacak</option></select></label><label className="application-status">Ödeme referansı<input value={paymentReferences[item.id] ?? item.paymentReference} maxLength={160} onChange={event => setPaymentReferences(current=>({...current,[item.id]:event.target.value}))}/><button type="button" onClick={()=>void updatePaymentStatus(item.id,item.paymentStatus,paymentReferences[item.id]??item.paymentReference)}>Referansı kaydet</button></label></>}
                     </div>
                   </article>
                   );
@@ -862,6 +884,7 @@ export default function AdminPanel({
                 <h3>{recordSection === "team" ? "Yeni ekip üyesi" : "Yeni konuşmacı"}</h3>
                 <label>Ad soyad<input name="name" required minLength={2} maxLength={100} /></label>
                 <label>Ünvan / görev<input name="title" required minLength={2} maxLength={120} /></label>
+                <label>Kısa biyografi<textarea name="bio" maxLength={1000} rows={3} /></label>
                 <label>Görsel URL<input name="imageUrl" type="url" placeholder="https://..." /></label>
                 <label>Sıra<input name="sortOrder" type="number" min={0} max={1000} defaultValue={records.length} /></label>
                 <label className="admin-checkbox"><input name="visible" type="checkbox" defaultChecked /> Sitede görünür</label>
@@ -872,7 +895,9 @@ export default function AdminPanel({
                 {records.length === 0 && <p>Henüz kayıt eklenmedi.</p>}
                 {records.map((item) => (
                   <article className="admin-record" key={item.id}>
-                    <div><h4>{item.name}</h4><p>{item.title}</p><small>{item.imageUrl || "Görsel yok"}</small></div>
+                    <div><h4>{item.name}</h4><p>{item.title}</p>{item.bio && <p>{item.bio}</p>}<small>{item.imageUrl || "Görsel yok"}</small>
+                      <details><summary>Düzenle</summary><form className="admin-form" onSubmit={(event) => { event.preventDefault(); const data = new FormData(event.currentTarget); void updatePerson(item, { name: String(data.get("name")), title: String(data.get("title")), bio: String(data.get("bio")), imageUrl: String(data.get("imageUrl")) }); }}><label>Ad soyad<input name="name" defaultValue={item.name} required maxLength={100}/></label><label>Görev<input name="title" defaultValue={item.title} required maxLength={120}/></label><label>Biyografi<textarea name="bio" defaultValue={item.bio} maxLength={1000}/></label><label>Görsel URL<input name="imageUrl" defaultValue={item.imageUrl} type="url"/></label><button className="button button-dark">Kaydet</button></form></details>
+                    </div>
                     <div className="admin-record-actions">
                       <button type="button" onClick={() => void updatePerson(item, { visible: !item.visible })}>{item.visible ? "Gizle" : "Göster"}</button>
                       <button type="button" className="danger-link" onClick={() => void deleteRecord("people", item.id)}>Sil</button>
@@ -1034,7 +1059,7 @@ export default function AdminPanel({
                     <h4>{item.name || "İsimsiz"}</h4>
                     <p>{item.email || "E-posta yok"}</p>
                     <small>
-                      Tür: {item.feedbackType === "criticism" ? "Eleştiri" : item.feedbackType === "suggestion" ? "Öneri" : item.feedbackType === "idea" ? "Fikir" : "Diğer"}
+                      Tür: {item.feedbackType === "criticism" ? "Eleştiri" : item.feedbackType === "suggestion" ? "Öneri" : item.feedbackType === "idea" ? "Fikir" : item.feedbackType === "partnership" ? "İş birliği" : item.feedbackType === "contact" ? "İletişim" : "Diğer"}
                       {item.rating ? ` · Puan: ${item.rating}/5` : ""}
                       · {new Date(item.createdAt).toLocaleDateString("tr-TR")}
                     </small>

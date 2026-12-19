@@ -60,6 +60,7 @@ export const personInputSchema = z.object({
   section: z.enum(["team", "speaker"]),
   name: z.string().trim().min(2).max(100),
   title: z.string().trim().min(2).max(120),
+  bio: z.string().trim().max(1000).default(""),
   imageUrl: safeImageUrl,
   sortOrder: z.number().int().min(0).max(1000),
   visible: z.boolean(),

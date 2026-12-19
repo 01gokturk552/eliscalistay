@@ -225,8 +225,22 @@ h1, h2, h3, p { margin-top: 0; }
 .faq-list { display: grid; gap: 12px; margin: 30px 0; }
 .faq-list summary { cursor: pointer; font-weight: 700; }
 .faq-list p { color: var(--muted); line-height: 1.7; }
+.certificate { min-height: 420px; margin: 32px 0; padding: 64px 32px; border: 5px double var(--accent); text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+.certificate h1 { font-size: clamp(32px, 5vw, 56px); }
+.certificate h2 { font-size: clamp(26px, 4vw, 40px); }
+.certificate p, .certificate h1, .certificate h2 { margin: 0; }
+.certificate small { display: block; color: var(--muted); }
+.participant-badge-page { min-height: 100vh; display: grid; place-items: center; padding: 24px; color: #111; background: #eee; }
+.participant-badge { width: min(100%, 480px); display: grid; justify-items: center; gap: 14px; padding: 40px 28px; border: 2px solid #111; background: #fff; text-align: center; }
+.participant-badge h1, .participant-badge p { margin: 0; }
+.participant-badge small { color: #555; }
+.participant-qr { display: grid; justify-items: center; margin-top: 18px; padding: 14px; background: #fff; }
+.participant-qr img { max-width: 220px; height: auto; }
+.participant-qr p { margin: 8px 0 0; }
 @media print { .site-header, .site-footer, .print-button, .section-label { display: none !important; } body, .program-page { color: #111 !important; background: #fff !important; } .program-item, .program-day { border-color: #bbb !important; break-inside: avoid; } }
+@media print { .certificate { color: #111; border-color: #8a6420; min-height: 80vh; break-inside: avoid; } }
 @media (max-width: 700px) { .program-item { grid-template-columns: 1fr; gap: 7px; } .info-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
 .hero-art { width: 100%; max-width: 520px; aspect-ratio: 1; justify-self: end; overflow: hidden; background: #000; }
 .hero-logo { display: block; width: 100%; height: 100%; object-fit: contain; }
 .hero-footer { min-height: 88px; border-top: 1px solid var(--line); }

@@ -18,6 +18,13 @@ function extractApplicationId(value: string) {
   return match ? match[1] : null;
 }
 
+function scannedRoute(value: string) {
+  const match = value.match(/(?:https?:\/\/[^/]+)?(\/katilimci\/[a-f0-9]{64})\/?$/i);
+  if (match) return match[1];
+  const id = extractApplicationId(value);
+  return id ? `/kapi/${id}` : null;
+}
+
 export default function QrScanner() {
   const router = useRouter();
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -55,9 +62,9 @@ export default function QrScanner() {
           try {
             const codes = await detector.detect(videoRef.current);
             const raw = codes[0]?.rawValue;
-            const id = raw ? extractApplicationId(raw) : null;
-            if (id) {
-              router.push(`/kapi/${id}`);
+            const target = raw ? scannedRoute(raw) : null;
+            if (target) {
+              router.push(target);
               return;
             }
           } catch {
@@ -90,8 +97,8 @@ export default function QrScanner() {
         className="admin-form"
         onSubmit={(event) => {
           event.preventDefault();
-          const id = extractApplicationId(manualId) ?? manualId.trim();
-          if (id) router.push(`/kapi/${id}`);
+          const target = scannedRoute(manualId) ?? (extractApplicationId(manualId) ? `/kapi/${extractApplicationId(manualId)}` : null);
+          if (target) router.push(target);
         }}
       >
         <h3>Manuel giriş</h3>

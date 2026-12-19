@@ -14,7 +14,7 @@ CREATE TABLE IF NOT EXISTS event_settings (
 INSERT INTO event_settings (id, event_date, venue, instagram_url)
 VALUES (
   1,
-  '17–18 Nisan 2027',
+  '23–25 Haziran 2027',
   'Bağcılar Belediyesi Başkanlık Salonu (Yeni Hizmet Binası)',
   'https://www.instagram.com/eliscalistay/'
 )

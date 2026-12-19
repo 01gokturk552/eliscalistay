@@ -42,6 +42,7 @@ const allowedResources = new Set([
   "mail-campaigns",
   "feedback",
   "schedule",
+  "legal-pages",
 ]);
 
 function isoDate(value: unknown) {
@@ -103,6 +104,11 @@ export async function GET(request: Request, context: RouteContext) {
     waitUntil(processDueJobs().catch(() => {}));
 
     const sql = getSql();
+    if (resource === "legal-pages") {
+      if (!access.canManageContent) return jsonError("Bu bölüme erişim izniniz yok.", 403);
+      const rows = await sql`SELECT slug, title, body, updated_at FROM legal_pages ORDER BY title`;
+      return Response.json(rows.map(row => ({ slug: String(row.slug), title: String(row.title), body: String(row.body), updatedAt: isoDate(row.updated_at) })));
+    }
     if (resource === "members") {
       if (!access.canManageContent) {
         return jsonError("Bu bölüme erişim izniniz yok.", 403);
@@ -186,8 +192,8 @@ export async function GET(request: Request, context: RouteContext) {
           : null;
       const [rows, countRows] = await Promise.all([
         scopedDepartment
-          ? sql`SELECT id, full_name, email, school_or_workplace, interest_area, motivation, department, department_answers, status, reference_photo, created_at FROM applications WHERE department = ${scopedDepartment} ORDER BY created_at DESC`
-          : sql`SELECT id, full_name, email, school_or_workplace, interest_area, motivation, department, department_answers, status, reference_photo, created_at FROM applications ORDER BY created_at DESC`,
+          ? sql`SELECT id, full_name, email, school_or_workplace, interest_area, motivation, department, department_answers, status, payment_status, payment_reference, certificate_number, checked_in_at, reference_photo, created_at FROM applications WHERE department = ${scopedDepartment} ORDER BY created_at DESC`
+          : sql`SELECT id, full_name, email, school_or_workplace, interest_area, motivation, department, department_answers, status, payment_status, payment_reference, certificate_number, checked_in_at, reference_photo, created_at FROM applications ORDER BY created_at DESC`,
         scopedDepartment
           ? sql`SELECT count(*)::int AS total FROM applications WHERE department = ${scopedDepartment}`
           : sql`SELECT count(*)::int AS total FROM applications`,
@@ -204,6 +210,10 @@ export async function GET(request: Request, context: RouteContext) {
           interestArea: String(row.interest_area),
           motivation: String(row.motivation),
           status: String(row.status),
+          paymentStatus: String(row.payment_status ?? "unpaid"),
+          paymentReference: String(row.payment_reference ?? ""),
+          certificateNumber: row.certificate_number ? String(row.certificate_number) : null,
+          checkedInAt: row.checked_in_at ? isoDate(row.checked_in_at) : null,
           hasPhoto: Boolean(row.reference_photo),
           createdAt: isoDate(row.created_at),
         })),
@@ -294,7 +304,7 @@ export async function GET(request: Request, context: RouteContext) {
       if (section !== "team" && section !== "speaker") {
         return jsonError("Geçerli bölüm seçilmedi.", 400);
       }
-      const rows = await sql`SELECT id, section, name, title, image_url, sort_order, visible FROM people WHERE section = ${section} ORDER BY sort_order ASC, created_at ASC`;
+      const rows = await sql`SELECT id, section, name, title, image_url, bio, sort_order, visible FROM people WHERE section = ${section} ORDER BY sort_order ASC, created_at ASC`;
       return Response.json(
         rows.map((row) => ({
           id: String(row.id),
@@ -302,6 +312,7 @@ export async function GET(request: Request, context: RouteContext) {
           name: String(row.name),
           title: String(row.title),
           imageUrl: String(row.image_url),
+          bio: String(row.bio ?? ""),
           sortOrder: Number(row.sort_order),
           visible: Boolean(row.visible),
         })),
@@ -468,7 +479,7 @@ export async function POST(request: Request, context: RouteContext) {
       const parsed = personInputSchema.safeParse(body);
       if (!parsed.success) return jsonError("Kişi bilgileri geçersiz.", 400);
       const person = parsed.data;
-      const rows = await sql`INSERT INTO people (section, name, title, image_url, sort_order, visible) VALUES (${person.section}, ${person.name}, ${person.title}, ${person.imageUrl}, ${person.sortOrder}, ${person.visible}) RETURNING id`;
+      const rows = await sql`INSERT INTO people (section, name, title, image_url, bio, sort_order, visible) VALUES (${person.section}, ${person.name}, ${person.title}, ${person.imageUrl}, ${person.bio}, ${person.sortOrder}, ${person.visible}) RETURNING id`;
       return Response.json({ id: String(rows[0].id) }, { status: 201 });
     }
 

@@ -1,0 +1,10 @@
+"use client";
+import { useEffect, useState, type FormEvent } from "react";
+type Page = { slug: string; title: string; body: string; updatedAt: string };
+async function request(url:string, init?:RequestInit) { const response=await fetch(url,{...init,headers:{...(init?.body?{"Content-Type":"application/json"}:{}),...init?.headers}}); const data=await response.json(); if(!response.ok) throw new Error(data.error||"İşlem başarısız."); return data; }
+export default function LegalAdmin() {
+ const [pages,setPages]=useState<Page[]>([]); const [error,setError]=useState(""); const [notice,setNotice]=useState("");
+ useEffect(()=>{let active=true; void request("/api/admin/legal-pages").then((data:Page[])=>{if(active)setPages(data);}).catch((e:unknown)=>{if(active)setError(e instanceof Error?e.message:"Sayfalar yüklenemedi.");});return()=>{active=false;};},[]);
+ async function save(event:FormEvent<HTMLFormElement>,slug:string){event.preventDefault();const form=new FormData(event.currentTarget);try{await request(`/api/admin/legal-pages/${slug}`,{method:"PATCH",body:JSON.stringify({title:String(form.get("title")),body:String(form.get("body"))})});setNotice("Metin kaydedildi.");setError("");}catch(e){setError(e instanceof Error?e.message:"Kaydedilemedi.");}}
+ return <div className="admin-stack"><p>Bu taslak alanlardaki metinleri gerçek veri işleme süreçlerinize ve uzman incelemesine göre düzenleyin. Kaydetmek mevzuata uygunluk onayı anlamına gelmez.</p>{error&&<p className="admin-alert error" role="alert">{error}</p>}{notice&&<p className="admin-alert success" role="status">{notice}</p>}{pages.map(page=><details className="admin-record" key={page.slug}><summary>{page.title}</summary><form className="admin-form" onSubmit={event=>void save(event,page.slug)}><label>Başlık<input name="title" defaultValue={page.title} maxLength={160}/></label><label>Metin<textarea name="body" defaultValue={page.body} required minLength={20} maxLength={12000} rows={12}/></label><button className="button button-dark">Metni kaydet</button><small>Son güncelleme: {new Date(page.updatedAt).toLocaleString("tr-TR")}</small></form></details>)}</div>;
+}
