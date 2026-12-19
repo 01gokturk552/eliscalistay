@@ -31,6 +31,12 @@ export async function POST(request: Request) {
       outcome = "spam_rejected";
       return Response.json({ error: "Başvuru doğrulanamadı." }, { status: 400 });
     }
+    const delegationMembers = application.department === "DELEGASYON"
+      ? (application.departmentAnswers.participants ?? "").split(/\r?\n/).map((name) => name.trim()).filter(Boolean)
+      : [];
+    if (application.department === "DELEGASYON" && (delegationMembers.length === 0 || delegationMembers.length > 60 || delegationMembers.some((name) => name.length < 2 || name.length > 120))) {
+      return Response.json({ error: "Delegasyon listesinde 1–60 arasında, her satırda geçerli bir ad soyad olmalı." }, { status: 400 });
+    }
 
     const sql = getSql();
     const settingsRows = await sql`SELECT application_open, application_deadline, application_policy_url, application_capacity, participant_capacity FROM event_settings WHERE id = 1`;
@@ -65,12 +71,16 @@ export async function POST(request: Request) {
     const referencePhoto = application.departmentAnswers.samplePhoto ?? null;
     const trackingToken = randomBytes(32).toString("hex");
     const trackingTokenHash = createHash("sha256").update(trackingToken).digest("hex");
-    const capacity = Number(application.department === "DELEGE" ? settings.participant_capacity : settings.application_capacity) || null;
-    const capacityKey = application.department === "DELEGE" ? "participant" : "team";
-    const inserted = await sql`WITH capacity_lock AS (SELECT pg_advisory_xact_lock(hashtext(${capacityKey}))), current_count AS (SELECT count(*)::int AS total FROM applications, capacity_lock WHERE ((${capacityKey} = 'participant' AND department = 'DELEGE') OR (${capacityKey} = 'team' AND department <> 'DELEGE')) AND status <> 'rejected') INSERT INTO applications (full_name, email, school_or_workplace, interest_area, motivation, department, department_answers, reference_photo, tracking_token_hash) SELECT ${application.fullName}, ${application.email}, ${application.schoolOrWorkplace}, ${application.department}, ${application.motivation}, ${application.department}, ${JSON.stringify(application.departmentAnswers)}::jsonb, ${referencePhoto}, ${trackingTokenHash} FROM current_count WHERE ${capacity}::int IS NULL OR current_count.total < ${capacity}::int RETURNING id`;
+    const capacity = Number(application.department === "DELEGE" || application.department === "DELEGASYON" ? settings.participant_capacity : settings.application_capacity) || null;
+    const capacityKey = application.department === "DELEGE" || application.department === "DELEGASYON" ? "participant" : "team";
+    const inserted = await sql`WITH capacity_lock AS (SELECT pg_advisory_xact_lock(hashtext(${capacityKey}))), current_count AS (SELECT count(*)::int AS total FROM applications, capacity_lock WHERE ((${capacityKey} = 'participant' AND department IN ('DELEGE','DELEGASYON')) OR (${capacityKey} = 'team' AND department NOT IN ('DELEGE','DELEGASYON'))) AND status <> 'rejected') INSERT INTO applications (full_name, email, school_or_workplace, interest_area, motivation, department, department_answers, reference_photo, tracking_token_hash) SELECT ${application.fullName}, ${application.email}, ${application.schoolOrWorkplace}, ${application.department}, ${application.motivation}, ${application.department}, ${JSON.stringify(application.departmentAnswers)}::jsonb, ${referencePhoto}, ${trackingTokenHash} FROM current_count WHERE ${capacity}::int IS NULL OR current_count.total < ${capacity}::int RETURNING id`;
     if (!inserted.length) {
       outcome = "capacity_reached";
       return Response.json({ error: "Başvuru kontenjanı doldu." }, { status: 409 });
+    }
+    if (delegationMembers.length) {
+      const applicationId = String(inserted[0].id);
+      await sql`INSERT INTO delegation_members (application_id, full_name) SELECT ${applicationId}, member_name FROM unnest(${delegationMembers}::text[]) AS member_name`;
     }
     return Response.json({ message: "Başvurunuz alındı.", trackingToken }, { status: 201 });
   } catch (error) {

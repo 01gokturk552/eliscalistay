@@ -1,0 +1,8 @@
+"use client";
+import { useState } from "react";
+export default function PaytrPayment({token}:{token:string}) {
+  const [phone,setPhone]=useState(""); const [address,setAddress]=useState(""); const [url,setUrl]=useState(""); const [error,setError]=useState(""); const [busy,setBusy]=useState(false);
+  async function start(){setBusy(true);setError("");try{const response=await fetch("/api/payments/paytr",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token,phone,address})});const data=await response.json();if(!response.ok)throw new Error(data.error||"Ödeme açılamadı.");setUrl(data.iframeUrl);}catch(e){setError(e instanceof Error?e.message:"Ödeme başlatılamadı.");}finally{setBusy(false);}}
+  if(url)return <div className="form-wide"><p>Ödeme PayTR üzerinden güvenli olarak tamamlanır. QR kodunuz, ödeme PayTR tarafından doğrulandıktan sonra burada görünür.</p><iframe title="PayTR güvenli ödeme" src={url} style={{width:"100%",minHeight:700,border:0}} allow="payment *"/></div>;
+  return <div className="admin-form form-wide"><h3>Ödemeyi tamamla</h3><label>Telefon<input type="tel" autoComplete="tel" required value={phone} onChange={e=>setPhone(e.target.value)} maxLength={20}/></label><label>Fatura adresi<textarea required minLength={8} maxLength={400} value={address} onChange={e=>setAddress(e.target.value)}/></label>{error&&<p className="admin-alert error" role="alert">{error}</p>}<button className="button button-dark" type="button" disabled={busy||phone.trim().length<10||address.trim().length<8} onClick={()=>void start()}>{busy?"Güvenli ödeme hazırlanıyor…":"PayTR ile öde ↗"}</button></div>;
+}

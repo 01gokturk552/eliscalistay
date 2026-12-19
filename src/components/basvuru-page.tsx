@@ -65,6 +65,12 @@ export function BasvuruIndexPage() {
                 Başvur <span aria-hidden="true">↗</span>
               </span>
             </Link>
+            <Link className="application-type-card" href="/basvuru/delegasyon">
+              <span className="application-number">OKUL / KURUM</span>
+              <h3>Delegasyon başvurusu</h3>
+              <p>Okul veya kurumunuz adına katılımcı listesini gönderin. Kabul edilip ödeme tamamlanınca listedeki her kişiye ayrı QR verilir.</p>
+              <span className="card-link">Başvur <span aria-hidden="true">↗</span></span>
+            </Link>
           </div>
           <p className="application-private-note">Başvuru yaptıysan <Link href="/basvuru/takip">durumunu takip et ↗</Link></p>
           <p className="application-note">
@@ -190,6 +196,12 @@ export function BasvuruDelegePage() {
       <SiteFooter />
     </>
   );
+}
+
+export function BasvuruDelegasyonPage() {
+  const { site, siteError } = usePublicSiteData();
+  const departmentInfo = applicationDepartments.DELEGASYON;
+  return <><SiteHeader/><main><section className="applications section-wrap page-hero" aria-labelledby="apply-title"><div className="section-label"><span>KATILIM / DELEGASYON</span><span>OKUL VE KURUMLAR</span></div><div className="applications-heading"><h2 id="apply-title">Okul / kurum<br/><span>delegasyonu.</span></h2><div className="application-date"><span>TOPLAM ÜCRET</span><strong>{site.settings.delegationFee} TL</strong></div></div><div className="application-layout"><div className="application-intro"><span className="application-number">DELEGASYON</span><h3>{departmentInfo.name}</h3><p>{departmentInfo.description} Katılımcı listesindeki her kişi için, ödeme onayından sonra ayrı QR kodu oluşturulur.</p><p className="application-private-note"><Link href="/basvuru">← Başka bir başvuru türü seç</Link></p></div><ApplicationForm site={site} siteError={siteError} department="DELEGASYON"/></div></section></main><SiteFooter/></>;
 }
 
 export function BasvuruDepartmentPage({

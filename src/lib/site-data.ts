@@ -45,6 +45,9 @@ export const settingsInputSchema = z.object({
   applicationCapacity: z.number().int().positive().max(10000).nullable(),
   participantCapacity: z.number().int().positive().max(10000).nullable(),
   participationFee: z.string().trim().max(500),
+  delegateFee: z.number().int().min(0).max(1000000),
+  delegationFee: z.number().int().min(0).max(1000000),
+  paymentDeadline: z.union([z.literal(""), z.iso.date()]),
   includedServices: z.string().trim().max(3000),
   paymentMethods: z.string().trim().max(1000),
   refundPolicy: z.string().trim().max(3000),
@@ -97,7 +100,7 @@ const baseApplicationInputSchema = z.object({
   email: z.string().trim().email().max(254),
   schoolOrWorkplace: z.string().trim().min(2).max(160),
   department: z.enum(applicationDepartmentIds),
-  departmentAnswers: z.record(z.string(), z.string().trim().max(2000)),
+  departmentAnswers: z.record(z.string(), z.string().trim().max(6000)),
   motivation: z.string().trim().min(20).max(2000),
   privacyAccepted: z.literal(true),
   website: z.string().max(0).optional(),
@@ -106,7 +109,7 @@ const baseApplicationInputSchema = z.object({
 export const applicationInputSchema = baseApplicationInputSchema.superRefine(
   (application, context) => {
     const department = applicationDepartments[application.department];
-    const allowedKeys = new Set([...department.fields.map((field) => field.key), "phone", "grade"]);
+    const allowedKeys = new Set([...department.fields.map((field) => field.key), "phone", "grade", ...(application.department === "DELEGASYON" ? ["participants"] : [])]);
     const isFormTeam = ["PR", "SAHA", "FINANS", "PRESS", "AKADEMI"].includes(application.department);
 
     if (isFormTeam) {
@@ -199,7 +202,7 @@ export async function getPublicSiteData(): Promise<PublicSiteData> {
   try {
     const sql = getSql();
     const settingsRows =
-      await sql`SELECT event_date, event_duration_days, venue, instagram_url, contact_email, application_deadline, application_open, application_policy_url, application_capacity, participant_capacity, participation_fee, included_services, payment_methods, refund_policy FROM event_settings WHERE id = 1`;
+      await sql`SELECT event_date, event_duration_days, venue, instagram_url, contact_email, application_deadline, application_open, application_policy_url, application_capacity, participant_capacity, participation_fee, delegate_fee, delegation_fee, payment_deadline, included_services, payment_methods, refund_policy FROM event_settings WHERE id = 1`;
     const row = settingsRows[0];
     if (row) {
       settings = {
@@ -218,6 +221,9 @@ export async function getPublicSiteData(): Promise<PublicSiteData> {
         applicationCapacity: row.application_capacity == null ? null : Number(row.application_capacity),
         participantCapacity: row.participant_capacity == null ? null : Number(row.participant_capacity),
         participationFee: String(row.participation_fee ?? ""),
+        delegateFee: Number(row.delegate_fee ?? settings.delegateFee),
+        delegationFee: Number(row.delegation_fee ?? settings.delegationFee),
+        paymentDeadline: row.payment_deadline ? String(row.payment_deadline).slice(0, 10) : settings.paymentDeadline,
         includedServices: String(row.included_services ?? ""),
         paymentMethods: String(row.payment_methods ?? ""),
         refundPolicy: String(row.refund_policy ?? ""),

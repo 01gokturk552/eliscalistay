@@ -146,7 +146,7 @@ export async function GET(request: Request, context: RouteContext) {
     }
 
     if (resource === "settings") {
-      const rows = await sql`SELECT event_date, event_duration_days, venue, instagram_url, contact_email, application_deadline, application_open, application_policy_url, application_capacity, participant_capacity, participation_fee, included_services, payment_methods, refund_policy FROM event_settings WHERE id = 1`;
+      const rows = await sql`SELECT event_date, event_duration_days, venue, instagram_url, contact_email, application_deadline, application_open, application_policy_url, application_capacity, participant_capacity, participation_fee, delegate_fee, delegation_fee, payment_deadline, included_services, payment_methods, refund_policy FROM event_settings WHERE id = 1`;
       if (!rows[0]) return jsonError("Etkinlik ayarları bulunamadı.", 404);
       return Response.json({
         eventDate: String(rows[0].event_date),
@@ -160,6 +160,9 @@ export async function GET(request: Request, context: RouteContext) {
         applicationCapacity: rows[0].application_capacity == null ? null : Number(rows[0].application_capacity),
         participantCapacity: rows[0].participant_capacity == null ? null : Number(rows[0].participant_capacity),
         participationFee: String(rows[0].participation_fee ?? ""),
+        delegateFee: Number(rows[0].delegate_fee ?? 850),
+        delegationFee: Number(rows[0].delegation_fee ?? 800),
+        paymentDeadline: rows[0].payment_deadline ? String(rows[0].payment_deadline).slice(0,10) : "2027-06-19",
         includedServices: String(rows[0].included_services ?? ""),
         paymentMethods: String(rows[0].payment_methods ?? ""),
         refundPolicy: String(rows[0].refund_policy ?? ""),
@@ -536,7 +539,7 @@ export async function PATCH(request: Request, context: RouteContext) {
     }
 
     const sql = getSql();
-    const rows = await sql`UPDATE event_settings SET event_date = ${settings.eventDate}, event_duration_days = ${settings.eventDurationDays}, venue = ${settings.venue}, instagram_url = ${settings.instagramUrl}, contact_email = ${settings.contactEmail}, application_deadline = ${deadline ? deadline.toISOString() : null}, application_open = ${settings.applicationOpen}, application_policy_url = ${settings.applicationPolicyUrl}, application_capacity = ${settings.applicationCapacity}, participant_capacity = ${settings.participantCapacity}, participation_fee = ${settings.participationFee}, included_services = ${settings.includedServices}, payment_methods = ${settings.paymentMethods}, refund_policy = ${settings.refundPolicy}, updated_at = now() WHERE id = 1 RETURNING id`;
+    const rows = await sql`UPDATE event_settings SET event_date = ${settings.eventDate}, event_duration_days = ${settings.eventDurationDays}, venue = ${settings.venue}, instagram_url = ${settings.instagramUrl}, contact_email = ${settings.contactEmail}, application_deadline = ${deadline ? deadline.toISOString() : null}, application_open = ${settings.applicationOpen}, application_policy_url = ${settings.applicationPolicyUrl}, application_capacity = ${settings.applicationCapacity}, participant_capacity = ${settings.participantCapacity}, participation_fee = ${settings.participationFee}, delegate_fee = ${settings.delegateFee}, delegation_fee = ${settings.delegationFee}, payment_deadline = ${settings.paymentDeadline || null}, included_services = ${settings.includedServices}, payment_methods = ${settings.paymentMethods}, refund_policy = ${settings.refundPolicy}, updated_at = now() WHERE id = 1 RETURNING id`;
     if (!rows.length) return jsonError("Etkinlik ayarları bulunamadı.", 404);
     return Response.json({ message: "Ayarlar kaydedildi." });
   } catch (error) {

@@ -10,6 +10,9 @@ export type SiteSettings = {
   applicationCapacity: number | null;
   participantCapacity: number | null;
   participationFee: string;
+  delegateFee: number;
+  delegationFee: number;
+  paymentDeadline: string;
   includedServices: string;
   paymentMethods: string;
   refundPolicy: string;
@@ -56,6 +59,7 @@ export const applicationDepartmentIds = [
   "PRESS",
   "AKADEMI",
   "DELEGE",
+  "DELEGASYON",
 ] as const;
 export type ApplicationDepartmentId = (typeof applicationDepartmentIds)[number];
 export type DepartmentAnswerField = {
@@ -164,6 +168,11 @@ export const applicationDepartments: Record<ApplicationDepartmentId, Application
     description: "Etkinlik delegatesi olarak katılmak için başvur.",
     fields: [],
   },
+  DELEGASYON: {
+    name: "Okul / kurum delegasyonu",
+    description: "Okulunuz veya kurumunuz adına bir katılımcı listesiyle başvurun.",
+    fields: [],
+  },
   IK: {
     name: "İnsan Kaynakları",
     description: "Ekip iletişimi, başvuru değerlendirme ve ekip gelişimine katkı ver.",
@@ -237,6 +246,9 @@ export const defaultSiteSettings: SiteSettings = {
   applicationCapacity: null,
   participantCapacity: null,
   participationFee: "",
+  delegateFee: 850,
+  delegationFee: 800,
+  paymentDeadline: "2027-06-19",
   includedServices: "",
   paymentMethods: "",
   refundPolicy: "",

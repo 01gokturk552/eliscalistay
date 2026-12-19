@@ -224,6 +224,10 @@ export function ApplicationForm({
           </label>
         </>
       )}
+      {application.department === "DELEGASYON" && <label className="form-wide">Delegasyondaki katılımcıların ad soyadları (her satıra bir kişi)
+        <textarea required minLength={2} maxLength={6000} rows={6} placeholder="Ad Soyad\nAd Soyad" value={application.departmentAnswers.participants ?? ""} onChange={event => updateDepartmentAnswer("participants", event.target.value)} />
+        <small>Ödeme onaylandığında listedeki her katılımcı için ayrı QR kodu oluşturulur. Delegasyon ücreti toplam 800 TL’dir.</small>
+      </label>}
       {selectedDepartment.fields.map((field) => (
         <label className="form-wide" key={field.key}>
           {field.label}
