@@ -70,7 +70,7 @@ export default async function CommissionPage({ params }: { params: Promise<{ slu
                 {commission.presidentName}
               </h3>
               <p>
-                Komisyon başkanı olarak {commission.name}'ın tüm faaliyetlerini
+                Komisyon başkanı olarak {commission.name}’ın tüm faaliyetlerini
                 yönetiyor ve koordine ediyor.
               </p>
             </div>

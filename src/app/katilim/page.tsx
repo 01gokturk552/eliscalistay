@@ -1,0 +1,6 @@
+import type { Metadata } from "next";
+import { getPublicSiteData } from "@/lib/site-data";
+import { SiteFooter, SiteHeader } from "@/components/site-chrome";
+export const metadata: Metadata = { title: "Katılım Bilgileri | ELİS Çalıştayı", description: "ELİS Çalıştayı 2027 katılım, ücret ve iptal bilgileri." };
+export const dynamic = "force-dynamic";
+export default async function KatilimPage() { const { settings } = await getPublicSiteData(); return <><SiteHeader/><main className="section-wrap page-hero"><div className="section-label"><span>KATILIM</span><span>ELİS ÇALIŞTAYI 2027</span></div><div className="page-heading"><div><p className="eyebrow">BİLGİLENDİRME</p><h1>Katılım<br/><span>koşulları.</span></h1></div><p className="page-heading-copy">Ücret ve ödeme ayrıntıları organizasyon tarafından kesinleştikçe bu sayfada güncellenecektir.</p></div><div className="info-grid"><article><h2>Katılım ücreti</h2><p>{settings.participationFee || "Henüz açıklanmadı."}</p></article><article><h2>Ücrete dahil hizmetler</h2><p>{settings.includedServices || "Henüz açıklanmadı."}</p></article><article><h2>Ödeme yöntemleri</h2><p>{settings.paymentMethods || "Henüz açıklanmadı."}</p></article><article><h2>İade ve iptal</h2><p>{settings.refundPolicy || "Koşullar henüz açıklanmadı."}</p></article></div></main><SiteFooter/></>; }

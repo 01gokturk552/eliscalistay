@@ -104,7 +104,7 @@ export default function FeedbackPage() {
               </h1>
             </div>
             <p className="page-heading-copy">
-              ELİS ÇALIŞTAY'ı geliştirmek için eleştirilerinizi, önerilerinizi ve
+              ELİS ÇALIŞTAY’ı geliştirmek için eleştirilerinizi, önerilerinizi ve
               fikirlerinizi bekliyoruz.
             </p>
           </div>
@@ -114,7 +114,7 @@ export default function FeedbackPage() {
             <label>E-posta (opsiyonel)<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} maxLength={254} /></label>
             <label>
               Geri Bildirim Türü
-              <select value={feedbackType} onChange={(e) => setFeedbackType(e.target.value as any)}>
+              <select value={feedbackType} onChange={(e) => setFeedbackType(e.target.value as "criticism" | "suggestion" | "idea" | "other")}>
                 <option value="criticism">Eleştiri</option>
                 <option value="suggestion">Öneri</option>
                 <option value="idea">Fikir</option>

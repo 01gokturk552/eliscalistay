@@ -2,6 +2,7 @@ import { metric } from "@vercel/functions";
 import { getSql } from "@/lib/db";
 import { applicationInputSchema } from "@/lib/site-data";
 import { isSameOrigin } from "@/lib/admin-auth";
+import { createHash, randomBytes } from "node:crypto";
 
 export async function POST(request: Request) {
   const startedAt = performance.now();
@@ -32,7 +33,7 @@ export async function POST(request: Request) {
     }
 
     const sql = getSql();
-    const settingsRows = await sql`SELECT application_open, application_deadline, application_policy_url FROM event_settings WHERE id = 1`;
+    const settingsRows = await sql`SELECT application_open, application_deadline, application_policy_url, application_capacity, participant_capacity FROM event_settings WHERE id = 1`;
     const settings = settingsRows[0];
 
     if (!settings) {
@@ -62,8 +63,16 @@ export async function POST(request: Request) {
     }
 
     const referencePhoto = application.departmentAnswers.samplePhoto ?? null;
-    await sql`INSERT INTO applications (full_name, email, school_or_workplace, interest_area, motivation, department, department_answers, reference_photo) VALUES (${application.fullName}, ${application.email}, ${application.schoolOrWorkplace}, ${application.department}, ${application.motivation}, ${application.department}, ${JSON.stringify(application.departmentAnswers)}::jsonb, ${referencePhoto})`;
-    return Response.json({ message: "Başvurunuz alındı." }, { status: 201 });
+    const trackingToken = randomBytes(32).toString("hex");
+    const trackingTokenHash = createHash("sha256").update(trackingToken).digest("hex");
+    const capacity = Number(application.department === "DELEGE" ? settings.participant_capacity : settings.application_capacity) || null;
+    const capacityKey = application.department === "DELEGE" ? "participant" : "team";
+    const inserted = await sql`WITH capacity_lock AS (SELECT pg_advisory_xact_lock(hashtext(${capacityKey}))), current_count AS (SELECT count(*)::int AS total FROM applications, capacity_lock WHERE ((${capacityKey} = 'participant' AND department = 'DELEGE') OR (${capacityKey} = 'team' AND department <> 'DELEGE')) AND status <> 'rejected') INSERT INTO applications (full_name, email, school_or_workplace, interest_area, motivation, department, department_answers, reference_photo, tracking_token_hash) SELECT ${application.fullName}, ${application.email}, ${application.schoolOrWorkplace}, ${application.department}, ${application.motivation}, ${application.department}, ${JSON.stringify(application.departmentAnswers)}::jsonb, ${referencePhoto}, ${trackingTokenHash} FROM current_count WHERE ${capacity}::int IS NULL OR current_count.total < ${capacity}::int RETURNING id`;
+    if (!inserted.length) {
+      outcome = "capacity_reached";
+      return Response.json({ error: "Başvuru kontenjanı doldu." }, { status: 409 });
+    }
+    return Response.json({ message: "Başvurunuz alındı.", trackingToken }, { status: 201 });
   } catch (error) {
     outcome = "error";
     console.error("Failed to save department application.", error);

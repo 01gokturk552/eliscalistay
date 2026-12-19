@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import QRCode from "qrcode";
 import QrScanner from "@/components/qr-scanner";
+import ScheduleAdmin from "@/components/schedule-admin";
 import {
   DepotModule,
   MailModule,
@@ -114,13 +115,15 @@ type PanelSection =
   | "sponsors"
   | "members"
   | "commissions"
-  | "feedback";
+  | "feedback"
+  | "program";
 
 type PanelRole = "owner" | "admin" | "president" | "member";
 
 const allSections: { id: PanelSection; label: string }[] = [
   { id: "settings", label: "Etkinlik ayarları" },
   { id: "announcements", label: "Duyurular" },
+  { id: "program", label: "Etkinlik programı" },
   { id: "applications", label: "Ekip başvuruları" },
   { id: "team", label: "Ekibimiz" },
   { id: "speakers", label: "Konuşmacılar" },
@@ -386,11 +389,19 @@ export default function AdminPanel({
     const formData = new FormData(event.currentTarget);
     const nextSettings = {
       eventDate: String(formData.get("eventDate") ?? ""),
+      eventDurationDays: Number(formData.get("eventDurationDays") ?? 3),
       venue: String(formData.get("venue") ?? ""),
       instagramUrl: String(formData.get("instagramUrl") ?? ""),
+      contactEmail: String(formData.get("contactEmail") ?? ""),
       applicationDeadline: String(formData.get("applicationDeadline") ?? ""),
       applicationOpen: formData.get("applicationOpen") === "on",
       applicationPolicyUrl: String(formData.get("applicationPolicyUrl") ?? ""),
+      applicationCapacity: formData.get("applicationCapacity") ? Number(formData.get("applicationCapacity")) : null,
+      participantCapacity: formData.get("participantCapacity") ? Number(formData.get("participantCapacity")) : null,
+      participationFee: String(formData.get("participationFee") ?? ""),
+      includedServices: String(formData.get("includedServices") ?? ""),
+      paymentMethods: String(formData.get("paymentMethods") ?? ""),
+      refundPolicy: String(formData.get("refundPolicy") ?? ""),
     };
 
     await runAction(async () => {
@@ -640,6 +651,7 @@ export default function AdminPanel({
                 Çalıştay tarihi
                 <input name="eventDate" required maxLength={100} defaultValue={settings.eventDate} />
               </label>
+              <label>Etkinlik süresi (gün)<select name="eventDurationDays" defaultValue={settings.eventDurationDays}><option value={1}>1 gün</option><option value={2}>2 gün</option><option value={3}>3 gün</option></select></label>
               <label>
                 Mekân
                 <input name="venue" required maxLength={240} defaultValue={settings.venue} />
@@ -648,6 +660,13 @@ export default function AdminPanel({
                 Instagram profil bağlantısı
                 <input name="instagramUrl" type="url" required defaultValue={settings.instagramUrl} />
               </label>
+              <label>Kurumsal iletişim e-postası<input name="contactEmail" type="email" defaultValue={settings.contactEmail} /></label>
+              <label>Ekip başvuru kontenjanı<input name="applicationCapacity" type="number" min={1} defaultValue={settings.applicationCapacity ?? ""} /></label>
+              <label>Delege kontenjanı<input name="participantCapacity" type="number" min={1} defaultValue={settings.participantCapacity ?? ""} /></label>
+              <label>Katılım ücreti<input name="participationFee" maxLength={500} defaultValue={settings.participationFee} placeholder="Kesinleşmediyse boş bırakın" /></label>
+              <label>Ücrete dahil hizmetler<textarea name="includedServices" maxLength={3000} rows={3} defaultValue={settings.includedServices} /></label>
+              <label>Ödeme yöntemleri<textarea name="paymentMethods" maxLength={1000} rows={2} defaultValue={settings.paymentMethods} /></label>
+              <label>İade ve iptal koşulları<textarea name="refundPolicy" maxLength={3000} rows={3} defaultValue={settings.refundPolicy} /></label>
               <label>
                 Son başvuru tarihi
                 <input name="applicationDeadline" type="datetime-local" value={applicationDeadline} onChange={(e) => setApplicationDeadline(e.target.value)} />
@@ -705,6 +724,8 @@ export default function AdminPanel({
               </div>
             </div>
           )}
+
+          {!loading && activeSection === "program" && canManageContent && <ScheduleAdmin />}
 
           {!loading && activeSection === "pr-videos" && <PrVideosModule />}
 

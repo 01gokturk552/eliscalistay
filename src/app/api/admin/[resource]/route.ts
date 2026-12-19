@@ -21,6 +21,7 @@ import {
   personInputSchema,
   settingsInputSchema,
   sponsorInputSchema,
+  scheduleInputSchema,
 } from "@/lib/site-data";
 import {
   isApplicationDepartment,
@@ -40,6 +41,7 @@ const allowedResources = new Set([
   "depot",
   "mail-campaigns",
   "feedback",
+  "schedule",
 ]);
 
 function isoDate(value: unknown) {
@@ -138,16 +140,29 @@ export async function GET(request: Request, context: RouteContext) {
     }
 
     if (resource === "settings") {
-      const rows = await sql`SELECT event_date, venue, instagram_url, application_deadline, application_open, application_policy_url FROM event_settings WHERE id = 1`;
+      const rows = await sql`SELECT event_date, event_duration_days, venue, instagram_url, contact_email, application_deadline, application_open, application_policy_url, application_capacity, participant_capacity, participation_fee, included_services, payment_methods, refund_policy FROM event_settings WHERE id = 1`;
       if (!rows[0]) return jsonError("Etkinlik ayarları bulunamadı.", 404);
       return Response.json({
         eventDate: String(rows[0].event_date),
+        eventDurationDays: Number(rows[0].event_duration_days ?? 3),
         venue: String(rows[0].venue),
         instagramUrl: String(rows[0].instagram_url),
+        contactEmail: String(rows[0].contact_email ?? ""),
         applicationDeadline: isoDate(rows[0].application_deadline),
         applicationOpen: Boolean(rows[0].application_open),
         applicationPolicyUrl: String(rows[0].application_policy_url),
+        applicationCapacity: rows[0].application_capacity == null ? null : Number(rows[0].application_capacity),
+        participantCapacity: rows[0].participant_capacity == null ? null : Number(rows[0].participant_capacity),
+        participationFee: String(rows[0].participation_fee ?? ""),
+        includedServices: String(rows[0].included_services ?? ""),
+        paymentMethods: String(rows[0].payment_methods ?? ""),
+        refundPolicy: String(rows[0].refund_policy ?? ""),
       });
+    }
+
+    if (resource === "schedule") {
+      const rows = await sql`SELECT id, day_number, start_time, end_time, title, category, details, sort_order, visible FROM event_schedule ORDER BY day_number, sort_order, start_time`;
+      return Response.json(rows.map(row => ({ id: String(row.id), dayNumber: Number(row.day_number), startTime: String(row.start_time), endTime: String(row.end_time), title: String(row.title), category: String(row.category), details: String(row.details), sortOrder: Number(row.sort_order), visible: Boolean(row.visible) })));
     }
 
     if (resource === "announcements") {
@@ -390,6 +405,14 @@ export async function POST(request: Request, context: RouteContext) {
       return Response.json({ id: String(rows[0].id) }, { status: 201 });
     }
 
+    if (resource === "schedule") {
+      const parsed = scheduleInputSchema.safeParse(body);
+      if (!parsed.success) return jsonError("Program bilgileri geçersiz.", 400);
+      const item = parsed.data;
+      const rows = await sql`INSERT INTO event_schedule (day_number, start_time, end_time, title, category, details, sort_order, visible) VALUES (${item.dayNumber}, ${item.startTime}, ${item.endTime}, ${item.title}, ${item.category}, ${item.details}, ${item.sortOrder}, ${item.visible}) RETURNING id`;
+      return Response.json({ id: String(rows[0].id) }, { status: 201 });
+    }
+
     if (resource === "pr-videos") {
       const parsed = prVideoInputSchema.safeParse(body);
       if (!parsed.success) return jsonError("Video bilgileri geçersiz.", 400);
@@ -502,7 +525,7 @@ export async function PATCH(request: Request, context: RouteContext) {
     }
 
     const sql = getSql();
-    const rows = await sql`UPDATE event_settings SET event_date = ${settings.eventDate}, venue = ${settings.venue}, instagram_url = ${settings.instagramUrl}, application_deadline = ${deadline ? deadline.toISOString() : null}, application_open = ${settings.applicationOpen}, application_policy_url = ${settings.applicationPolicyUrl}, updated_at = now() WHERE id = 1 RETURNING id`;
+    const rows = await sql`UPDATE event_settings SET event_date = ${settings.eventDate}, event_duration_days = ${settings.eventDurationDays}, venue = ${settings.venue}, instagram_url = ${settings.instagramUrl}, contact_email = ${settings.contactEmail}, application_deadline = ${deadline ? deadline.toISOString() : null}, application_open = ${settings.applicationOpen}, application_policy_url = ${settings.applicationPolicyUrl}, application_capacity = ${settings.applicationCapacity}, participant_capacity = ${settings.participantCapacity}, participation_fee = ${settings.participationFee}, included_services = ${settings.includedServices}, payment_methods = ${settings.paymentMethods}, refund_policy = ${settings.refundPolicy}, updated_at = now() WHERE id = 1 RETURNING id`;
     if (!rows.length) return jsonError("Etkinlik ayarları bulunamadı.", 404);
     return Response.json({ message: "Ayarlar kaydedildi." });
   } catch (error) {

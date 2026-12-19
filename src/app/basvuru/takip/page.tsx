@@ -1,0 +1,11 @@
+"use client";
+import { useState, type FormEvent } from "react";
+import Link from "next/link";
+import { SiteFooter, SiteHeader } from "@/components/site-chrome";
+type Result = { fullName: string; department: string; status: string; createdAt: string };
+const labels: Record<string, string> = { pending: "Beklemede", reviewing: "Değerlendiriliyor", accepted: "Kabul edildi", rejected: "Olumsuz sonuçlandı" };
+export default function ApplicationTrackingPage() {
+  const [token,setToken]=useState(""); const [result,setResult]=useState<Result|null>(null); const [error,setError]=useState(""); const [loading,setLoading]=useState(false);
+  async function submit(event:FormEvent<HTMLFormElement>) { event.preventDefault(); setLoading(true); setError(""); setResult(null); try { const response=await fetch("/api/applications/status",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:token.trim()})}); const data=await response.json(); if(!response.ok) throw new Error(data.error||"Başvuru bulunamadı."); setResult(data as Result); } catch(e) { setError(e instanceof Error?e.message:"Bir hata oluştu."); } finally { setLoading(false); } }
+  return <><SiteHeader/><main className="section-wrap page-hero"><div className="section-label"><span>BAŞVURU</span><span>DURUM TAKİBİ</span></div><div className="page-heading"><div><p className="eyebrow">KATILIMCI</p><h1>Başvurunu<br/><span>takip et.</span></h1></div><p className="page-heading-copy">Başvurunuz tamamlandığında verilen 64 karakterli takip kodunu girin. Kod yalnızca sizde bulunur.</p></div><form className="admin-form" onSubmit={submit} style={{maxWidth:560}}><label>Başvuru takip kodu<input value={token} onChange={e=>setToken(e.target.value)} required minLength={64} maxLength={64} autoComplete="off" /></label><button className="button button-dark" disabled={loading}>{loading?"Kontrol ediliyor…":"Durumu görüntüle ↗"}</button>{error&&<p className="admin-alert error" role="alert">{error}</p>}{result&&<article className="application-total-card"><h2>{result.fullName}</h2><p>{result.department}</p><strong>{labels[result.status]||result.status}</strong><p>Başvuru tarihi: {new Date(result.createdAt).toLocaleDateString("tr-TR")}</p></article>}</form><Link className="underlined-link" href="/basvuru">Başvuru sayfasına dön ↗</Link></main><SiteFooter/></>;
+}

@@ -160,9 +160,10 @@ export function ApplicationForm({
         throw new Error(message);
       }
 
+      const trackingToken = typeof result === "object" && result !== null && "trackingToken" in result && typeof result.trackingToken === "string" ? result.trackingToken : "";
       setApplication(emptyApplication(initialDepartment));
       setSamplePhoto(null);
-      setApplicationMessage("Başvurun alındı. İlgin için teşekkür ederiz.");
+      setApplicationMessage(trackingToken ? `Başvurun alındı. Başvuru durumunu takip etmek için bu kodu kaydet: ${trackingToken}` : "Başvurun alındı. İlgin için teşekkür ederiz.");
     } catch (error) {
       setApplicationError(
         error instanceof Error ? error.message : "Başvuru gönderilemedi.",

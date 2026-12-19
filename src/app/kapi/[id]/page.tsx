@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import Image from "next/image";
 import ReferencePhotoCapture from "@/components/reference-photo";
+import CheckInButton from "@/components/checkin-button";
 import { getPanelAccess } from "@/lib/admin-auth";
 import { getSql } from "@/lib/db";
 import {
@@ -43,13 +44,16 @@ export default async function KapiPage({
       </main>
     );
   }
+  if (!access.canReviewApplications && !access.canManageContent) {
+    return <main className="admin-access-page"><section className="admin-access-card"><h1>Bu alana erişim izniniz yok.</h1><p>Katılımcı doğrulama yetkisi gereklidir.</p><Link className="button button-dark" href="/admin">Panele dön ↗</Link></section></main>;
+  }
 
   const { id } = await params;
   const sql = getSql();
   const rows = await sql`
     SELECT id, full_name, email, school_or_workplace, department,
            department_answers, interest_area, motivation, status,
-           reference_photo, created_at
+           reference_photo, created_at, checked_in_at
     FROM applications
     WHERE id = ${id}
     LIMIT 1
@@ -83,6 +87,7 @@ export default async function KapiPage({
         <p className={`kapi-status kapi-status-${String(row.status)}`}>
           {status}
         </p>
+        {row.status === "accepted" && <CheckInButton applicationId={String(row.id)} alreadyCheckedIn={Boolean(row.checked_in_at)} />}
 
         <dl className="kapi-details">
           <div><dt>E-posta</dt><dd><a href={`mailto:${String(row.email)}`}>{String(row.email)}</a></dd></div>

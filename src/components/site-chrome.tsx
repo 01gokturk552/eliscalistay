@@ -9,10 +9,12 @@ const navLinks = [
   { href: "/", label: "Ana sayfa" },
   { href: "/hakkimizda", label: "Hakkımızda" },
   { href: "/komisyonlar", label: "Komisyonlar" },
+  { href: "/program", label: "Program" },
   { href: "/ekip", label: "Ekibimiz" },
   { href: "/basvuru", label: "Başvurular" },
   { href: "/feedback", label: "Feedback" },
   { href: "/iletisim", label: "İletişim" },
+  { href: "/sss", label: "SSS" },
 ];
 
 export function SiteHeader() {
@@ -117,6 +119,7 @@ export function SiteFooter() {
         BAŞA DÖN ↑
       </Link>
       <span className="copyright">© 2027 ELİS ÇALIŞTAY</span>
+      <nav aria-label="Yasal bilgilendirmeler" className="footer-legal-links"><Link href="/aydinlatma">Aydınlatma Metni</Link><Link href="/gizlilik">Gizlilik</Link><Link href="/cerezler">Çerezler</Link><Link href="/kullanim-kosullari">Kullanım koşulları</Link><Link href="/foto-video">Fotoğraf / video</Link><Link href="/veli-izni">Veli izni</Link></nav>
       <span className="footer-credit">
         Site tasarımı &amp; geliştirme:{" "}
         <a

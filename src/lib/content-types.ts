@@ -1,10 +1,18 @@
 export type SiteSettings = {
   eventDate: string;
+  eventDurationDays: number;
   venue: string;
   instagramUrl: string;
+  contactEmail: string;
   applicationDeadline: string;
   applicationOpen: boolean;
   applicationPolicyUrl: string;
+  applicationCapacity: number | null;
+  participantCapacity: number | null;
+  participationFee: string;
+  includedServices: string;
+  paymentMethods: string;
+  refundPolicy: string;
 };
 
 export type Announcement = {
@@ -29,6 +37,7 @@ export type PublicPerson = {
   name: string;
   title: string;
   imageUrl: string;
+  bio: string;
 };
 
 export type PublicSponsor = {
@@ -218,11 +227,19 @@ export type PublicSiteData = {
 
 export const defaultSiteSettings: SiteSettings = {
   eventDate: "Yakında",
+  eventDurationDays: 3,
   venue: "Yakında",
   instagramUrl: "https://www.instagram.com/eliscalistay/",
+  contactEmail: "",
   applicationDeadline: "",
   applicationOpen: true,
   applicationPolicyUrl: "",
+  applicationCapacity: null,
+  participantCapacity: null,
+  participationFee: "",
+  includedServices: "",
+  paymentMethods: "",
+  refundPolicy: "",
 };
 
 export const initialPublicSiteData: PublicSiteData = {

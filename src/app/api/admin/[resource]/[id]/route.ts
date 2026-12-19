@@ -19,6 +19,7 @@ import {
   memberInputSchema,
   personInputSchema,
   sponsorInputSchema,
+  scheduleInputSchema,
 } from "@/lib/site-data";
 import { z } from "zod";
 
@@ -136,6 +137,16 @@ export async function PATCH(request: Request, context: RouteContext) {
         department: access.department,
       });
       return Response.json({ message: "Duyuru güncellendi." });
+    }
+
+    if (resource === "schedule") {
+      if (!access.canManageContent) return jsonError("Bu işlem için yetkiniz yok.", 403);
+      const parsed = scheduleInputSchema.partial().safeParse(body);
+      if (!parsed.success || Object.keys(parsed.data).length === 0) return jsonError("Program bilgileri geçersiz.", 400);
+      const item = parsed.data;
+      const rows = await sql`UPDATE event_schedule SET day_number = COALESCE(${item.dayNumber ?? null}, day_number), start_time = COALESCE(${item.startTime ?? null}, start_time), end_time = COALESCE(${item.endTime ?? null}, end_time), title = COALESCE(${item.title ?? null}, title), category = COALESCE(${item.category ?? null}, category), details = COALESCE(${item.details ?? null}, details), sort_order = COALESCE(${item.sortOrder ?? null}, sort_order), visible = COALESCE(${item.visible ?? null}, visible), updated_at = now() WHERE id = ${id} RETURNING id`;
+      if (!rows.length) return jsonError("Program kaydı bulunamadı.", 404);
+      return Response.json({ message: "Program güncellendi." });
     }
 
     if (resource === "pr-videos") {
@@ -311,6 +322,7 @@ export async function DELETE(request: Request, context: RouteContext) {
     "pr-inventory",
     "depot",
     "mail-campaigns",
+    "schedule",
   ].includes(resource)
     ? resource
     : "unknown";
@@ -362,6 +374,10 @@ export async function DELETE(request: Request, context: RouteContext) {
         const rows = await sql`DELETE FROM mail_campaigns WHERE id = ${id} AND department = ${access.department} RETURNING id`;
         if (!rows.length) return jsonError("Kayıt bulunamadı veya yetkiniz yok.", 404);
       }
+    } else if (resource === "schedule") {
+      if (!access.canManageContent) return jsonError("Bu işlem için yetkiniz yok.", 403);
+      const rows = await sql`DELETE FROM event_schedule WHERE id = ${id} RETURNING id`;
+      if (!rows.length) return jsonError("Program kaydı bulunamadı.", 404);
     } else if (resource === "members") {
       if (access.memberId === id) {
         return jsonError("Kendi üyelik kaydınızı silemezsiniz.", 403);

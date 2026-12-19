@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
 require('dotenv').config({ path: '.env.local' });
 const { neon } = require('@neondatabase/serverless');
 
@@ -15,7 +16,7 @@ async function testDatabase() {
 
   try {
     // Test basic connection
-    const result = await sql`SELECT 1 as test`;
+    await sql`SELECT 1 as test`;
     console.log('✅ Database bağlantısı başarılı!');
 
     // Check if commissions table exists

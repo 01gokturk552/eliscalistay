@@ -4,7 +4,7 @@ import {
   applicationDepartmentIds,
   applicationDepartments,
 } from "@/lib/content-types";
-import type { PublicSiteData, SiteSettings } from "@/lib/content-types";
+import { defaultSiteSettings, type PublicSiteData, type SiteSettings } from "@/lib/content-types";
 
 const isHttpsUrl = (value: string) => {
   try {
@@ -35,11 +35,19 @@ const safeImageUrl = z.string().max(500).refine(
 
 export const settingsInputSchema = z.object({
   eventDate: z.string().trim().min(1).max(100),
+  eventDurationDays: z.number().int().min(1).max(3),
   venue: z.string().trim().min(1).max(240),
   instagramUrl: instagramUrl.max(300),
+  contactEmail: z.union([z.string().trim().email().max(254), z.literal("")]),
   applicationDeadline: z.string().max(40),
   applicationOpen: z.boolean(),
   applicationPolicyUrl: z.union([httpsUrl, z.literal("")]),
+  applicationCapacity: z.number().int().positive().max(10000).nullable(),
+  participantCapacity: z.number().int().positive().max(10000).nullable(),
+  participationFee: z.string().trim().max(500),
+  includedServices: z.string().trim().max(3000),
+  paymentMethods: z.string().trim().max(1000),
+  refundPolicy: z.string().trim().max(3000),
 });
 
 export const announcementInputSchema = z.object({
@@ -61,6 +69,17 @@ export const sponsorInputSchema = z.object({
   name: z.string().trim().min(2).max(100),
   logoUrl: safeImageUrl,
   websiteUrl: z.union([httpsUrl, z.literal("")]),
+  sortOrder: z.number().int().min(0).max(1000),
+  visible: z.boolean(),
+});
+
+export const scheduleInputSchema = z.object({
+  dayNumber: z.number().int().min(1).max(3),
+  startTime: z.string().max(5).regex(/^(?:[01]\\d|2[0-3]):[0-5]\\d$|^$/),
+  endTime: z.string().max(5).regex(/^(?:[01]\\d|2[0-3]):[0-5]\\d$|^$/),
+  title: z.string().trim().min(2).max(160),
+  category: z.enum(["opening", "conference", "committee", "meal", "break", "closing", "other"]),
+  details: z.string().trim().max(1000),
   sortOrder: z.number().int().min(0).max(1000),
   visible: z.boolean(),
 });
@@ -170,45 +189,69 @@ function toIsoDate(value: unknown) {
 }
 
 export async function getPublicSiteData(): Promise<PublicSiteData> {
-  // Fallback settings if database is unavailable
-  let settings: SiteSettings = {
-    eventDate: "Yakında",
-    venue: "Yakında",
-    instagramUrl: "https://www.instagram.com/eliscalistay/",
-    applicationDeadline: "",
-    applicationOpen: true,
-    applicationPolicyUrl: "",
-  };
+  let settings: SiteSettings = defaultSiteSettings;
+  let announcements: PublicSiteData["announcements"] = [];
+  let team: PublicSiteData["team"] = [];
+  let speakers: PublicSiteData["speakers"] = [];
+  let sponsors: PublicSiteData["sponsors"] = [];
 
   try {
     const sql = getSql();
     const settingsRows =
-      await sql`SELECT event_date, venue, instagram_url, application_deadline, application_open, application_policy_url FROM event_settings WHERE id = 1`;
+      await sql`SELECT event_date, event_duration_days, venue, instagram_url, contact_email, application_deadline, application_open, application_policy_url, application_capacity, participant_capacity, participation_fee, included_services, payment_methods, refund_policy FROM event_settings WHERE id = 1`;
     const row = settingsRows[0];
     if (row) {
       settings = {
         eventDate: row.event_date ? String(row.event_date) : settings.eventDate,
+        eventDurationDays: Number(row.event_duration_days ?? settings.eventDurationDays),
         venue: row.venue ? String(row.venue) : settings.venue,
         instagramUrl: row.instagram_url
           ? String(row.instagram_url)
           : settings.instagramUrl,
+        contactEmail: row.contact_email ? String(row.contact_email) : "",
         applicationDeadline: toIsoDate(row.application_deadline),
         applicationOpen: Boolean(row.application_open),
         applicationPolicyUrl: row.application_policy_url
           ? String(row.application_policy_url)
           : "",
+        applicationCapacity: row.application_capacity == null ? null : Number(row.application_capacity),
+        participantCapacity: row.participant_capacity == null ? null : Number(row.participant_capacity),
+        participationFee: String(row.participation_fee ?? ""),
+        includedServices: String(row.included_services ?? ""),
+        paymentMethods: String(row.payment_methods ?? ""),
+        refundPolicy: String(row.refund_policy ?? ""),
       };
     }
+    const [announcementRows, teamRows, speakerRows, sponsorRows] = await Promise.all([
+      sql`SELECT id, title, body, author_label, created_at FROM announcements WHERE published = true ORDER BY created_at DESC LIMIT 6`,
+      sql`SELECT id, name, title, image_url, bio FROM people WHERE section = 'team' AND visible = true ORDER BY sort_order, created_at`,
+      sql`SELECT id, name, title, image_url, bio FROM people WHERE section = 'speaker' AND visible = true ORDER BY sort_order, created_at`,
+      sql`SELECT id, name, logo_url, website_url FROM sponsors WHERE visible = true ORDER BY sort_order, created_at`,
+    ]);
+    announcements = announcementRows.map((item) => ({
+      id: String(item.id), title: String(item.title), body: String(item.body),
+      authorLabel: String(item.author_label ?? ""), createdAt: toIsoDate(item.created_at),
+    }));
+    const mapPeople = (rows: typeof teamRows) => rows.map((item) => ({
+      id: String(item.id), name: String(item.name), title: String(item.title),
+      imageUrl: String(item.image_url ?? ""), bio: String(item.bio ?? ""),
+    }));
+    team = mapPeople(teamRows);
+    speakers = mapPeople(speakerRows);
+    sponsors = sponsorRows.map((item) => ({
+      id: String(item.id), name: String(item.name), logoUrl: String(item.logo_url ?? ""),
+      websiteUrl: String(item.website_url ?? ""),
+    }));
   } catch (error) {
-    console.error("Failed to load event_settings from database, using fallback.", error);
+    console.error("Failed to load public site content; using fallback values.", error);
   }
 
   return {
     settings,
-    announcements: [],
+    announcements,
     activities: [],
-    team: [],
-    speakers: [],
-    sponsors: [],
+    team,
+    speakers,
+    sponsors,
   };
 }

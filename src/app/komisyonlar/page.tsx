@@ -55,7 +55,7 @@ export default async function KomisyonlarPage() {
               </h1>
             </div>
             <p className="page-heading-copy">
-              ELİS ÇALIŞTAY'ın her yönünü yöneten profesyonel komisyonlarımız
+              ELİS ÇALIŞTAY’ın her yönünü yöneten komisyonlarımız
               ile tanışın.
             </p>
           </div>

@@ -101,11 +101,8 @@ export function PrVideosModule() {
   }, []);
 
   useEffect(() => {
-    setScheduledAtValue(
-      new Date(Date.now() + 60 * 60 * 1000)
-        .toISOString()
-        .slice(0, 16),
-    );
+    const timer = setTimeout(() => setScheduledAtValue(new Date(Date.now() + 60 * 60 * 1000).toISOString().slice(0, 16)), 0);
+    return () => clearTimeout(timer);
   }, []);
 
   useEffect(() => {
@@ -505,11 +502,8 @@ export function MailModule({
   }, []);
 
   useEffect(() => {
-    setSendAtValue(
-      new Date(Date.now() + 60 * 60 * 1000)
-        .toISOString()
-        .slice(0, 16),
-    );
+    const timer = setTimeout(() => setSendAtValue(new Date(Date.now() + 60 * 60 * 1000).toISOString().slice(0, 16)), 0);
+    return () => clearTimeout(timer);
   }, []);
 
   useEffect(() => {

@@ -5,8 +5,10 @@ import "./globals.css";
 import "./site.css";
 
 export const metadata: Metadata = {
-  title: "ELİS ÇALIŞTAY",
-  description: "Yaratıcı düşüncelerin, ilhamın ve keşfetmenin birleştiği yeni nesil çalıştay.",
+  title: { default: "ELİS Çalıştayı 2027 | Bir Fikir, Bin Değişim", template: "%s | ELİS Çalıştayı" },
+  description: "Sorgulama temasıyla dijital çağda eleştirel düşünme, medya okuryazarlığı ve etik üzerine gençlik çalıştayı.",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://eliscalistay.vercel.app"),
+  openGraph: { title: "ELİS Çalıştayı 2027", description: "Bir Fikir, Bin Değişim", images: ["/elis-calistay-logo.png"], locale: "tr_TR", type: "website" },
   icons: { icon: "/elis-calistay-logo.png" },
 };
 

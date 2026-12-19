@@ -66,6 +66,7 @@ export function BasvuruIndexPage() {
               </span>
             </Link>
           </div>
+          <p className="application-private-note">Başvuru yaptıysan <Link href="/basvuru/takip">durumunu takip et ↗</Link></p>
           <p className="application-note">
             <span className="live-dot" /> Başvurular yalnızca değerlendirme
             amacıyla kullanılır.

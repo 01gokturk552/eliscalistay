@@ -92,7 +92,7 @@ function AnnouncementsPhone({
         </div>
       </div>
       <p className="phone-caption">
-        <span className="live-dot" /> ELİS ÇALIŞTAY'DAN · CANLI DUYURULAR
+        <span className="live-dot" /> ELİS ÇALIŞTAY’DAN · CANLI DUYURULAR
       </p>
     </aside>
   );
@@ -199,7 +199,7 @@ export default function PublicHome() {
             <div>
               <p className="eyebrow">ÇALIŞTAY KOMİSYONLARI</p>
               <h2 id="commissions-title">
-                10 Komisyon,
+                9 Komisyon,
                 <br />
                 <span>9 Farklı Perspektif.</span>
               </h2>
@@ -208,12 +208,12 @@ export default function PublicHome() {
               <p>
                 Farklı alanlarda çalışan 9 komisyonumuz ile tanışın.
               </p>
-              <a
+              <Link
                 className="underlined-link"
                 href="/komisyonlar"
               >
                 Tüm komisyonları gör <span aria-hidden="true">↗</span>
-              </a>
+              </Link>
             </div>
           </div>
           <div className="commission-grid">
@@ -273,7 +273,7 @@ export default function PublicHome() {
             </div>
             <div className="sponsor-copy">
               <p>
-                ELİS ÇALIŞTAY'ın geleceğini şekillendiren markaları ve kurumlarıyla
+                ELİS ÇALIŞTAY’ın geleceğini şekillendiren markaları ve kurumlarıyla
                 tanışmak için sabırsızlanıyoruz.
               </p>
               <a
