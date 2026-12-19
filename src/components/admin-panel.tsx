@@ -413,7 +413,7 @@ export default function AdminPanel({
       applicationPolicyUrl: String(formData.get("applicationPolicyUrl") ?? ""),
       applicationCapacity: formData.get("applicationCapacity") ? Number(formData.get("applicationCapacity")) : null,
       participantCapacity: formData.get("participantCapacity") ? Number(formData.get("participantCapacity")) : null,
-      participationFee: String(formData.get("participationFee") ?? ""),
+      participationFee: settings.participationFee,
       delegateFee: Number(formData.get("delegateFee") ?? 850),
       delegationFee: Number(formData.get("delegationFee") ?? 800),
       paymentDeadline: String(formData.get("paymentDeadline") ?? ""),
@@ -690,7 +690,6 @@ export default function AdminPanel({
               <label>Kurumsal iletişim e-postası<input name="contactEmail" type="email" defaultValue={settings.contactEmail} /></label>
               <label>Ekip başvuru kontenjanı<input name="applicationCapacity" type="number" min={1} defaultValue={settings.applicationCapacity ?? ""} /></label>
               <label>Delege kontenjanı<input name="participantCapacity" type="number" min={1} defaultValue={settings.participantCapacity ?? ""} /></label>
-              <label>Katılım ücreti<input name="participationFee" maxLength={500} defaultValue={settings.participationFee} placeholder="Kesinleşmediyse boş bırakın" /></label>
               <label>Bireysel delege ücreti (TL)<input name="delegateFee" type="number" min={0} max={1000000} step={1} defaultValue={settings.delegateFee} required /></label>
               <label>Okul/kurum delegasyonu toplam ücreti (TL)<input name="delegationFee" type="number" min={0} max={1000000} step={1} defaultValue={settings.delegationFee} required /></label>
               <label>Son ödeme tarihi<input name="paymentDeadline" type="date" defaultValue={settings.paymentDeadline} /></label>
