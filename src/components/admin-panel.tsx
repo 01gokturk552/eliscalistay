@@ -110,6 +110,8 @@ type PanelSection =
   | "settings"
   | "announcements"
   | "applications"
+  | "delegates"
+  | "delegations"
   | "pr-videos"
   | "pr-inventory"
   | "depot"
@@ -133,6 +135,8 @@ const allSections: { id: PanelSection; label: string }[] = [
   { id: "program", label: "Etkinlik programı" },
   { id: "legal", label: "Hukuki metin taslakları" },
   { id: "applications", label: "Ekip başvuruları" },
+  { id: "delegates", label: "Delege başvuruları" },
+  { id: "delegations", label: "Okul / kurum delegasyonları" },
   { id: "team", label: "Ekibimiz" },
   { id: "speakers", label: "Konuşmacılar" },
   { id: "sponsors", label: "Sponsorlar" },
@@ -216,7 +220,7 @@ export default function AdminPanel({
   const sections = canManageContent
     ? [
         ...allSections.filter((section) =>
-          ["settings", "announcements", "applications"].includes(section.id),
+          ["settings", "announcements", "applications", "delegates", "delegations"].includes(section.id),
         ),
         ...moduleSections,
         ...allSections.filter((section) =>
@@ -227,6 +231,7 @@ export default function AdminPanel({
         ...allSections.filter(
           (section) =>
             section.id === "applications" ||
+            (canReviewApplications && (section.id === "delegates" || section.id === "delegations")) ||
             (section.id === "announcements" && canPostAnnouncements),
         ),
         ...moduleSections,
@@ -576,11 +581,11 @@ export default function AdminPanel({
   const effectiveDepartmentFilter = isScoped
     ? (department ?? "all")
     : applicationDepartmentFilter;
-  const filteredApplications = applications.items.filter(
-    (application) =>
-      effectiveDepartmentFilter === "all" ||
-      application.department === effectiveDepartmentFilter,
-  );
+  const filteredApplications = applications.items.filter((application) => {
+    if (activeSection === "delegates") return application.department === "DELEGE";
+    if (activeSection === "delegations") return application.department === "DELEGASYON";
+    return effectiveDepartmentFilter === "all" || application.department === effectiveDepartmentFilter;
+  });
 
   return (
     <main className="admin-shell">
@@ -639,8 +644,8 @@ export default function AdminPanel({
                 }}
               >
                 {section.label}
-                {section.id === "applications" && (
-                  <span className="admin-count">{applications.total}</span>
+                {["applications", "delegates", "delegations"].includes(section.id) && (
+                  <span className="admin-count">{section.id === "delegates" ? applications.items.filter(item => item.department === "DELEGE").length : section.id === "delegations" ? applications.items.filter(item => item.department === "DELEGASYON").length : applications.total}</span>
                 )}
               </button>
             ))}
@@ -772,17 +777,17 @@ export default function AdminPanel({
 
           {!loading && activeSection === "qr" && <QrScanner />}
 
-          {!loading && activeSection === "applications" && (
+          {!loading && ["applications", "delegates", "delegations"].includes(activeSection) && (
             <div className="admin-stack">
               <div className="application-total-card">
-                <span>{isScoped && department ? `${department} BAŞVURULARI` : "TOPLAM EKİP BAŞVURUSU"}</span>
-                <strong>{applications.total}</strong>
-                <small>{isScoped ? "Yalnızca kendi departmanınızın başvuruları listelenir." : "Sayaç her yeni başvuruda otomatik artar."}</small>
+                <span>{activeSection === "delegates" ? "BİREYSEL DELEGE BAŞVURULARI" : activeSection === "delegations" ? "OKUL / KURUM DELEGASYONLARI" : isScoped && department ? `${department} BAŞVURULARI` : "TOPLAM EKİP BAŞVURUSU"}</span>
+                <strong>{activeSection === "delegates" ? applications.items.filter(item => item.department === "DELEGE").length : activeSection === "delegations" ? applications.items.filter(item => item.department === "DELEGASYON").length : applications.total}</strong>
+                <small>{activeSection === "delegates" ? "Bireysel başvurular ve banka ödeme kontrolleri." : activeSection === "delegations" ? "Katılımcı listeleri, toplam delegasyon ücretleri ve ödeme kontrolleri." : isScoped ? "Yalnızca kendi departmanınızın başvuruları listelenir." : "Sayaç her yeni başvuruda otomatik artar."}</small>
               </div>
               <div className="admin-record-list">
                 <div className="application-list-heading">
-                  <h3>Başvurular ({filteredApplications.length})</h3>
-                  {!isScoped && (
+                  <h3>{activeSection === "delegates" ? "Delege başvuruları" : activeSection === "delegations" ? "Delegasyon başvuruları" : "Başvurular"} ({filteredApplications.length})</h3>
+                  {!isScoped && activeSection === "applications" && (
                     <label>
                       Departmana göre filtrele
                       <select
@@ -832,6 +837,7 @@ export default function AdminPanel({
                       </p>
                       <p><a href={`mailto:${item.email}`}>{item.email}</a> · {item.schoolOrWorkplace}</p>
                       <p><strong>Motivasyon:</strong> {item.motivation}</p>
+                      {item.department === "DELEGASYON" && (item.departmentAnswers.participants ?? "").trim() && <div className="application-department-answers"><div><dt>Delegasyon katılımcıları</dt><dd><ol>{item.departmentAnswers.participants.split(/\r?\n/).map(name => name.trim()).filter(Boolean).map((name,index)=><li key={`${item.id}-${index}`}>{name}</li>)}</ol></dd></div></div>}
                       {departmentInfo && (
                         <dl className="application-department-answers">
                           {departmentInfo.fields.map((field) => {
