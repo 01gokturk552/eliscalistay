@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { upload } from "@vercel/blob/client";
 import { requestJson } from "@/components/admin-panel";
+import { currentIstanbulDateTimeInput, formatIstanbulDateTime } from "@/lib/istanbul-time";
 
 type PrVideo = {
   id: string;
@@ -101,7 +102,7 @@ export function PrVideosModule() {
   }, []);
 
   useEffect(() => {
-    const timer = setTimeout(() => setScheduledAtValue(new Date(Date.now() + 60 * 60 * 1000).toISOString().slice(0, 16)), 0);
+    const timer = setTimeout(() => setScheduledAtValue(currentIstanbulDateTimeInput()), 0);
     return () => clearTimeout(timer);
   }, []);
 
@@ -205,7 +206,7 @@ export function PrVideosModule() {
               <h4>{video.title}</h4>
               <p>{video.caption || "—"}</p>
               <small>
-                {new Date(video.scheduledAt).toLocaleString("tr-TR")} · {statusLabels[video.status] ?? video.status}
+                {formatIstanbulDateTime(video.scheduledAt)} · {statusLabels[video.status] ?? video.status}
                 {video.error ? ` · ${video.error}` : ""}
               </small>
             </div>
@@ -502,7 +503,7 @@ export function MailModule({
   }, []);
 
   useEffect(() => {
-    const timer = setTimeout(() => setSendAtValue(new Date(Date.now() + 60 * 60 * 1000).toISOString().slice(0, 16)), 0);
+    const timer = setTimeout(() => setSendAtValue(currentIstanbulDateTimeInput()), 0);
     return () => clearTimeout(timer);
   }, []);
 
@@ -611,7 +612,7 @@ export function MailModule({
                 {campaign.recipients.length} alıcı · {campaign.department}
               </p>
               <small>
-                {new Date(campaign.sendAt).toLocaleString("tr-TR")} · {statusLabels[campaign.status] ?? campaign.status}
+                {formatIstanbulDateTime(campaign.sendAt)} · {statusLabels[campaign.status] ?? campaign.status}
                 {campaign.error ? ` · ${campaign.error}` : ""}
               </small>
             </div>

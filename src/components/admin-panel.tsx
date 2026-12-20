@@ -12,7 +12,6 @@ import {
   DepotModule,
   MailModule,
   PrInventoryModule,
-  PrVideosModule,
 } from "@/components/panel-modules";
 import {
   applicationDepartments,
@@ -22,6 +21,7 @@ import {
   type ApplicationDepartmentId,
   type SiteSettings,
 } from "@/lib/content-types";
+import { toIstanbulDateTimeInput } from "@/lib/istanbul-time";
 
 type AnnouncementRecord = {
   id: string;
@@ -122,7 +122,6 @@ type PanelSection =
   | "applications"
   | "delegates"
   | "delegations"
-  | "pr-videos"
   | "pr-inventory"
   | "depot"
   | "mail-ik"
@@ -156,11 +155,7 @@ const allSections: { id: PanelSection; label: string }[] = [
 ];
 
 function toDatetimeLocalInput(value: string) {
-  if (!value) return "";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "";
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+  return value ? toIstanbulDateTimeInput(value) : "";
 }
 
 export async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
@@ -210,7 +205,6 @@ export default function AdminPanel({
   const moduleSections: { id: PanelSection; label: string }[] = [
     ...(showModule("PR")
       ? [
-          { id: "pr-videos" as const, label: "PR Videoları" },
           { id: "pr-inventory" as const, label: "PR Eşya Listesi" },
         ]
       : []),
@@ -348,6 +342,7 @@ export default function AdminPanel({
             nextSpeakers,
             nextSponsors,
             nextMembers,
+            nextCommissions,
           ] = await Promise.all([
             requestJson<SiteSettings>("/api/admin/settings"),
             requestJson<AnnouncementRecord[]>("/api/admin/announcements"),
@@ -356,6 +351,7 @@ export default function AdminPanel({
             requestJson<PersonRecord[]>("/api/admin/people?section=speaker"),
             requestJson<SponsorRecord[]>("/api/admin/sponsors"),
             requestJson<MemberRecord[]>("/api/admin/members"),
+            requestJson<CommissionRecord[]>("/api/admin/commissions"),
           ]);
           if (!active) return;
           setSettings(nextSettings);
@@ -365,6 +361,7 @@ export default function AdminPanel({
           setSpeakers(nextSpeakers);
           setSponsors(nextSponsors);
           setMembers(nextMembers);
+          setCommissions(nextCommissions);
           setApplicationDeadline(
             toDatetimeLocalInput(nextSettings.applicationDeadline),
           );
@@ -767,7 +764,6 @@ export default function AdminPanel({
           {!loading && activeSection === "program" && canManageContent && <ScheduleAdmin />}
           {!loading && activeSection === "legal" && canManageContent && <LegalAdmin />}
 
-          {!loading && activeSection === "pr-videos" && <PrVideosModule />}
 
           {!loading && activeSection === "pr-inventory" && <PrInventoryModule />}
 

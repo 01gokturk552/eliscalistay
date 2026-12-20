@@ -8,6 +8,7 @@ import {
 import { getSql } from "@/lib/db";
 import { processDueJobs } from "@/lib/jobs";
 import { logActivity } from "@/lib/activity-log";
+import { isGenericLegalPlaceholder, legalDrafts } from "@/lib/legal-drafts";
 import {
   depotItemInputSchema,
   istanbulLocalToUtc,
@@ -107,7 +108,13 @@ export async function GET(request: Request, context: RouteContext) {
     if (resource === "legal-pages") {
       if (!access.canManageContent) return jsonError("Bu bölüme erişim izniniz yok.", 403);
       const rows = await sql`SELECT slug, title, body, updated_at FROM legal_pages ORDER BY title`;
-      return Response.json(rows.map(row => ({ slug: String(row.slug), title: String(row.title), body: String(row.body), updatedAt: isoDate(row.updated_at) })));
+      const savedPages = new Map(rows.map(row => [String(row.slug), row]));
+      return Response.json(Object.entries(legalDrafts).map(([slug, draft]) => {
+        const row = savedPages.get(slug);
+        return row && !isGenericLegalPlaceholder(String(row.body))
+          ? { slug, title: String(row.title), body: String(row.body), updatedAt: isoDate(row.updated_at) }
+          : { slug, ...draft, updatedAt: row ? isoDate(row.updated_at) : "" };
+      }));
     }
     if (resource === "members") {
       if (!access.canManageContent) {
@@ -532,7 +539,7 @@ export async function PATCH(request: Request, context: RouteContext) {
 
     const settings = parsed.data;
     const deadline = settings.applicationDeadline
-      ? new Date(settings.applicationDeadline)
+      ? istanbulLocalToUtc(settings.applicationDeadline)
       : null;
     if (deadline && Number.isNaN(deadline.getTime())) {
       return jsonError("Son başvuru tarihi geçersiz.", 400);
