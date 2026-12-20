@@ -1055,6 +1055,28 @@ export default function AdminPanel({
                           ))}
                         </div>
                       )}
+                      <details className="admin-record-edit">
+                        <summary>Komisyon bilgilerini düzenle</summary>
+                        <form className="admin-form" onSubmit={(event) => {
+                          event.preventDefault();
+                          const data = new FormData(event.currentTarget);
+                          const topicsText = String(data.get("topics") ?? "");
+                          void updateCommission(item, {
+                            name: String(data.get("name") ?? "").trim(),
+                            description: String(data.get("description") ?? "").trim(),
+                            presidentName: String(data.get("presidentName") ?? "").trim(),
+                            topics: topicsText.split(/\r?\n/).map((topic) => topic.trim()).filter(Boolean),
+                            sortOrder: Number(data.get("sortOrder")),
+                          });
+                        }}>
+                          <label>Komisyon adı<input name="name" required maxLength={100} defaultValue={item.name} /></label>
+                          <label>Açıklama<textarea name="description" required maxLength={500} defaultValue={item.description} /></label>
+                          <label>Başkan<input name="presidentName" maxLength={100} defaultValue={item.presidentName} /></label>
+                          <label>Konular (her satıra bir konu)<textarea name="topics" rows={4} defaultValue={item.topics.join("\n")} /></label>
+                          <label>Sıralama<input name="sortOrder" type="number" min={1} max={100} defaultValue={item.sortOrder} /></label>
+                          <button className="button button-dark" type="submit" disabled={saving}>Değişiklikleri kaydet</button>
+                        </form>
+                      </details>
                     </div>
                     <div className="admin-record-actions">
                       <button type="button" onClick={() => void updateCommission(item, { visible: !item.visible })}>{item.visible ? "Gizle" : "Göster"}</button>
