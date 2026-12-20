@@ -176,6 +176,54 @@ a.contact-card:hover { transform: translateY(-2px); border-color: var(--accent);
 }
 @media (prefers-reduced-motion: reduce) { .hero-art > img { animation: none; } }
 
+/* Monochrome palette drawn from the ELİS mark */
+.hero-kicker, .eyebrow, .hero-edition span, .section-label span:first-child,
+.card-index, .card-link span, .theme-layout h2 span, .news-showcase h2 span,
+.hero-art > p em { color: #d8d8d8 !important; }
+.button-dark, .ticker { color: #050505; background: #e8e8e6; border-color: #e8e8e6; }
+.button-dark:hover { color: #fff; background: #545454; border-color: #777; }
+.ticker b { color: #666; }
+.hero-art { background: radial-gradient(ellipse at 50% 44%, #292929 0, #141414 36%, #080808 73%); }
+.hero-art::before { border-color: rgba(255,255,255,.15); box-shadow: 0 0 80px rgba(255,255,255,.06), inset 0 0 50px rgba(255,255,255,.035); }
+.hero-art::after { background: radial-gradient(circle, rgba(255,255,255,.12), transparent 67%); }
+.hero-art-orbit-two { border-color: rgba(255,255,255,.26); }
+.theme-pillars span { color: #c6c6c6; }
+.commission-card::after { border-color: rgba(255,255,255,.2); }
+.commission-card:hover { border-color: #777; }
+.closing-cta { background: radial-gradient(ellipse at 50% 120%, #262626, #080808 66%); }
+
+.team-showcase { display: grid; gap: 22px; padding: 18px 0 80px; }
+.team-leadership { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.team-leader-card { min-height: 148px; position: relative; display: flex; align-items: center; gap: 18px; padding: 20px; overflow: hidden; border: 1px solid #303030; border-radius: 20px; color: #080808; background: linear-gradient(125deg, #e9e8e5, #aaa9a6); }
+.team-leader-card:nth-child(3n + 2) { color: #f1f1ef; background: linear-gradient(125deg, #292929, #111); }
+.team-leader-card:nth-child(3n) { color: #f1f1ef; background: linear-gradient(125deg, #171819, #303132); }
+.team-portrait { width: 78px; height: 78px; flex: 0 0 78px; display: grid; place-items: center; overflow: hidden; border: 3px solid rgba(0,0,0,.72); border-radius: 18px; color: #fff; background: #414141; font: 600 25px var(--display-font); }
+.team-portrait img { width: 100%; height: 100%; object-fit: cover; }
+.team-leader-card > div:nth-child(2) { position: relative; z-index: 1; }
+.team-leader-card > div:nth-child(2) > span { display: block; margin-bottom: 7px; font: 9px var(--mono); letter-spacing: .13em; text-transform: uppercase; }
+.team-leader-card h2 { max-width: 230px; margin: 0; font: 800 clamp(17px, 2vw, 25px)/1.05 var(--font); letter-spacing: -.055em; text-transform: uppercase; }
+.team-leader-card > b { position: absolute; right: -6px; bottom: -21px; color: rgba(255,255,255,.1); font: 800 74px var(--font); letter-spacing: -.1em; }
+.team-departments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.team-department-card { min-height: 204px; padding: 20px; border: 1px solid #292a2b; border-radius: 20px; color: #eee; background: linear-gradient(145deg, #161718, #0c0d0e); }
+.team-department-card h2 { display: flex; align-items: center; gap: 11px; margin: 0 0 22px; color: #e7e7e5; font: 700 11px/1.4 var(--font); letter-spacing: .1em; text-transform: uppercase; }
+.team-department-card h2 > span { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px; color: #111; background: #dededb; font-size: 15px; }
+.team-department-card ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.team-department-card li { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.team-portrait-compact { width: 42px; height: 42px; flex-basis: 42px; border: 1px solid #ddd; border-radius: 50%; font-size: 16px; }
+.team-department-card li > div:last-child { display: grid; gap: 4px; min-width: 0; }
+.team-department-card li strong { color: #f3f3f1; font-size: 12px; line-height: 1.3; }
+.team-department-card li > div > span { color: #a6a6a4; font-size: 9px; }
+@media (max-width: 800px) {
+  .team-leadership { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .team-departments { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .team-leadership, .team-departments { grid-template-columns: 1fr; }
+  .team-leader-card { min-height: 125px; padding: 16px; }
+  .team-showcase { gap: 12px; padding-top: 6px; }
+  .team-department-card { min-height: 0; }
+}
+
 .admin-shell { min-height: 100vh; color: var(--white); background: #000; }
 .admin-topbar {
   min-height: 80px;
