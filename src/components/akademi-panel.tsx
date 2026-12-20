@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { SignOutButton } from "@clerk/nextjs";
 import { neon } from "@neondatabase/serverless";
-import type { Commission } from "@/lib/content-types";
 
 type CommissionRecord = {
   id: string;
