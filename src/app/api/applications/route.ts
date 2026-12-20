@@ -31,12 +31,9 @@ export async function POST(request: Request) {
       outcome = "spam_rejected";
       return Response.json({ error: "Başvuru doğrulanamadı." }, { status: 400 });
     }
-    const delegationMembers = application.department === "DELEGASYON"
-      ? (application.departmentAnswers.participants ?? "").split(/\r?\n/).map((name) => name.trim()).filter(Boolean)
+    const delegationMembers: Array<Record<string, string>> = application.department === "DELEGASYON"
+      ? JSON.parse(application.departmentAnswers.participants ?? "[]") as Array<Record<string, string>>
       : [];
-    if (application.department === "DELEGASYON" && (delegationMembers.length === 0 || delegationMembers.length > 60 || delegationMembers.some((name) => name.length < 2 || name.length > 120))) {
-      return Response.json({ error: "Delegasyon listesinde 1–60 arasında, her satırda geçerli bir ad soyad olmalı." }, { status: 400 });
-    }
 
     const sql = getSql();
     const settingsRows = await sql`SELECT application_open, application_deadline, application_policy_url, application_capacity, participant_capacity FROM event_settings WHERE id = 1`;
@@ -80,7 +77,7 @@ export async function POST(request: Request) {
     }
     if (delegationMembers.length) {
       const applicationId = String(inserted[0].id);
-      await sql`INSERT INTO delegation_members (application_id, full_name) SELECT ${applicationId}, member_name FROM unnest(${delegationMembers}::text[]) AS member_name`;
+      await sql`INSERT INTO delegation_members (application_id, full_name) SELECT ${applicationId}, member.full_name FROM jsonb_to_recordset(${JSON.stringify(delegationMembers)}::jsonb) AS member(full_name text)`;
     }
     return Response.json({ message: "Başvurunuz alındı.", trackingToken }, { status: 201 });
   } catch (error) {

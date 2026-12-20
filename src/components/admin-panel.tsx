@@ -50,6 +50,16 @@ type ApplicationRecord = {
   createdAt: string;
 };
 
+function DelegationRosterAnswers({ applicationId, value }: { applicationId: string; value: string }) {
+  let members: Array<Record<string, string>> = [];
+  try {
+    const parsed: unknown = JSON.parse(value);
+    if (Array.isArray(parsed)) members = parsed.filter((item): item is Record<string, string> => typeof item === "object" && item !== null);
+  } catch { return null; }
+  if (!members.length) return null;
+  return <div className="application-department-answers"><div><dt>Delegasyon katılımcıları ({members.length})</dt><dd><ol>{members.map((member, index) => <li key={`${applicationId}-${index}`}><strong>{member.fullName}</strong><br />{[member.schoolOrWorkplace, member.grade, member.email, member.phone, member.firstCommission, member.secondCommission, member.experience].filter(Boolean).join(" · ")}</li>)}</ol></dd></div></div>;
+}
+
 type PersonRecord = {
   id: string;
   section: "team" | "speaker";
@@ -836,7 +846,7 @@ export default function AdminPanel({
                       </p>
                       <p><a href={`mailto:${item.email}`}>{item.email}</a> · {item.schoolOrWorkplace}</p>
                       <p><strong>Motivasyon:</strong> {item.motivation}</p>
-                      {item.department === "DELEGASYON" && (item.departmentAnswers.participants ?? "").trim() && <div className="application-department-answers"><div><dt>Delegasyon katılımcıları</dt><dd><ol>{item.departmentAnswers.participants.split(/\r?\n/).map(name => name.trim()).filter(Boolean).map((name,index)=><li key={`${item.id}-${index}`}>{name}</li>)}</ol></dd></div></div>}
+                      {item.department === "DELEGASYON" && <DelegationRosterAnswers applicationId={item.id} value={item.departmentAnswers.participants ?? ""} />}
                       {departmentInfo && (
                         <dl className="application-department-answers">
                           {departmentInfo.fields.map((field) => {

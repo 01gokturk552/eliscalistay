@@ -100,27 +100,54 @@ const baseApplicationInputSchema = z.object({
   email: z.string().trim().email().max(254),
   schoolOrWorkplace: z.string().trim().min(2).max(160),
   department: z.enum(applicationDepartmentIds),
-  departmentAnswers: z.record(z.string(), z.string().trim().max(6000)),
+  departmentAnswers: z.record(z.string(), z.string().trim().max(40000)),
   motivation: z.string().trim().min(20).max(2000),
   privacyAccepted: z.literal(true),
   website: z.string().max(0).optional(),
 });
 
+const committeeOptions = applicationDepartments.DELEGE.fields.find((field) => field.key === "firstCommission")?.options ?? [];
+const delegationRosterSchema = z.array(z.object({
+  fullName: z.string().trim().min(2).max(120),
+  schoolOrWorkplace: z.string().trim().min(2).max(160),
+  grade: z.enum(["Hazırlık", "9", "10", "11", "12", "Mezun"]),
+  email: z.string().trim().email().max(254),
+  firstCommission: z.string().refine((value) => committeeOptions.includes(value)),
+  secondCommission: z.string().refine((value) => committeeOptions.includes(value)),
+  phone: z.string().regex(/^0[0-9]{3} ?[0-9]{3} ?[0-9]{2} ?[0-9]{2}$/),
+  experience: z.string().trim().max(1200),
+})).min(5).max(20);
+
 export const applicationInputSchema = baseApplicationInputSchema.superRefine(
   (application, context) => {
     const department = applicationDepartments[application.department];
-    const allowedKeys = new Set([...department.fields.map((field) => field.key), "phone", "grade", ...(application.department === "DELEGASYON" ? ["participants"] : [])]);
+    const allowedKeys = new Set([...department.fields.map((field) => field.key), ...(application.department === "DELEGASYON" ? ["participants"] : [])]);
     const isFormTeam = ["PR", "SAHA", "FINANS", "PRESS", "AKADEMI"].includes(application.department);
+    const minMotivationWords = application.department === "DELEGE" ? 100 : isFormTeam || application.department === "DELEGASYON" ? 50 : 0;
 
-    if (isFormTeam) {
+    if (isFormTeam || application.department === "DELEGE" || application.department === "DELEGASYON") {
       if (!/^0[0-9]{3} ?[0-9]{3} ?[0-9]{2} ?[0-9]{2}$/.test(application.departmentAnswers.phone ?? "")) {
         context.addIssue({ code: "custom", path: ["departmentAnswers", "phone"], message: "Geçerli bir telefon numarası girin." });
       }
+    }
+
+    if (isFormTeam) {
       if (!["Hazırlık", "9. Sınıf", "10. Sınıf", "11. Sınıf", "12. Sınıf"].includes(application.departmentAnswers.grade ?? "")) {
         context.addIssue({ code: "custom", path: ["departmentAnswers", "grade"], message: "Sınıf seçin." });
       }
-      if (application.motivation.split(/\s+/).filter(Boolean).length < 50) {
-        context.addIssue({ code: "custom", path: ["motivation"], message: "En az 50 kelime girin." });
+    }
+    if (minMotivationWords && application.motivation.split(/\s+/).filter(Boolean).length < minMotivationWords) {
+      context.addIssue({ code: "custom", path: ["motivation"], message: `Motivasyon yanıtı en az ${minMotivationWords} kelime olmalı.` });
+    }
+
+    if (application.department === "DELEGASYON") {
+      const roster = z.string().transform((raw, context) => {
+        try { return JSON.parse(raw) as unknown; }
+        catch { context.addIssue({ code: "custom", message: "Delegasyon katılımcı listesi okunamadı." }); return null; }
+      }).pipe(delegationRosterSchema).safeParse(application.departmentAnswers.participants ?? "");
+      const count = Number(application.departmentAnswers.participantCount);
+      if (!Number.isInteger(count) || count < 5 || count > 20 || !roster.success || (roster.success && roster.data.length !== count)) {
+        context.addIssue({ code: "custom", path: ["departmentAnswers", "participants"], message: "Delegasyon listesi 5–20 kişi arasında olmalı ve katılımcı sayısıyla eşleşmeli." });
       }
     }
 
@@ -154,6 +181,13 @@ export const applicationInputSchema = baseApplicationInputSchema.superRefine(
           path: ["departmentAnswers", field.key],
           message: "Geçerli bir seçenek belirleyin.",
         });
+      }
+
+      if (field.type === "number" && answer) {
+        const number = Number(answer);
+        if (!Number.isInteger(number) || (field.min !== undefined && number < field.min) || (field.max !== undefined && number > field.max)) {
+          context.addIssue({ code: "custom", path: ["departmentAnswers", field.key], message: `Değer ${field.min ?? ""}–${field.max ?? ""} aralığında olmalı.` });
+        }
       }
 
       if (field.type === "url" && answer) {

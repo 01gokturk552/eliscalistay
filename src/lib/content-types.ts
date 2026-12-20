@@ -65,10 +65,12 @@ export type ApplicationDepartmentId = (typeof applicationDepartmentIds)[number];
 export type DepartmentAnswerField = {
   key: string;
   label: string;
-  type: "text" | "textarea" | "select" | "url";
+  type: "text" | "textarea" | "select" | "url" | "email" | "tel" | "number";
   required: boolean;
   maxLength: number;
   minLength?: number;
+  min?: number;
+  max?: number;
   placeholder?: string;
   options?: readonly string[];
 };
@@ -165,13 +167,28 @@ export const applicationDepartments: Record<ApplicationDepartmentId, Application
   },
   DELEGE: {
     name: "Delege",
-    description: "Etkinlik delegatesi olarak katılmak için başvur.",
-    fields: [],
+    description: "Bireysel delege olarak komisyon tercihlerinle başvur.",
+    fields: [
+      { key: "phone", label: "Telefon numaranız? (05** *** ** ** formatında yazınız.)", type: "tel", required: true, maxLength: 20 },
+      { key: "grade", label: "Kaçıncı sınıfsınız?", type: "select", required: true, maxLength: 30, options: ["Hazırlık", "9", "10", "11", "12", "Mezun"] },
+      { key: "firstCommission", label: "1. Komisyon Tercihiniz", type: "select", required: true, maxLength: 120, options: ["Mars 2050 Komisyonu", "Matrix Komisyonu", "Uluslararası İlişkiler Komisyonu", "Siyaset Komisyonu", "Hukuk ve İnsan Hakları Komisyonu", "Ekonomi Komisyonu", "Bilim ve Teknoloji Komisyonu", "Toplum ve Psikoloji Komisyonu", "Kültür ve Sanat Komisyonu"] },
+      { key: "secondCommission", label: "2. Komisyon Tercihiniz", type: "select", required: true, maxLength: 120, options: ["Mars 2050 Komisyonu", "Matrix Komisyonu", "Uluslararası İlişkiler Komisyonu", "Siyaset Komisyonu", "Hukuk ve İnsan Hakları Komisyonu", "Ekonomi Komisyonu", "Bilim ve Teknoloji Komisyonu", "Toplum ve Psikoloji Komisyonu", "Kültür ve Sanat Komisyonu"] },
+      { key: "experience", label: "Daha önceki deneyimleriniz? (varsa)", type: "textarea", required: false, maxLength: 1200 },
+      { key: "reference", label: "Referans (varsa)", type: "text", required: false, maxLength: 300 },
+      { key: "allergy", label: "Herhangi bir alerjiniz var mı?", type: "textarea", required: false, maxLength: 500 },
+      { key: "extra", label: "Eklemek istedikleriniz", type: "textarea", required: false, maxLength: 2000 },
+    ],
   },
   DELEGASYON: {
     name: "Okul / kurum delegasyonu",
-    description: "Okulunuz veya kurumunuz adına bir katılımcı listesiyle başvurun.",
-    fields: [],
+    description: "Delegasyon başkanı bilgileriyle 5–20 katılımcı için başvurun.",
+    fields: [
+      { key: "phone", label: "Delegasyon başkanının telefon numarası", type: "tel", required: true, maxLength: 20 },
+      { key: "participantCount", label: "Delegasyon katılımcı sayısı (minimum 5, maksimum 20)", type: "number", required: true, min: 5, max: 20, maxLength: 2 },
+      { key: "allergy", label: "Herhangi bir besine alerjiniz var mı?", type: "textarea", required: false, maxLength: 1000 },
+      { key: "reference", label: "Referans (varsa)", type: "text", required: false, maxLength: 300 },
+      { key: "extra", label: "Eklemek istediğiniz (varsa)", type: "textarea", required: false, maxLength: 2000 },
+    ],
   },
   IK: {
     name: "İnsan Kaynakları",

@@ -20,12 +20,28 @@ type ApplicationForm = {
   website: string;
 };
 
+type DelegationParticipant = {
+  fullName: string;
+  schoolOrWorkplace: string;
+  grade: string;
+  email: string;
+  firstCommission: string;
+  secondCommission: string;
+  phone: string;
+  experience: string;
+};
+
+const emptyDelegationParticipant = (): DelegationParticipant => ({
+  fullName: "", schoolOrWorkplace: "", grade: "", email: "",
+  firstCommission: "", secondCommission: "", phone: "", experience: "",
+});
+
 const emptyApplication = (department: ApplicationDepartmentId): ApplicationForm => ({
   fullName: "",
   email: "",
   schoolOrWorkplace: "",
   department,
-  departmentAnswers: {},
+  departmentAnswers: department === "DELEGASYON" ? { participantCount: "5" } : {},
   motivation: "",
   privacyAccepted: false,
   website: "",
@@ -87,12 +103,16 @@ export function ApplicationForm({
   const [applicationError, setApplicationError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [samplePhoto, setSamplePhoto] = useState<File | null>(null);
+  const [delegationParticipants, setDelegationParticipants] = useState<DelegationParticipant[]>(() => initialDepartment === "DELEGASYON" ? Array.from({ length: 5 }, emptyDelegationParticipant) : []);
 
   const canSubmitApplication =
     !siteError &&
     site.settings.applicationOpen &&
     Boolean(site.settings.applicationPolicyUrl);
   const selectedDepartment = applicationDepartments[application.department];
+  const isIndividualDelegate = application.department === "DELEGE";
+  const isDelegation = application.department === "DELEGASYON";
+  const motivationMinimum = isIndividualDelegate ? 100 : isDelegation || teamDepartmentIds.includes(application.department as (typeof teamDepartmentIds)[number]) ? 50 : 20;
 
   function updateApplication(
     field:
@@ -118,12 +138,22 @@ export function ApplicationForm({
         [field]: value,
       },
     }));
+    if (field === "participantCount" && isDelegation) {
+      const count = Math.max(5, Math.min(20, Number(value) || 5));
+      setDelegationParticipants((current) => current.length < count
+        ? [...current, ...Array.from({ length: count - current.length }, emptyDelegationParticipant)]
+        : current.slice(0, count));
+    }
+  }
+
+  function updateDelegationParticipant(index: number, field: keyof DelegationParticipant, value: string) {
+    setDelegationParticipants((current) => current.map((participant, participantIndex) => participantIndex === index ? { ...participant, [field]: value } : participant));
   }
 
   async function submitApplication(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (teamDepartmentIds.includes(application.department as (typeof teamDepartmentIds)[number]) && application.motivation.trim().split(/\s+/).filter(Boolean).length < 50) {
-      setApplicationError("Motivasyon yanıtı en az 50 kelime olmalı.");
+    if (application.motivation.trim().split(/\s+/).filter(Boolean).length < motivationMinimum) {
+      setApplicationError(`Motivasyon yanıtı en az ${motivationMinimum} kelime olmalı.`);
       return;
     }
     setSubmitting(true);
@@ -132,6 +162,9 @@ export function ApplicationForm({
 
     try {
       let departmentAnswers = application.departmentAnswers;
+      if (isDelegation) {
+        departmentAnswers = { ...departmentAnswers, participantCount: String(delegationParticipants.length), participants: JSON.stringify(delegationParticipants) };
+      }
       if (application.department === "PRESS" && samplePhoto) {
         const uploadBody = new FormData();
         uploadBody.set("file", samplePhoto);
@@ -163,6 +196,7 @@ export function ApplicationForm({
       const trackingToken = typeof result === "object" && result !== null && "trackingToken" in result && typeof result.trackingToken === "string" ? result.trackingToken : "";
       setApplication(emptyApplication(initialDepartment));
       setSamplePhoto(null);
+      if (initialDepartment === "DELEGASYON") setDelegationParticipants(Array.from({ length: 5 }, emptyDelegationParticipant));
       setApplicationMessage(trackingToken ? `Başvurun alındı. Başvuru durumunu takip etmek için bu kodu kaydet: ${trackingToken}` : "Başvurun alındı. İlgin için teşekkür ederiz.");
     } catch (error) {
       setApplicationError(
@@ -176,7 +210,7 @@ export function ApplicationForm({
   return (
     <form className="team-application-form" onSubmit={submitApplication}>
       <label>
-        Ad soyad
+        {isDelegation ? "Delegasyon başkanının adı ve soyadı" : "Adınız, soyadınız?"}
         <input
           autoComplete="name"
           required
@@ -187,7 +221,7 @@ export function ApplicationForm({
         />
       </label>
       <label>
-        E-posta
+        {isDelegation ? "Delegasyon başkanının e-posta adresi" : "E-posta adresiniz"}
         <input
           type="email"
           autoComplete="email"
@@ -198,7 +232,7 @@ export function ApplicationForm({
         />
       </label>
       <label className="form-wide">
-        Hangi okulda okuyorsunuz? (Kısaltma kullanmayınız)
+        {isDelegation ? "Okul / kurum adı" : "Öğrenim gördüğünüz okul? (Kısaltma kullanmayınız)"}
         <input
           required
           minLength={2}
@@ -224,10 +258,6 @@ export function ApplicationForm({
           </label>
         </>
       )}
-      {application.department === "DELEGASYON" && <label className="form-wide">Delegasyondaki katılımcıların ad soyadları (her satıra bir kişi)
-        <textarea required minLength={2} maxLength={6000} rows={6} placeholder="Ad Soyad\nAd Soyad" value={application.departmentAnswers.participants ?? ""} onChange={event => updateDepartmentAnswer("participants", event.target.value)} />
-        <small>Ödeme onaylandığında listedeki her katılımcı için ayrı QR kodu oluşturulur. Delegasyon ücreti toplam 800 TL’dir.</small>
-      </label>}
       {selectedDepartment.fields.map((field) => (
         <label className="form-wide" key={field.key}>
           {field.label}
@@ -264,8 +294,11 @@ export function ApplicationForm({
             <input
               type={field.type}
               required={field.required}
-              minLength={field.minLength}
-              maxLength={field.maxLength}
+              minLength={field.type === "number" ? undefined : field.minLength}
+              maxLength={field.type === "number" ? undefined : field.maxLength}
+              min={field.type === "number" ? field.min : undefined}
+              max={field.type === "number" ? field.max : undefined}
+              step={field.type === "number" ? 1 : undefined}
               placeholder={field.placeholder}
               value={application.departmentAnswers[field.key] ?? ""}
               onChange={(event) =>
@@ -275,13 +308,27 @@ export function ApplicationForm({
           )}
         </label>
       ))}
+      {isDelegation && <section className="form-wide" aria-label="Delegasyon katılımcıları">
+        <h3>Katılımcı bilgileri</h3>
+        <p>Her katılımcı için ayrı bilgileri girin. Ödeme tamamlandığında her biri için ayrı QR kodu hazırlanır.</p>
+        {delegationParticipants.map((participant, index) => <fieldset className="form-wide" key={index}>
+          <legend>Katılımcı {index + 1}</legend>
+          <label>Adı ve soyadı<input required minLength={2} maxLength={120} value={participant.fullName} onChange={event => updateDelegationParticipant(index, "fullName", event.target.value)} /></label>
+          <label>Okul / kurum<input required minLength={2} maxLength={160} value={participant.schoolOrWorkplace} onChange={event => updateDelegationParticipant(index, "schoolOrWorkplace", event.target.value)} /></label>
+          <label>Sınıf<select required value={participant.grade} onChange={event => updateDelegationParticipant(index, "grade", event.target.value)}><option value="">Seçiniz</option>{["Hazırlık", "9", "10", "11", "12", "Mezun"].map(grade => <option key={grade}>{grade}</option>)}</select></label>
+          <label>E-posta<input required type="email" maxLength={254} value={participant.email} onChange={event => updateDelegationParticipant(index, "email", event.target.value)} /></label>
+          <label>Telefon<input required type="tel" pattern="0[0-9]{3} ?[0-9]{3} ?[0-9]{2} ?[0-9]{2}" placeholder="05xx xxx xx xx" value={participant.phone} onChange={event => updateDelegationParticipant(index, "phone", event.target.value)} /></label>
+          {["firstCommission", "secondCommission"].map((key, commissionIndex) => <label key={key}>{commissionIndex + 1}. komisyon tercihi<select required value={participant[key as keyof DelegationParticipant]} onChange={event => updateDelegationParticipant(index, key as "firstCommission" | "secondCommission", event.target.value)}><option value="">Seçiniz</option>{applicationDepartments.DELEGE.fields.find(field => field.key === "firstCommission")?.options?.map(option => <option key={option}>{option}</option>)}</select></label>)}
+          <label className="form-wide">Önceki deneyimler (varsa)<textarea maxLength={1200} value={participant.experience} onChange={event => updateDelegationParticipant(index, "experience", event.target.value)} /></label>
+        </fieldset>)}
+      </section>}
       <label className="form-wide">
-        Ekibimize katılma motivasyonunuz nedir? (En az 50 kelime)
+        {isIndividualDelegate ? "Motivasyon mektubunuz (minimum 100 kelime)" : isDelegation ? "Delegasyonunuzun katılım motivasyonu (minimum 50 kelime)" : `Ekibimize katılma motivasyonunuz nedir? (En az ${motivationMinimum} kelime)`}
         <textarea
           required
           maxLength={2000}
           rows={4}
-          placeholder="Lütfen en az 50 kelimeyle yanıtlayın."
+          placeholder={`Lütfen en az ${motivationMinimum} kelimeyle yanıtlayın.`}
           value={application.motivation}
           onChange={(event) => updateApplication("motivation", event.target.value)}
         />
