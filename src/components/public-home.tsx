@@ -10,18 +10,6 @@ import {
 import { usePublicSiteData } from "@/components/use-public-site";
 import type { PublicSiteData } from "@/lib/content-types";
 
-const commissionHighlights = [
-  { slug: "mars-2050", name: "Mars 2050 Komisyonu", description: "Uzay, gelecek ve Mars çalışmaları" },
-  { slug: "matrix", name: "Matrix Komisyonu", description: "Felsefe, bilinç ve yapay zekâ etiği" },
-  { slug: "uluslararasi", name: "Uluslararası İlişkiler Komisyonu", description: "Küresel siyaset, diplomasi ve güvenlik" },
-  { slug: "siyaset", name: "Siyaset Komisyonu", description: "Siyaset bilimi ve kamu yönetimi" },
-  { slug: "hukuk", name: "Hukuk ve İnsan Hakları Komisyonu", description: "Hukuk, adalet ve insan hakları" },
-  { slug: "ekonomi", name: "Ekonomi Komisyonu", description: "Ekonomi, finans ve ekonomik politikalar" },
-  { slug: "black-mirror", name: "Bilim ve Teknoloji Komisyonu", description: "Bilim, teknoloji ve yenilik" },
-  { slug: "toplum", name: "Toplum ve Psikoloji Komisyonu", description: "Toplum, sosyoloji ve psikoloji" },
-  { slug: "kultur", name: "Kültür ve Sanat Komisyonu", description: "Kültür, sanat ve yaratıcı ifade" },
-];
-
 function AnnouncementsPhone({
   announcements,
   activities,
@@ -218,7 +206,7 @@ export default function PublicHome() {
             </div>
           </div>
           <div className="commission-grid">
-            {commissionHighlights.map((commission, index) => (
+            {site.commissions.map((commission, index) => (
               <Link className="commission-card" href={`/komisyonlar/${commission.slug}`} key={commission.slug}>
                 <span className="card-index">{String(index + 1).padStart(2, "0")}</span>
                 <h3>{commission.name}</h3>

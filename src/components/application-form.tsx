@@ -284,7 +284,7 @@ export function ApplicationForm({
               }
             >
               <option value="">Bir seçenek seç</option>
-              {field.options?.map((option) => (
+              {(field.key === "firstCommission" || field.key === "secondCommission" ? site.commissions.map((commission) => commission.name) : field.options ?? []).map((option) => (
                 <option key={option} value={option}>
                   {option}
                 </option>
@@ -318,7 +318,7 @@ export function ApplicationForm({
           <label>Sınıf<select required value={participant.grade} onChange={event => updateDelegationParticipant(index, "grade", event.target.value)}><option value="">Seçiniz</option>{["Hazırlık", "9", "10", "11", "12", "Mezun"].map(grade => <option key={grade}>{grade}</option>)}</select></label>
           <label>E-posta<input required type="email" maxLength={254} value={participant.email} onChange={event => updateDelegationParticipant(index, "email", event.target.value)} /></label>
           <label>Telefon<input required type="tel" pattern="0[0-9]{3} ?[0-9]{3} ?[0-9]{2} ?[0-9]{2}" placeholder="05xx xxx xx xx" value={participant.phone} onChange={event => updateDelegationParticipant(index, "phone", event.target.value)} /></label>
-          {["firstCommission", "secondCommission"].map((key, commissionIndex) => <label key={key}>{commissionIndex + 1}. komisyon tercihi<select required value={participant[key as keyof DelegationParticipant]} onChange={event => updateDelegationParticipant(index, key as "firstCommission" | "secondCommission", event.target.value)}><option value="">Seçiniz</option>{applicationDepartments.DELEGE.fields.find(field => field.key === "firstCommission")?.options?.map(option => <option key={option}>{option}</option>)}</select></label>)}
+          {["firstCommission", "secondCommission"].map((key, commissionIndex) => <label key={key}>{commissionIndex + 1}. komisyon tercihi<select required value={participant[key as keyof DelegationParticipant]} onChange={event => updateDelegationParticipant(index, key as "firstCommission" | "secondCommission", event.target.value)}><option value="">Seçiniz</option>{site.commissions.map(commission => <option key={commission.id}>{commission.name}</option>)}</select></label>)}
           <label className="form-wide">Önceki deneyimler (varsa)<textarea maxLength={1200} value={participant.experience} onChange={event => updateDelegationParticipant(index, "experience", event.target.value)} /></label>
         </fieldset>)}
       </section>}

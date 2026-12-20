@@ -4,7 +4,7 @@ import {
   applicationDepartmentIds,
   applicationDepartments,
 } from "@/lib/content-types";
-import { defaultSiteSettings, type PublicSiteData, type SiteSettings } from "@/lib/content-types";
+import { defaultSiteSettings, initialPublicSiteData, type PublicSiteData, type SiteSettings } from "@/lib/content-types";
 
 const isHttpsUrl = (value: string) => {
   try {
@@ -106,14 +106,13 @@ const baseApplicationInputSchema = z.object({
   website: z.string().max(0).optional(),
 });
 
-const committeeOptions = applicationDepartments.DELEGE.fields.find((field) => field.key === "firstCommission")?.options ?? [];
 const delegationRosterSchema = z.array(z.object({
   fullName: z.string().trim().min(2).max(120),
   schoolOrWorkplace: z.string().trim().min(2).max(160),
   grade: z.enum(["Hazırlık", "9", "10", "11", "12", "Mezun"]),
   email: z.string().trim().email().max(254),
-  firstCommission: z.string().refine((value) => committeeOptions.includes(value)),
-  secondCommission: z.string().refine((value) => committeeOptions.includes(value)),
+  firstCommission: z.string().trim().min(2).max(120),
+  secondCommission: z.string().trim().min(2).max(120),
   phone: z.string().regex(/^0[0-9]{3} ?[0-9]{3} ?[0-9]{2} ?[0-9]{2}$/),
   experience: z.string().trim().max(1200),
 })).min(5).max(20);
@@ -175,7 +174,7 @@ export const applicationInputSchema = baseApplicationInputSchema.superRefine(
         });
       }
 
-      if (field.type === "select" && answer && !field.options?.includes(answer)) {
+      if (field.type === "select" && answer && !["firstCommission", "secondCommission"].includes(field.key) && !field.options?.includes(answer)) {
         context.addIssue({
           code: "custom",
           path: ["departmentAnswers", field.key],
@@ -232,6 +231,7 @@ export async function getPublicSiteData(): Promise<PublicSiteData> {
   let team: PublicSiteData["team"] = [];
   let speakers: PublicSiteData["speakers"] = [];
   let sponsors: PublicSiteData["sponsors"] = [];
+  let commissions: PublicSiteData["commissions"] = initialPublicSiteData.commissions;
 
   try {
     const sql = getSql();
@@ -263,11 +263,12 @@ export async function getPublicSiteData(): Promise<PublicSiteData> {
         refundPolicy: String(row.refund_policy ?? ""),
       };
     }
-    const [announcementRows, teamRows, speakerRows, sponsorRows] = await Promise.all([
+    const [announcementRows, teamRows, speakerRows, sponsorRows, commissionRows] = await Promise.all([
       sql`SELECT id, title, body, author_label, created_at FROM announcements WHERE published = true ORDER BY created_at DESC LIMIT 6`,
       sql`SELECT id, name, title, image_url, bio FROM people WHERE section = 'team' AND visible = true ORDER BY sort_order, created_at`,
       sql`SELECT id, name, title, image_url, bio FROM people WHERE section = 'speaker' AND visible = true ORDER BY sort_order, created_at`,
       sql`SELECT id, name, logo_url, website_url FROM sponsors WHERE visible = true ORDER BY sort_order, created_at`,
+      sql`SELECT id, slug, name, description, president_name, topics, sort_order, visible, created_at, updated_at FROM commissions WHERE visible = true ORDER BY sort_order, created_at`,
     ]);
     announcements = announcementRows.map((item) => ({
       id: String(item.id), title: String(item.title), body: String(item.body),
@@ -283,6 +284,11 @@ export async function getPublicSiteData(): Promise<PublicSiteData> {
       id: String(item.id), name: String(item.name), logoUrl: String(item.logo_url ?? ""),
       websiteUrl: String(item.website_url ?? ""),
     }));
+    commissions = commissionRows.length ? commissionRows.map((item) => ({
+      id: String(item.id), slug: String(item.slug), name: String(item.name), description: String(item.description ?? ""),
+      presidentName: String(item.president_name ?? ""), topics: Array.isArray(item.topics) ? item.topics.map(String) : [],
+      sortOrder: Number(item.sort_order), visible: Boolean(item.visible), createdAt: toIsoDate(item.created_at), updatedAt: toIsoDate(item.updated_at),
+    })) : initialPublicSiteData.commissions;
   } catch (error) {
     console.error("Failed to load public site content; using fallback values.", error);
   }
@@ -294,5 +300,6 @@ export async function getPublicSiteData(): Promise<PublicSiteData> {
     team,
     speakers,
     sponsors,
+    commissions,
   };
 }

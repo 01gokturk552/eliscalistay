@@ -3,6 +3,7 @@ import { getSql } from "@/lib/db";
 import { applicationInputSchema } from "@/lib/site-data";
 import { isSameOrigin } from "@/lib/admin-auth";
 import { createHash, randomBytes } from "node:crypto";
+import { applicationDepartments } from "@/lib/content-types";
 
 export async function POST(request: Request) {
   const startedAt = performance.now();
@@ -36,6 +37,18 @@ export async function POST(request: Request) {
       : [];
 
     const sql = getSql();
+    const hasCommissionPreferences = applicationDepartments[application.department].fields.some((field) => field.key === "firstCommission" || field.key === "secondCommission");
+    if (hasCommissionPreferences || application.department === "DELEGASYON") {
+      const commissionRows = await sql`SELECT name FROM commissions WHERE visible = true ORDER BY sort_order`;
+      const defaultCommissionNames = applicationDepartments.DELEGE.fields.find((field) => field.key === "firstCommission")?.options ?? [];
+      const allowedCommissionNames = new Set(commissionRows.length ? commissionRows.map((row) => String(row.name)) : defaultCommissionNames);
+      const individualPreferences = [application.departmentAnswers.firstCommission, application.departmentAnswers.secondCommission].filter(Boolean);
+      const delegationPreferences = delegationMembers.flatMap((member) => [member.firstCommission, member.secondCommission]).filter(Boolean);
+      if ([...individualPreferences, ...delegationPreferences].some((name) => !allowedCommissionNames.has(name))) {
+        outcome = "invalid";
+        return Response.json({ error: "Komisyon tercihlerinden biri güncel listede bulunmuyor. Lütfen tercihlerinizi yenileyip tekrar gönderin." }, { status: 400 });
+      }
+    }
     const settingsRows = await sql`SELECT application_open, application_deadline, application_policy_url, application_capacity, participant_capacity FROM event_settings WHERE id = 1`;
     const settings = settingsRows[0];
 

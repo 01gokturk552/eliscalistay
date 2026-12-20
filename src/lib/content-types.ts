@@ -249,6 +249,7 @@ export type PublicSiteData = {
   team: PublicPerson[];
   speakers: PublicPerson[];
   sponsors: PublicSponsor[];
+  commissions: Commission[];
 };
 
 export const defaultSiteSettings: SiteSettings = {
@@ -278,6 +279,9 @@ export const initialPublicSiteData: PublicSiteData = {
   team: [],
   speakers: [],
   sponsors: [],
+  commissions: (applicationDepartments.DELEGE.fields.find((field) => field.key === "firstCommission")?.options ?? []).map((name, index) => ({
+    id: String(index + 1), slug: "", name, description: "", presidentName: "", topics: [], sortOrder: index + 1, visible: true, createdAt: "", updatedAt: "",
+  })),
 };
 
 export type Commission = {
