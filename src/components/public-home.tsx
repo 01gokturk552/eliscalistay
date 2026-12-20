@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import {
   CarouselControls,
@@ -109,13 +110,13 @@ export default function PublicHome() {
           </div>
           <div className="hero-main home-hero-main">
             <div className="hero-copy home-hero-copy">
-              <p className="hero-kicker">BİR FİKİR, BİN DEĞİŞİM</p>
+              <p className="hero-kicker">SORGULA · DÜŞÜN · DÖNÜŞTÜR</p>
               <h1 id="hero-title">
                 ELİS
                 <br /> <span>ÇALIŞTAY</span>
               </h1>
               <p className="hero-description">
-                Dijital çağda eleştirel düşünme, medya okuryazarlığı ve etik üzerine gençlerin sorgulama kültürünü geliştirmek için bir araya geliyoruz.
+                Dijital çağın sorularını birlikte ele alıyor, gençlerin fikirleriyle geleceğe yeni bir yön veriyoruz.
               </p>
               <div className="event-details">
                 <div className="event-detail">
@@ -130,18 +131,22 @@ export default function PublicHome() {
               </div>
               <div className="hero-actions">
                 <Link className="button button-dark" href="/basvuru">
-                  Ekibe başvur <span aria-hidden="true">↘</span>
+                  Başvuru türlerini gör <span aria-hidden="true">↘</span>
                 </Link>
-                <Link className="text-link" href="/ekip">
-                  Ekibimizle tanış <span aria-hidden="true">↗</span>
+                <Link className="text-link" href="#komisyonlar">
+                  Komisyonları keşfet <span aria-hidden="true">↗</span>
                 </Link>
               </div>
             </div>
-            <AnnouncementsPhone
-              announcements={site.announcements}
-              activities={site.activities}
-              siteError={siteError}
-            />
+            <div className="hero-art" aria-label="ELİS Çalıştayı sorgulama temalı görseli">
+              <div className="hero-art-orbit hero-art-orbit-one" />
+              <div className="hero-art-orbit hero-art-orbit-two" />
+              <span className="hero-art-index">01 — 09</span>
+              <Image src="/elis-calistay-logo.png" alt="ELİS Çalıştay logosu" fill priority sizes="(max-width: 560px) 80vw, 40vw" />
+              <span className="hero-art-question">?</span>
+              <p>Bir soru,<br /><em>yeni bir bakış.</em></p>
+              <span className="hero-art-caption">GENÇLERİN FİKİRLERİYLE 2027</span>
+            </div>
           </div>
           <div className="hero-footer">
             <span className="event-fact">
@@ -174,6 +179,23 @@ export default function PublicHome() {
             <b>◆</b>
           </div>
         </div>
+
+        <section className="theme-section section-wrap" aria-labelledby="theme-title">
+          <div className="section-label"><span>01 / FİKRİN PEŞİNDE</span><span>MERAKTAN DEĞİŞİME</span></div>
+          <div className="theme-layout">
+            <p className="eyebrow">BU YILIN ODAĞI · SORGULAMA</p>
+            <div>
+              <h2 id="theme-title">Cevaplardan önce<br /><span>doğru sorular gelir.</span></h2>
+              <p className="theme-description">Bilgi hızla çoğalırken onu anlamlandırmak, farklı sesleri dinlemek ve kendi fikrini kurmak daha da değerli. ELİS’te gençler, bugünün dünyasını birlikte sorguluyor.</p>
+              <div className="theme-pillars"><span>01 <b>Eleştirel düşünme</b></span><span>02 <b>Dijital farkındalık</b></span><span>03 <b>Etik ve empati</b></span></div>
+            </div>
+          </div>
+        </section>
+
+        <section className="news-showcase section-wrap" aria-label="Çalıştay duyuruları">
+          <div className="news-showcase-copy"><p className="eyebrow">ELİS’TEN HABERLER</p><h2>Burada olan,<br /><span>burada duyulur.</span></h2><p>Başvuru süreci, program ve çalıştaydan notlar tek yerde.</p></div>
+          <AnnouncementsPhone announcements={site.announcements} activities={site.activities} siteError={siteError} />
+        </section>
 
         <section
           className="commissions section-wrap"
