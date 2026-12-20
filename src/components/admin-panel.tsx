@@ -161,6 +161,7 @@ function toDatetimeLocalInput(value: string) {
 export async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
   const response = await fetch(url, {
     ...init,
+    signal: init?.signal ?? AbortSignal.timeout(20000),
     headers: {
       ...(init?.body ? { "Content-Type": "application/json" } : {}),
       ...init?.headers,

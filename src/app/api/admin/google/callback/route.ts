@@ -49,12 +49,16 @@ export async function GET(request: Request) {
     expires_in?: number;
     error?: string;
   } | null;
-  if (!tokenResponse.ok || !tokens?.refresh_token) {
+  if (!tokenResponse.ok || !tokens?.access_token) {
     return jsonError(
       tokens?.error ?? "Google yetkilendirmesi tamamlanamadı.",
       400,
     );
   }
+
+  const existingGoogle = await getIntegration<{ refresh_token?: string }>("google");
+  const refreshToken = tokens.refresh_token ?? existingGoogle?.refresh_token;
+  if (!refreshToken) return jsonError("Google yenileme anahtarı alınamadı. Bağlantıyı yeniden başlatın.", 400);
 
   let email = "";
   if (tokens.access_token) {
@@ -69,7 +73,7 @@ export async function GET(request: Request) {
   }
 
   await setIntegration("google", {
-    refresh_token: tokens.refresh_token,
+    refresh_token: refreshToken,
     access_token: tokens.access_token,
     access_token_expires_at: tokens.access_token
       ? Date.now() + (tokens.expires_in ?? 3600) * 1000

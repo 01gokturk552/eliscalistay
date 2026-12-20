@@ -55,6 +55,8 @@ type IntegrationStatus = {
   instagramConfigured: boolean;
 };
 
+type MailboxMessage = { id: string; subject: string; from: string; to: string; date: string; snippet: string };
+
 const statusLabels: Record<string, string> = {
   scheduled: "Zamanlandı",
   publishing: "Yayınlanıyor",
@@ -485,22 +487,46 @@ export function MailModule({
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [sendAtValue, setSendAtValue] = useState("");
+  const [folder, setFolder] = useState<"inbox" | "sent">("inbox");
+  const [messages, setMessages] = useState<MailboxMessage[]>([]);
+  const [mailError, setMailError] = useState("");
+  const [composing, setComposing] = useState(false);
+
+  function startGoogleConnect() {
+    // OAuth needs a full-page redirect for Google's authorization handshake.
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+    window.location.href = "/api/admin/google/start";
+  }
 
   const load = useCallback(async () => {
     setLoading(true);
     try {
+      setError("");
       const [nextCampaigns, nextIntegrations] = await Promise.all([
         requestJson<MailCampaign[]>("/api/admin/mail-campaigns"),
         requestJson<IntegrationStatus>("/api/admin/integrations"),
       ]);
       setCampaigns(nextCampaigns);
       setIntegrations(nextIntegrations);
+      if (nextIntegrations.googleConnected) {
+        try {
+          const nextMessages = await requestJson<MailboxMessage[]>(`/api/admin/mailbox?department=${department}&folder=${folder}`);
+          setMessages(nextMessages);
+          setMailError("");
+        } catch (mailLoadError) {
+          setMessages([]);
+          setMailError(mailLoadError instanceof Error ? mailLoadError.message : "Posta kutusu yüklenemedi.");
+        }
+      } else {
+        setMessages([]);
+        setMailError("");
+      }
     } catch (loadError) {
       setError(loadError instanceof Error ? loadError.message : "Yüklenemedi.");
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [department, folder]);
 
   useEffect(() => {
     const timer = setTimeout(() => setSendAtValue(currentIstanbulDateTimeInput()), 0);
@@ -531,7 +557,8 @@ export function MailModule({
         }),
       });
       form.reset();
-      setNotice("Kampanya planlandı — tarihi gelince gönderilecek.");
+      setComposing(false);
+      setNotice("Mail gönderim kuyruğuna eklendi.");
       await load();
     } catch (submitError) {
       setError(submitError instanceof Error ? submitError.message : "Oluşturulamadı.");
@@ -563,8 +590,12 @@ export function MailModule({
   }
 
   return (
-    <div className="admin-stack">
-      <form className="admin-form" onSubmit={onSubmit}>
+    <div className="admin-stack mail-module">
+      <section className="mailbox-panel" aria-label={`${department === "IK" ? "İK" : "Finans"} mail kutusu`}>
+        <div className="mailbox-toolbar"><div className="mailbox-tabs"><button type="button" className={folder === "inbox" ? "is-active" : ""} onClick={() => setFolder("inbox")}>Gelen</button><button type="button" className={folder === "sent" ? "is-active" : ""} onClick={() => setFolder("sent")}>Gönderilen</button></div><div className="mailbox-actions"><button type="button" className="mail-refresh" onClick={() => void load()}>Yenile</button><button type="button" className="mail-compose-trigger" onClick={() => setComposing((current) => !current)}>{composing ? "Posta kutusu" : "Yeni mail"}</button></div></div>
+        {integrations?.googleEmail && <p className="mailbox-account">Bağlı hesap: {integrations.googleEmail} · {department === "IK" ? "İnsan Kaynakları" : "Finans"}</p>}
+        <ModuleMessage error={error} notice={notice} />
+        {composing ? <form className="mail-compose-form" onSubmit={onSubmit}>
         <h3>Yeni mail kampanyası</h3>
         <input type="hidden" name="department" value={department} />
         <label>Konu<input name="subject" required minLength={3} maxLength={200} /></label>
@@ -592,12 +623,16 @@ export function MailModule({
         {integrations?.googleConnected && integrations.googleEmail && (
           <p className="admin-form-note">Bağlı hesap: {integrations.googleEmail}</p>
         )}
-        <button className="button button-dark" type="submit" disabled={saving}>
-          {saving ? "Kaydediliyor…" : "Planla"} <span aria-hidden="true">↗</span>
+        <div className="mail-compose-actions"><button className="button button-dark" type="submit" disabled={saving}>
+          {saving ? "Gönderiliyor…" : "Gönder"} <span aria-hidden="true">↗</span>
         </button>
-      </form>
+        <button className="mail-refresh" type="button" onClick={() => setComposing(false)}>Vazgeç</button></div>
+      </form> : <div className="mailbox-list">
+        {loading ? <p className="mailbox-empty">Posta kutusu yükleniyor…</p> : !integrations?.googleConnected ? <div className="mailbox-empty">Posta kutusunu görmek için Google hesabı bağlanmalı.{canManageGoogle && integrations?.googleOAuthConfigured && <> <button type="button" className="mailbox-link" onClick={startGoogleConnect}>Google hesabını bağla ↗</button></>}</div> : mailError ? <div className="mailbox-error" role="alert"><p>{mailError}</p>{canManageGoogle && <button type="button" className="mailbox-link" onClick={startGoogleConnect}>Gmail okuma izni için Google hesabını yeniden bağla ↗</button>}<button type="button" className="mail-refresh" onClick={() => void load()}>Tekrar dene</button></div> : messages.length === 0 ? <p className="mailbox-empty">Bu klasörde ileti bulunmuyor.</p> : messages.map((message) => <article className="mailbox-message" key={message.id}><div><h3>{message.subject}</h3><p>{folder === "inbox" ? message.from : `Alıcı: ${message.to}`}</p><small>{message.date ? new Date(message.date).toLocaleString("tr-TR") : ""}</small></div><p>{message.snippet}</p></article>)}
+      </div>}
+      </section>
       <div className="admin-record-list">
-        <h3>Kampanyalar ({campaigns.filter((c) => c.department === department).length})</h3>
+        <h3>Gönderim kayıtları ({campaigns.filter((c) => c.department === department).length})</h3>
         {loading && <p>Yükleniyor…</p>}
         {!loading && campaigns.filter((c) => c.department === department).length === 0 && (
           <p>Henüz kampanya yok.</p>

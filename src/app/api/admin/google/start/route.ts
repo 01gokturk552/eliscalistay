@@ -28,7 +28,7 @@ export async function GET(request: Request) {
     client_id: process.env.GOOGLE_CLIENT_ID!,
     redirect_uri: redirectUri,
     response_type: "code",
-    scope: "openid email https://www.googleapis.com/auth/gmail.send",
+    scope: "openid email https://www.googleapis.com/auth/gmail.send https://www.googleapis.com/auth/gmail.readonly",
     access_type: "offline",
     prompt: "consent",
     state,

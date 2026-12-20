@@ -150,6 +150,11 @@ export function ApplicationForm({
     setDelegationParticipants((current) => current.map((participant, participantIndex) => participantIndex === index ? { ...participant, [field]: value } : participant));
   }
 
+  function syncDelegationCount(next: DelegationParticipant[]) {
+    setDelegationParticipants(next);
+    setApplication((current) => ({ ...current, departmentAnswers: { ...current.departmentAnswers, participantCount: String(next.length) } }));
+  }
+
   async function submitApplication(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (application.motivation.trim().split(/\s+/).filter(Boolean).length < motivationMinimum) {
@@ -311,8 +316,10 @@ export function ApplicationForm({
       {isDelegation && <section className="form-wide" aria-label="Delegasyon katılımcıları">
         <h3>Katılımcı bilgileri</h3>
         <p>Her katılımcı için ayrı bilgileri girin. Ödeme tamamlandığında her biri için ayrı QR kodu hazırlanır.</p>
-        {delegationParticipants.map((participant, index) => <fieldset className="form-wide" key={index}>
+        <div className="delegation-members-heading"><span>{delegationParticipants.length} / 20 katılımcı</span><button type="button" className="delegation-add-button" disabled={delegationParticipants.length >= 20} onClick={() => syncDelegationCount([...delegationParticipants, emptyDelegationParticipant()])}>+ Yeni katılımcı ekle</button></div>
+        {delegationParticipants.map((participant, index) => <fieldset className="form-wide delegation-member-card" key={index}>
           <legend>Katılımcı {index + 1}</legend>
+          {delegationParticipants.length > 5 && <button type="button" className="delegation-remove-button" onClick={() => syncDelegationCount(delegationParticipants.filter((_, participantIndex) => participantIndex !== index))}>Katılımcıyı kaldır</button>}
           <label>Adı ve soyadı<input required minLength={2} maxLength={120} value={participant.fullName} onChange={event => updateDelegationParticipant(index, "fullName", event.target.value)} /></label>
           <label>Okul / kurum<input required minLength={2} maxLength={160} value={participant.schoolOrWorkplace} onChange={event => updateDelegationParticipant(index, "schoolOrWorkplace", event.target.value)} /></label>
           <label>Sınıf<select required value={participant.grade} onChange={event => updateDelegationParticipant(index, "grade", event.target.value)}><option value="">Seçiniz</option>{["Hazırlık", "9", "10", "11", "12", "Mezun"].map(grade => <option key={grade}>{grade}</option>)}</select></label>

@@ -61,42 +61,9 @@ export default async function CommissionPage({ params }: { params: Promise<{ slu
               {commission.description}
             </p>
           </div>
-          <div className="about-grid">
-            <div className="about-copy">
-              <p className="eyebrow" style={{ color: "var(--accent)", marginBottom: "16px" }}>
-                KOMİSYON BAŞKANI
-              </p>
-              <h3 style={{ fontSize: "24px", marginBottom: "12px" }}>
-                {commission.presidentName}
-              </h3>
-              <p>
-                Komisyon başkanı olarak {commission.name}’ın tüm faaliyetlerini
-                yönetiyor ve koordine ediyor.
-              </p>
-            </div>
-          </div>
-          <div className="section-label" style={{ marginTop: "40px", marginBottom: "20px" }}>
-            <span>KONULAR</span>
-            <span>GÖREVLENME ALANLAR</span>
-          </div>
-          <div className="about-grid">
-            <div className="about-copy">
-              <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
-                {commission.topics.map((topic, index) => (
-                  <li key={index} style={{ 
-                    padding: "12px 0", 
-                    borderBottom: "1px solid var(--line)",
-                    color: "#b7b1b2",
-                    fontSize: "14px"
-                  }}>
-                    <span style={{ color: "var(--accent)", marginRight: "10px" }}>
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    {topic}
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div className="commission-detail-panel">
+            <section><h2>KOMİSYON BAŞKANI</h2><p className="commission-president">{commission.presidentName || "Yakında açıklanacak"}</p></section>
+            <section><h2>ÇALIŞMA BAŞLIKLARI</h2>{commission.topics.length ? <ul className="commission-topic-list">{commission.topics.map((topic, index) => <li key={`${topic}-${index}`}><span>{String(index + 1).padStart(2, "0")}</span>{topic}</li>)}</ul> : <p className="page-heading-copy">Çalışma başlıkları yakında açıklanacak.</p>}</section>
           </div>
           <div className="page-controls">
             <Link className="button button-dark" href="/komisyonlar">

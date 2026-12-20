@@ -108,3 +108,40 @@ export async function sendCampaignEmail(input: {
     throw new Error(`Gmail gönderimi başarısız (${response.status}). ${detail.slice(0, 200)}`);
   }
 }
+
+export type GmailMessageSummary = {
+  id: string;
+  subject: string;
+  from: string;
+  to: string;
+  date: string;
+  snippet: string;
+};
+
+export async function listGoogleMessages(folder: "inbox" | "sent"): Promise<GmailMessageSummary[]> {
+  const accessToken = await getGoogleAccessToken();
+  if (!accessToken) throw new Error("Google hesabı bağlı değil.");
+
+  const params = new URLSearchParams({ q: folder === "inbox" ? "in:inbox" : "in:sent", maxResults: "25" });
+  const listResponse = await fetch(`https://gmail.googleapis.com/gmail/v1/users/me/messages?${params}`, {
+    headers: { Authorization: `Bearer ${accessToken}` },
+    cache: "no-store",
+  });
+  if (!listResponse.ok) {
+    const body = await listResponse.text().catch(() => "");
+    if (listResponse.status === 403) throw new Error("Gelen ve gönderilen kutuları için Google hesabını yeniden bağla: Gmail okuma izni gerekli.");
+    throw new Error(`Gmail iletileri alınamadı (${listResponse.status}). ${body.slice(0, 180)}`);
+  }
+  const list = await listResponse.json() as { messages?: Array<{ id: string }> };
+  const messages = await Promise.all((list.messages ?? []).map(async ({ id }) => {
+    const response = await fetch(`https://gmail.googleapis.com/gmail/v1/users/me/messages/${encodeURIComponent(id)}?format=metadata&metadataHeaders=From&metadataHeaders=To&metadataHeaders=Subject&metadataHeaders=Date`, {
+      headers: { Authorization: `Bearer ${accessToken}` }, cache: "no-store",
+    });
+    if (!response.ok) throw new Error("Gmail ileti ayrıntısı alınamadı.");
+    const message = await response.json() as { id: string; snippet?: string; internalDate?: string; payload?: { headers?: Array<{ name: string; value: string }> } };
+    const headers = message.payload?.headers ?? [];
+    const header = (name: string) => headers.find((item) => item.name.toLowerCase() === name.toLowerCase())?.value ?? "";
+    return { id: message.id, subject: header("Subject") || "(Konu yok)", from: header("From"), to: header("To"), date: header("Date") || (message.internalDate ? new Date(Number(message.internalDate)).toISOString() : ""), snippet: message.snippet ?? "" };
+  }));
+  return messages;
+}

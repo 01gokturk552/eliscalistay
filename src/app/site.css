@@ -174,6 +174,95 @@ a.contact-card:hover { transform: translateY(-2px); border-color: var(--accent);
   .theme-section { padding-top: 80px; padding-bottom: 80px; }
   .news-showcase { grid-template-columns: 1fr; gap: 32px; padding-top: 65px; padding-bottom: 72px; }
 }
+
+/* Public page refinements */
+.about-values-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; padding: 16px 0 54px; }
+.about-value-card { min-height: 285px; padding: clamp(24px, 4vw, 44px); border: 1px solid #303030; border-radius: 4px; background: linear-gradient(145deg, #151515, #090909); }
+.about-value-card > span, .about-info-grid article > span { color: #aaa; font: 10px var(--mono); letter-spacing: .12em; }
+.about-value-card h2 { max-width: 450px; margin: 40px 0 16px; font: 500 clamp(32px, 4vw, 52px)/1 var(--display-font); }
+.about-value-card p, .about-info-grid p { max-width: 520px; margin: 0; color: #b9b9b7; font-size: 12px; line-height: 1.85; }
+.about-info-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 52px 0 76px; }
+.about-info-grid article { min-height: 230px; padding: 24px; border: 1px solid var(--line); background: #0a0a0a; }
+.about-info-grid h2 { margin: 25px 0 12px; font-size: 18px; letter-spacing: -.04em; }
+.about-cta { display: flex; align-items: end; justify-content: space-between; gap: 20px; padding: 38px 0; border-top: 1px solid var(--line); }
+.about-cta h2 { margin: 0; font: 500 clamp(40px, 5vw, 64px)/.95 var(--display-font); }
+.commission-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.commission-card { min-height: 250px; padding: 26px; border-radius: 3px; }
+.commission-card h3 { max-width: 300px; margin-top: 62px; font: 600 clamp(19px, 2vw, 26px)/1.15 var(--font); letter-spacing: -.05em; }
+.commission-card p { max-width: 290px; color: #aaa; font-size: 11px; line-height: 1.8; }
+.commission-detail-panel { display: grid; grid-template-columns: .85fr 1.15fr; gap: 32px; padding: 32px; border: 1px solid var(--line); background: #0b0b0b; }
+.commission-detail-panel h2 { margin: 0 0 14px; font-size: 12px; letter-spacing: .1em; }
+.commission-president { margin: 0; font: 500 clamp(24px, 3vw, 38px)/1.1 var(--display-font); }
+.commission-topic-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin: 0; padding: 0; list-style: none; }
+.commission-topic-list li { display: flex; gap: 12px; padding: 14px; border: 1px solid #252525; color: #d1d1d0; font-size: 12px; }
+.commission-topic-list span { color: #8b8b8b; font: 10px var(--mono); }
+.contact-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.contact-card { min-height: 180px; border-radius: 3px; background: linear-gradient(145deg, #121212, #080808); }
+.contact-message-form { max-width: 850px; margin-top: 48px; padding: clamp(22px, 4vw, 42px); border: 1px solid #303030; background: #0b0b0b; }
+.contact-message-form h2 { font: 500 36px/1 var(--display-font); }
+.contact-message-form > label:not(.honeypot-field) { gap: 9px; color: #dededc; font-size: 11px; }
+.contact-message-form input:not([type="checkbox"]), .contact-message-form textarea, .contact-message-form select { min-height: 48px; padding: 13px 14px; border-radius: 2px; border-color: #393939; background: #111; font: 12px var(--font); }
+.contact-message-form textarea { min-height: 150px; }
+.contact-message-form .button { width: fit-content; min-width: 150px; }
+.faq-page { max-width: 1060px; }
+.faq-list { margin: 30px 0 50px; border-top: 1px solid #343434; }
+.faq-list details { padding: 0; border: 0; border-bottom: 1px solid #343434; background: transparent; }
+.faq-list summary { display: grid; grid-template-columns: 45px 1fr 28px; gap: 10px; align-items: center; padding: 22px 2px; list-style: none; font-size: 13px; }
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary > span { color: #929292; font: 10px var(--mono); }
+.faq-list summary > b { color: #bbb; font-size: 22px; font-weight: 400; text-align: right; transition: transform .2s ease; }
+.faq-list details[open] summary > b { transform: rotate(45deg); }
+.faq-list details > p { max-width: 760px; margin: -2px 38px 22px 57px; color: #aaa; font-size: 12px; line-height: 1.8; }
+.faq-contact { display: flex; justify-content: space-between; align-items: end; padding: 28px; border: 1px solid #303030; background: #0c0c0c; }
+.faq-contact h2 { margin: 0; font: 500 38px var(--display-font); }
+.delegation-members-heading { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 16px 0 12px; color: #bbb; font: 10px var(--mono); }
+.delegation-add-button, .delegation-remove-button { padding: 10px 14px; border: 1px solid #555; border-radius: 2px; color: var(--white); background: #141414; cursor: pointer; font: 600 10px var(--font); }
+.delegation-add-button:hover, .delegation-remove-button:hover { border-color: #ddd; }
+.delegation-add-button:disabled { opacity: .5; cursor: not-allowed; }
+.delegation-member-card { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 12px; padding: 22px; border: 1px solid #303030; }
+.delegation-member-card legend { padding: 0 8px; color: #ddd; font-size: 12px; font-weight: 700; }
+.delegation-remove-button { grid-column: 1 / -1; justify-self: end; padding: 7px 10px; color: #bbb; }
+.mailbox-panel { display: grid; gap: 0; border: 1px solid #303030; background: #090909; }
+.mailbox-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 18px; border-bottom: 1px solid #2a2a2a; }
+.mailbox-tabs, .mailbox-actions, .mail-compose-actions { display: flex; align-items: center; gap: 8px; }
+.mailbox-tabs button, .mail-refresh, .mail-compose-trigger { min-height: 38px; padding: 0 15px; border: 1px solid #383838; border-radius: 24px; color: #ddd; background: transparent; cursor: pointer; font-size: 11px; }
+.mailbox-tabs button.is-active, .mail-compose-trigger { border-color: #e8e8e6; color: #080808; background: #e8e8e6; }
+.mail-compose-trigger { border-radius: 4px; }
+.mailbox-account { margin: 0; padding: 0 18px 12px; color: #888; font-size: 10px; }
+.mailbox-list { min-height: 160px; }
+.mailbox-empty { margin: 0; padding: 26px 18px; color: #aaa; font-size: 12px; }
+.mailbox-error { display: grid; justify-items: start; gap: 9px; padding: 22px 18px; color: #e0b9b9; font-size: 12px; }
+.mailbox-error p { margin: 0; }
+.mailbox-error a { color: #eee; text-decoration: underline; }
+.mailbox-message { display: grid; grid-template-columns: minmax(180px, .8fr) 1.2fr; gap: 18px; padding: 17px 18px; border-bottom: 1px solid #242424; }
+.mailbox-message h3 { margin: 0 0 6px; color: #eee; font-size: 12px; }
+.mailbox-message p { margin: 0 0 5px; color: #aaa; font-size: 10px; line-height: 1.6; }
+.mailbox-message small { color: #777; font-size: 9px; }
+.mail-compose-form { display: grid; gap: 15px; padding: 22px; }
+.mail-compose-form h3 { margin: 0 0 3px; }
+.mail-compose-form > label { display: grid; gap: 7px; color: #ccc; font-size: 11px; }
+.mail-compose-form input, .mail-compose-form textarea { width: 100%; min-height: 45px; padding: 12px; border: 1px solid #383838; color: #f2f2f0; background: #151515; font: 12px var(--font); }
+.mail-compose-form textarea { resize: vertical; }
+.mail-compose-actions .mail-refresh { border-radius: 3px; }
+@media (max-width: 800px) { .commission-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .about-info-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .about-values-grid, .about-info-grid, .commission-grid, .contact-grid { grid-template-columns: 1fr; } .about-value-card { min-height: 0; } .about-value-card h2 { margin-top: 30px; } .about-cta, .faq-contact { align-items: start; flex-direction: column; } .commission-detail-panel, .commission-topic-list, .delegation-member-card, .mailbox-message { grid-template-columns: 1fr; } .mailbox-toolbar { align-items: stretch; flex-direction: column; } .mailbox-actions { justify-content: space-between; } .mailbox-message { gap: 7px; } .faq-list summary { grid-template-columns: 32px 1fr 20px; font-size: 12px; } .faq-list details > p { margin-left: 42px; } }
+
+/* Match remaining home accents to the monochrome ELİS logo */
+.home-hero-copy h1 span, .hero-art-question { color: #e6e6e4; }
+.hero-art-orbit-two { border-color: rgba(255,255,255,.24); }
+.home-hero { background: radial-gradient(ellipse at 77% 42%, #191919 0, #080808 39%, #000 73%); }
+.hero-art { background: radial-gradient(ellipse at 50% 44%, #292929 0, #141414 36%, #080808 73%); }
+.hero-art-orbit-two { border-color: rgba(255,255,255,.24); }
+.commission-card { background: linear-gradient(145deg, #141414, #070707 70%); }
+.commission-card::after { border-color: rgba(255,255,255,.2); }
+.commission-card:hover { border-color: #777; background: #171717; }
+.closing-cta { background: radial-gradient(ellipse at 50% 120%, #262626, #080808 66%); }
+.application-type-card:hover, .department-card:hover { border-color: #aaa; }
+.application-type-card .card-link span { color: #ddd; }
+.department-code { color: #ddd; }
+.contact-message-form .admin-alert { grid-column: 1 / -1; }
+.delegation-member-card > label { display: grid; gap: 7px; color: #d6d6d4; font-size: 10px; font-weight: 600; }
+.delegation-member-card input, .delegation-member-card select, .delegation-member-card textarea { width: 100%; min-height: 42px; padding: 10px 12px; border: 1px solid #333; color: #fff; background: #0a0a0a; font: 11px var(--font); }
 @media (prefers-reduced-motion: reduce) { .hero-art > img { animation: none; } }
 
 /* Monochrome palette drawn from the ELİS mark */
