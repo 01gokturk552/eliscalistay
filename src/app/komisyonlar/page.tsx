@@ -42,21 +42,21 @@ export default async function KomisyonlarPage() {
       <main>
         <section className="section-wrap page-hero">
           <div className="section-label">
-            <span>KOMİSYONLAR</span>
-            <span>ETKİNLİK YÖNETİMİ</span>
+            <span>KOMİTELER</span>
+            <span>AKADEMİK KOMİTELER</span>
           </div>
           <div className="page-heading">
             <div>
-              <p className="eyebrow">KOMİSYONLARIMIZ</p>
+              <p className="eyebrow">AKADEMİK KOMİTELER</p>
               <h1>
-                Her komisyon
+                Her komite
                 <br />
                 <span>kendi alanında.</span>
               </h1>
             </div>
             <p className="page-heading-copy">
-              ELİS ÇALIŞTAY’ın her yönünü yöneten komisyonlarımız
-              ile tanışın.
+              ELİS ULUSAL FORUM'un akademik tartışma alanlarını temsil eden
+              komitelerimiz ile tanışın.
             </p>
           </div>
           <div className="commission-grid">

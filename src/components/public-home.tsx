@@ -21,7 +21,7 @@ function AnnouncementsPhone({
   siteError: string;
 }) {
   return (
-    <aside className="phone-stage" aria-label="ELİS ÇALIŞTAY duyuruları">
+    <aside className="phone-stage" aria-label="ELİS ULUSAL FORUM duyuruları">
       <div className="phone-glow" aria-hidden="true" />
       <div className="iphone">
         <div className="iphone-screen">
@@ -81,7 +81,7 @@ function AnnouncementsPhone({
         </div>
       </div>
       <p className="phone-caption">
-        <span className="live-dot" /> ELİS ÇALIŞTAY’DAN · CANLI DUYURULAR
+        <span className="live-dot" /> ELİS ULUSAL FORUM'DAN · CANLI DUYURULAR
       </p>
     </aside>
   );
@@ -102,21 +102,21 @@ export default function PublicHome() {
         >
           <div className="hero-topline">
             <span className="eyebrow">
-              <span className="live-dot" /> ELİS ÇALIŞTAY 2027
+              <span className="live-dot" /> ELİS ULUSAL FORUM 2027
             </span>
             <span className="hero-edition">
-              TEMA: <span>SORGULAMA</span>
+              TEMA: <span>EUROPE</span>
             </span>
           </div>
           <div className="hero-main home-hero-main">
             <div className="hero-copy home-hero-copy">
-              <p className="hero-kicker">SORGULA · DÜŞÜN · DÖNÜŞTÜR</p>
+              <p className="hero-kicker">AKADEMİK TARTIŞMA · ARAŞTIRMA · DİPLOMASİ</p>
               <h1 id="hero-title">
                 ELİS
-                <br /> <span>ÇALIŞTAY</span>
+                <br /> <span>ULUSAL FORUM</span>
               </h1>
               <p className="hero-description">
-                Dijital çağın sorularını birlikte ele alıyor, gençlerin fikirleriyle geleceğe yeni bir yön veriyoruz.
+                Gençleri akademik tartışma, araştırma, diplomasi, müzakere ve fikir üretimi etrafında bir araya getiren ulusal forum.
               </p>
               <div className="event-details">
                 <div className="event-detail">
@@ -134,18 +134,18 @@ export default function PublicHome() {
                   Başvuru türlerini gör <span aria-hidden="true">↘</span>
                 </Link>
                 <Link className="text-link" href="#komisyonlar">
-                  Komisyonları keşfet <span aria-hidden="true">↗</span>
+                  Komiteleri keşfet <span aria-hidden="true">↗</span>
                 </Link>
               </div>
             </div>
-            <div className="hero-art" aria-label="ELİS Çalıştayı sorgulama temalı görseli">
+            <div className="hero-art" aria-label="ELİS ULUSAL FORUM Avrupa temalı görseli">
               <div className="hero-art-orbit hero-art-orbit-one" />
               <div className="hero-art-orbit hero-art-orbit-two" />
               <span className="hero-art-index">01 — 09</span>
-              <Image src="/elis-calistay-logo.png" alt="ELİS Çalıştay logosu" fill priority sizes="(max-width: 560px) 80vw, 40vw" />
-              <span className="hero-art-question">?</span>
-              <p>Bir soru,<br /><em>yeni bir bakış.</em></p>
-              <span className="hero-art-caption">GENÇLERİN FİKİRLERİYLE 2027</span>
+              <Image src="/elis-calistay-logo.png" alt="ELİS ULUSAL FORUM logosu" fill priority sizes="(max-width: 560px) 80vw, 40vw" />
+              <span className="hero-art-question">2027</span>
+              <p>Europe<br /><em>Akademik</em> Forum</p>
+              <span className="hero-art-caption">ULUSAL AKADEMİK FORUM</span>
             </div>
           </div>
           <div className="hero-footer">
@@ -157,43 +157,81 @@ export default function PublicHome() {
               <span>MEKÂN</span>
               <strong>{site.settings.venue}</strong>
             </span>
-            <a className="scroll-hint" href="#komisyonlar">
+            <a className="scroll-hint" href="#europe">
               AŞAĞI KAYDIR <span aria-hidden="true">↓</span>
             </a>
           </div>
         </section>
 
-        <div className="ticker" aria-label="ELİS ÇALIŞTAY">
+        <div className="ticker" aria-label="ELİS ULUSAL FORUM">
           <div className="ticker-track" aria-hidden="true">
-            <span>YENİ FİKİRLER</span>
+            <span>AKADEMİK TARTIŞMA</span>
             <b>◆</b>
-            <span>YENİ SESLER</span>
+            <span>ARAŞTIRMA</span>
             <b>◆</b>
-            <span>YARATICILIK</span>
+            <span>DİPLOMASİ</span>
             <b>◆</b>
-            <span>YENİ FİKİRLER</span>
+            <span>MÜZAKERE</span>
             <b>◆</b>
-            <span>YENİ SESLER</span>
+            <span>AKADEMİK TARTIŞMA</span>
             <b>◆</b>
-            <span>YARATICILIK</span>
+            <span>ARAŞTIRMA</span>
+            <b>◆</b>
+            <span>DİPLOMASİ</span>
+            <b>◆</b>
+            <span>MÜZAKERE</span>
             <b>◆</b>
           </div>
         </div>
 
-        <section className="theme-section section-wrap" aria-labelledby="theme-title">
-          <div className="section-label"><span>01 / FİKRİN PEŞİNDE</span><span>MERAKTAN DEĞİŞİME</span></div>
+        <section className="theme-section section-wrap" id="europe" aria-labelledby="europe-title">
+          <div className="section-label"><span>01 / EUROPE 2027</span><span>AVRUPA TEMASI</span></div>
           <div className="theme-layout">
-            <p className="eyebrow">BU YILIN ODAĞI · SORGULAMA</p>
+            <p className="eyebrow">BU YILIN ODAĞI · EUROPE</p>
             <div>
-              <h2 id="theme-title">Cevaplardan önce<br /><span>doğru sorular gelir.</span></h2>
-              <p className="theme-description">Bilgi hızla çoğalırken onu anlamlandırmak, farklı sesleri dinlemek ve kendi fikrini kurmak daha da değerli. ELİS’te gençler, bugünün dünyasını birlikte sorguluyor.</p>
-              <div className="theme-pillars"><span>01 <b>Eleştirel düşünme</b></span><span>02 <b>Dijital farkındalık</b></span><span>03 <b>Etik ve empati</b></span></div>
+              <h2 id="europe-title">Avrupa,<br /><span>tarih, kültür ve diplomasi.</span></h2>
+              <p className="theme-description">Avrupa'yı tarih, kültür, diplomasi, hukuk, ekonomi, siyaset ve uluslararası ilişkiler açısından ele alıyoruz. Prestijli akademik kurumların mirasını taşıyan bir forum olarak, Avrupa'nın zengin entelektüel geleneğini gençlerle buluşturuyoruz.</p>
+              <div className="theme-pillars"><span>01 <b>Tarih ve Kültür</b></span><span>02 <b>Diplomasi</b></span><span>03 <b>Uluslararası İlişkiler</b></span><span>04 <b>Hukuk ve Ekonomi</b></span></div>
             </div>
           </div>
         </section>
 
-        <section className="news-showcase section-wrap" aria-label="Çalıştay duyuruları">
-          <div className="news-showcase-copy"><p className="eyebrow">ELİS’TEN HABERLER</p><h2>Burada olan,<br /><span>burada duyulur.</span></h2><p>Başvuru süreci, program ve çalıştaydan notlar tek yerde.</p></div>
+        <section className="section-wrap" id="hakkimizda" aria-labelledby="about-title">
+          <div className="section-label"><span>02 / HAKKIMIZDA</span><span>ELİS ULUSAL FORUM</span></div>
+          <div className="about-grid">
+            <div>
+              <p className="eyebrow">ELİS ULUSAL FORUM</p>
+              <h2 id="about-title">Akademik tartışma,<br /><span>araştırma ve diplomasi.</span></h2>
+              <div className="about-copy">
+                <p>ELİS ULUSAL FORUM, gençleri akademik tartışma, araştırma, diplomasi, müzakere ve fikir üretimi etrafında bir araya getiren ulusal bir forumdur.</p>
+                <p>Prestijli üniversite konferanslarının ciddiyeti ve kurumsal kimliği ile, gençlerin entelektüel gelişimine katkı sağlıyoruz. Katılımcılar, komiteler aracılığıyla akademik düşünme becerilerini geliştirir ve uluslararası ilişkiler alanında deneyim kazanır.</p>
+                <Link className="underlined-link" href="/hakkimizda">Daha fazlasını öğren <span aria-hidden="true">↗</span></Link>
+              </div>
+            </div>
+            <div className="about-stats">
+              <div>
+                <div className="stat-number">9</div>
+                <div className="stat-caption">AKADEMİK KOMİTE</div>
+              </div>
+              <div>
+                <div className="stat-number">3</div>
+                <div className="stat-caption">GÜN</div>
+              </div>
+              <div>
+                <div className="stat-number">∞</div>
+                <div className="stat-caption">FİKİR</div>
+              </div>
+              <div className="stat-aside">
+                GENÇLERİN<br />
+                AKADEMİK<br />
+                FORUMU
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="news-showcase section-wrap" aria-label="Forum duyuruları">
+          <div className="news-showcase-copy"><p className="eyebrow">FORUM'DAN HABERLER</p><h2>Duyurular<br /><span>ve gelişmeler.</span></h2><p>Başvuru süreci, program ve forumdan notlar tek yerde.</p></div>
           <AnnouncementsPhone announcements={site.announcements} activities={site.activities} siteError={siteError} />
         </section>
 
@@ -203,27 +241,27 @@ export default function PublicHome() {
           aria-labelledby="commissions-title"
         >
           <div className="section-label">
-            <span>02 / KOMİSYONLAR</span>
-            <span>ÇALIŞTAY KOMİSYONLARI</span>
+            <span>03 / KOMİTELER</span>
+            <span>AKADEMİK KOMİTELER</span>
           </div>
           <div className="commissions-intro">
             <div>
-              <p className="eyebrow">ÇALIŞTAY KOMİSYONLARI</p>
+              <p className="eyebrow">AKADEMİK KOMİTELER</p>
               <h2 id="commissions-title">
-                9 Komisyon,
+                9 Komite,
                 <br />
                 <span>9 Farklı Perspektif.</span>
               </h2>
             </div>
             <div className="commissions-copy">
               <p>
-                Farklı alanlarda çalışan 9 komisyonumuz ile tanışın.
+                Farklı akademik alanlarda çalışan 9 komitemiz ile tanışın.
               </p>
               <Link
                 className="underlined-link"
                 href="/komisyonlar"
               >
-                Tüm komisyonları gör <span aria-hidden="true">↗</span>
+                Tüm komiteleri gör <span aria-hidden="true">↗</span>
               </Link>
             </div>
           </div>
@@ -245,12 +283,12 @@ export default function PublicHome() {
           aria-labelledby="speakers-title"
         >
           <div className="section-label">
-            <span>03 / SAHNEDE</span>
+            <span>04 / SAHNEDE</span>
             <span>FİKİRLERİYLE İZ BIRAKANLAR</span>
           </div>
           <div className="carousel-heading">
             <div>
-              <p className="eyebrow">YENİ SESLER, GÜÇLÜ FİKİRLER</p>
+              <p className="eyebrow">KONUŞMACILAR</p>
               <h2 id="speakers-title">
                 Konuşmacılar<span>.</span>
               </h2>
@@ -270,7 +308,7 @@ export default function PublicHome() {
           aria-labelledby="sponsors-title"
         >
           <div className="section-label">
-            <span>04 / BİRLİKTE</span>
+            <span>05 / BİRLİKTE</span>
             <span>GÜCÜNÜ BİRLİKTELİKTEN AL</span>
           </div>
           <div className="sponsor-intro">
@@ -284,7 +322,7 @@ export default function PublicHome() {
             </div>
             <div className="sponsor-copy">
               <p>
-                ELİS ÇALIŞTAY’ın geleceğini şekillendiren markaları ve kurumlarıyla
+                ELİS ULUSAL FORUM'un geleceğini şekillendiren markaları ve kurumlarıyla
                 tanışmak için sabırsızlanıyoruz.
               </p>
               <a
@@ -311,7 +349,7 @@ export default function PublicHome() {
                 className="sponsor-track"
                 id="sponsor-track"
                 tabIndex={0}
-                aria-label="ELİS ÇALIŞTAY sponsorları"
+                aria-label="ELİS ULUSAL FORUM sponsorları"
               >
                 {site.sponsors.length === 0 ? (
                   <div className="sponsor-placeholder">
@@ -363,7 +401,7 @@ export default function PublicHome() {
             şekilleniyor<span>.</span>
           </h2>
           <Link className="button button-light" href="/basvuru">
-            ELİS ÇALIŞTAY ekibine katıl <span aria-hidden="true">↗</span>
+            ELİS ULUSAL FORUM ekibine katıl <span aria-hidden="true">↗</span>
           </Link>
           <span className="closing-asterisk" aria-hidden="true">
             ✳

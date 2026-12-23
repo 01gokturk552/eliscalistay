@@ -31,7 +31,7 @@ export function BasvuruIndexPage() {
           </div>
           <div className="applications-heading">
             <h2 id="apply-title">
-              Bu hikâyede
+              Bu forumda
               <br />
               senin de <span>yerin var.</span>
             </h2>
@@ -47,7 +47,7 @@ export function BasvuruIndexPage() {
               <span className="application-number">EKİP / 01 — 05</span>
               <h3>Ekip başvurusu</h3>
               <p>
-                ELİS ÇALIŞTAY’i hayata geçiren ekibin bir parçası olmak için
+                ELİS ULUSAL FORUM'u hayata geçiren ekibin bir parçası olmak için
                 departmanını seç ve kendi sayfandan başvurunu tamamla.
               </p>
               <span className="card-link">
@@ -58,7 +58,7 @@ export function BasvuruIndexPage() {
               <span className="application-number">DELEGE / 06</span>
               <h3>Delege başvurusu</h3>
               <p>
-                Etkinlik delegatesi olarak sahnede ve katılımcı deneyiminde yer
+                Forum delegei olarak komitelerde ve katılımcı deneyiminde yer
                 almak için başvurunu tamamla.
               </p>
               <span className="card-link">
@@ -103,7 +103,7 @@ export function BasvuruEkipPage() {
           </div>
           <div className="applications-heading">
             <h2 id="apply-title">
-              Bu hikâyede
+              Bu forumda
               <br />
               senin de <span>yerin var.</span>
             </h2>
@@ -222,14 +222,14 @@ export function BasvuruDepartmentPage({
           aria-labelledby="apply-title"
         >
           <div className="section-label">
-            <span>KATILIM / {department}</span>
+            <span>KATILIM / EKİP</span>
             <span>{departmentInfo.name.toLocaleUpperCase("tr-TR")}</span>
           </div>
           <div className="applications-heading">
             <h2 id="apply-title">
               {departmentInfo.name}
               <br />
-              <span>departmanına başvur.</span>
+              <span>başvurusu yap.</span>
             </h2>
             <div className="application-date">
               <span>SON BAŞVURU TARİHİ</span>
@@ -240,13 +240,13 @@ export function BasvuruDepartmentPage({
           </div>
           <div className="application-layout">
             <div className="application-intro">
-              <span className="application-number">DEPARTMAN / {department}</span>
+              <span className="application-number">EKİP / 01 — 05</span>
               <h3>{departmentInfo.name}</h3>
               <p>{departmentInfo.description}</p>
               <p className="application-private-note">
-                Farklı bir departman için{" "}
-                <Link href="/basvuru/ekip">departman seçim sayfasından</Link>{" "}
-                seçim yapabilirsin.
+                Ekip başvurusu için{" "}
+                <Link href="/basvuru/ekip">departman seçim sayfasına</Link>{" "}
+                dönebilirsin.
               </p>
             </div>
             <ApplicationForm

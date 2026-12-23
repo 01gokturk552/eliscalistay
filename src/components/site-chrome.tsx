@@ -6,15 +6,13 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const navLinks = [
-  { href: "/", label: "Ana sayfa" },
+  { href: "/", label: "Ana Sayfa" },
   { href: "/hakkimizda", label: "Hakkımızda" },
-  { href: "/komisyonlar", label: "Komisyonlar" },
+  { href: "/komisyonlar", label: "Komiteler" },
   { href: "/program", label: "Program" },
   { href: "/ekip", label: "Ekibimiz" },
-  { href: "/basvuru", label: "Başvurular" },
-  { href: "/feedback", label: "Feedback" },
   { href: "/iletisim", label: "İletişim" },
-  { href: "/sss", label: "SSS" },
+  { href: "/basvuru", label: "Başvur" },
 ];
 
 export function SiteHeader() {
@@ -45,11 +43,11 @@ export function SiteHeader() {
 
   return (
     <header className={`site-header ${scrolled ? "scrolled" : ""}`}>
-      <Link className="wordmark" href="/" aria-label="ELİS ÇALIŞTAY ana sayfa">
+      <Link className="wordmark" href="/" aria-label="ELİS ULUSAL FORUM ana sayfa">
         <Image
           className="brand-logo"
           src="/elis-calistay-logo.png"
-          alt="ELİS ÇALIŞTAY"
+          alt="ELİS ULUSAL FORUM"
           width={768}
           height={768}
           priority
@@ -105,20 +103,20 @@ export function SiteHeader() {
 export function SiteFooter() {
   return (
     <footer className="site-footer">
-      <Link className="wordmark footer-wordmark" href="/" aria-label="ELİS ÇALIŞTAY ana sayfa">
+      <Link className="wordmark footer-wordmark" href="/" aria-label="ELİS ULUSAL FORUM ana sayfa">
         <Image
           className="brand-logo"
           src="/elis-calistay-logo.png"
-          alt="ELİS ÇALIŞTAY"
+          alt="ELİS ULUSAL FORUM"
           width={768}
           height={768}
         />
       </Link>
-      <span className="footer-caption">BİR FİKİR, BİN DEĞİŞİM.</span>
+      <span className="footer-caption">AKADEMİK TARTIŞMA, ARAŞTIRMA VE DİPLOMASİ</span>
       <Link className="back-top" href="/">
         BAŞA DÖN ↑
       </Link>
-      <span className="copyright">© 2027 ELİS ÇALIŞTAY</span>
+      <span className="copyright">© 2027 ELİS ULUSAL FORUM</span>
       <nav aria-label="Yasal bilgilendirmeler" className="footer-legal-links"><Link href="/aydinlatma">Aydınlatma Metni</Link><Link href="/gizlilik">Gizlilik</Link><Link href="/cerezler">Çerezler</Link><Link href="/kullanim-kosullari">Kullanım koşulları</Link><Link href="/foto-video">Fotoğraf / video</Link><Link href="/veli-izni">Veli izni</Link></nav>
       <span className="footer-credit">
         Site tasarımı &amp; geliştirme:{" "}

@@ -19,7 +19,7 @@ export default function IletisimPage() {
         >
           <div className="section-label">
             <span>İLETİŞİM</span>
-            <span>ELİS ÇALIŞTAY</span>
+            <span>ELİS ULUSAL FORUM</span>
           </div>
           <div className="page-heading">
             <div>
@@ -31,7 +31,7 @@ export default function IletisimPage() {
               </h1>
             </div>
             <p className="page-heading-copy">
-              Soruların, iş birliği önerilerin veya etkinlik detayları için
+              Soruların, iş birliği önerilerin veya forum detayları için
               aşağıdaki kanallardan bize ulaşabilirsin.
             </p>
           </div>
@@ -52,7 +52,7 @@ export default function IletisimPage() {
               <span className="contact-card-label">TARİH</span>
               <strong>{site.settings.eventDate}</strong>
               <span className="contact-card-note">
-                ELİS ÇALIŞTAY etkinlik günleri
+                ELİS ULUSAL FORUM etkinlik günleri
               </span>
             </div>
             <div className="contact-card">
@@ -66,7 +66,7 @@ export default function IletisimPage() {
               <span className="contact-card-label">EKİP BAŞVURUSU</span>
               <strong>Departmanını seç ↗</strong>
               <span className="contact-card-note">
-                ELİS ÇALIŞTAY ekibine katılmak için başvuru sayfamızı kullan
+                ELİS ULUSAL FORUM ekibine katılmak için başvuru sayfamızı kullan
               </span>
             </Link>
             {site.settings.contactEmail && <a className="contact-card" href={`mailto:${site.settings.contactEmail}`}><span className="contact-card-label">E-POSTA</span><strong>{site.settings.contactEmail}</strong><span className="contact-card-note">Kurumsal iletişim ↗</span></a>}
