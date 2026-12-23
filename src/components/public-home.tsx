@@ -10,6 +10,28 @@ import {
 } from "@/components/people-carousel";
 import { usePublicSiteData } from "@/components/use-public-site";
 import type { PublicSiteData } from "@/lib/content-types";
+import { useEffect } from "react";
+
+function useScrollReveal() {
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
+    );
+
+    document.querySelectorAll(".reveal-on-scroll, .reveal-fade, .reveal-scale, .reveal-slide-left, .reveal-slide-right, .commission-grid, .application-type-grid, .about-info-grid, .contact-info-grid").forEach((el) => {
+      observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+}
 
 function AnnouncementsPhone({
   announcements,
@@ -89,6 +111,7 @@ function AnnouncementsPhone({
 
 export default function PublicHome() {
   const { site, siteError } = usePublicSiteData();
+  useScrollReveal();
 
   return (
     <>
@@ -100,6 +123,7 @@ export default function PublicHome() {
           id="anasayfa"
           aria-labelledby="hero-title"
         >
+          <div className="european-arch-bg" aria-hidden="true" />
           <div className="hero-topline">
             <span className="eyebrow">
               <span className="live-dot" /> ELİS ULUSAL FORUM 2027
@@ -138,7 +162,7 @@ export default function PublicHome() {
                 </Link>
               </div>
             </div>
-            <div className="hero-art" aria-label="ELİS ULUSAL FORUM Avrupa temalı görseli">
+            <div className="hero-art" aria-label="ELİS ULUSAL FORUM Avrupa mimarisi görseli">
               <div className="hero-art-orbit hero-art-orbit-one" />
               <div className="hero-art-orbit hero-art-orbit-two" />
               <span className="hero-art-index">01 — 09</span>
@@ -184,7 +208,7 @@ export default function PublicHome() {
           </div>
         </div>
 
-        <section className="theme-section section-wrap" id="europe" aria-labelledby="europe-title">
+        <section className="theme-section section-wrap reveal-on-scroll" id="europe" aria-labelledby="europe-title">
           <div className="section-label"><span>01 / EUROPE 2027</span><span>AVRUPA TEMASI</span></div>
           <div className="theme-layout">
             <p className="eyebrow">BU YILIN ODAĞI · EUROPE</p>
@@ -196,7 +220,7 @@ export default function PublicHome() {
           </div>
         </section>
 
-        <section className="section-wrap" id="hakkimizda" aria-labelledby="about-title">
+        <section className="section-wrap reveal-on-scroll" id="hakkimizda" aria-labelledby="about-title">
           <div className="section-label"><span>02 / HAKKIMIZDA</span><span>ELİS ULUSAL FORUM</span></div>
           <div className="about-grid">
             <div>
@@ -230,13 +254,13 @@ export default function PublicHome() {
           </div>
         </section>
 
-        <section className="news-showcase section-wrap" aria-label="Forum duyuruları">
+        <section className="news-showcase section-wrap reveal-on-scroll" aria-label="Forum duyuruları">
           <div className="news-showcase-copy"><p className="eyebrow">FORUM'DAN HABERLER</p><h2>Duyurular<br /><span>ve gelişmeler.</span></h2><p>Başvuru süreci, program ve forumdan notlar tek yerde.</p></div>
           <AnnouncementsPhone announcements={site.announcements} activities={site.activities} siteError={siteError} />
         </section>
 
         <section
-          className="commissions section-wrap"
+          className="commissions section-wrap reveal-on-scroll"
           id="komisyonlar"
           aria-labelledby="commissions-title"
         >
@@ -278,7 +302,7 @@ export default function PublicHome() {
         </section>
 
         <section
-          className="speakers-section section-wrap"
+          className="speakers-section section-wrap reveal-on-scroll"
           id="konusmacilar"
           aria-labelledby="speakers-title"
         >
@@ -303,7 +327,7 @@ export default function PublicHome() {
         </section>
 
         <section
-          className="sponsors section-wrap"
+          className="sponsors section-wrap reveal-on-scroll"
           id="sponsorlar"
           aria-labelledby="sponsors-title"
         >
