@@ -195,10 +195,10 @@
   color: var(--mono-ink);
 }
 
-/* Three-Layer Persistent Full-Viewport Monochrome Colosseum Background
-   Layer 1: Full-viewport fixed Colosseum photograph (.site-bg-img)
-   Layer 2: Controlled medium blur filter directly on the photograph
-   Layer 3: ~55-65% white translucent overlay (.site-bg-overlay) */
+/* Three-Layer Persistent Full-Viewport Monochrome Europe 2027 Slideshow
+   Layer 1: Full-viewport fixed European architecture photographs (.site-bg-img)
+   Layer 2: Controlled medium blur & monochrome filter directly on the photographs
+   Layer 3: Semi-transparent white overlay (.site-bg-overlay) keeping architecture visible */
 .site-bg-layer {
   position: fixed;
   inset: 0;
@@ -216,10 +216,16 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 42%;
+  object-position: center 44%;
   filter: grayscale(100%) contrast(1.08) brightness(0.95) blur(5px);
+  opacity: 0;
+  transform: scale(1.05);
+  transition: opacity 1.35s ease-in-out;
+  will-change: opacity;
+}
+
+.site-bg-img.is-active {
   opacity: 1;
-  transform: scale(1.04);
 }
 
 .site-bg-overlay {
@@ -233,10 +239,83 @@
   );
 }
 
+/* Slightly brighter overlay inside admin panel for dense tables & forms */
+.site-bg-layer.is-admin .site-bg-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.68) 50%,
+    rgba(255, 255, 255, 0.75) 100%
+  );
+}
+
+/* Refined bottom-left city caption synced with Europe 2027 slideshow */
+.site-bg-caption {
+  position: fixed;
+  left: 24px;
+  bottom: 22px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 10px;
+  border-left: 1px solid rgba(17, 17, 17, 0.35);
+  background: rgba(255, 255, 255, 0.52);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transform: translateY(3px);
+  transition: opacity 550ms ease, transform 550ms ease;
+  pointer-events: none;
+}
+
+.site-bg-caption.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.site-bg-caption-kicker {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(17, 17, 17, 0.58);
+  line-height: 1.2;
+}
+
+.site-bg-caption-city {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(17, 17, 17, 0.82);
+  line-height: 1.25;
+}
+
 /* Foreground sits cleanly above the persistent 3-layer background */
 main:not(.admin-main):not(.admin-signin-page):not(.admin-access-page) {
   position: relative;
   z-index: 1;
+}
+
+/* Admin panel aligned with Europe 2027 monochrome background */
+.admin-shell,
+.admin-signin-page,
+.admin-access-page {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+}
+
+.admin-sidebar {
+  background: rgba(255, 255, 255, 0.82) !important;
+  backdrop-filter: blur(10px);
+}
+
+.admin-panel-box,
+.admin-stat-card,
+.admin-card {
+  background: rgba(255, 255, 255, 0.86) !important;
+  backdrop-filter: blur(6px);
 }
 
 .app-container,
@@ -288,6 +367,17 @@ main:not(.admin-main):not(.admin-signin-page):not(.admin-access-page) {
       rgba(255, 255, 255, 0.58) 50%,
       rgba(255, 255, 255, 0.65) 100%
     );
+  }
+  .site-bg-caption {
+    left: 12px;
+    bottom: 74px;
+    padding: 4px 8px;
+  }
+  .site-bg-caption-kicker {
+    font-size: 8px;
+  }
+  .site-bg-caption-city {
+    font-size: 9px;
   }
   .mobile-top-bar,
   .bottom-nav {
