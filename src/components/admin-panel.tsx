@@ -22,6 +22,7 @@ import {
   type SiteSettings,
 } from "@/lib/content-types";
 import { toIstanbulDateTimeInput } from "@/lib/istanbul-time";
+import { gossipCategoryLabels, type GossipCategory } from "@/lib/gossip-moderation";
 
 type AnnouncementRecord = {
   id: string;
@@ -49,16 +50,6 @@ type ApplicationRecord = {
   hasPhoto: boolean;
   createdAt: string;
 };
-
-function DelegationRosterAnswers({ applicationId, value }: { applicationId: string; value: string }) {
-  let members: Array<Record<string, string>> = [];
-  try {
-    const parsed: unknown = JSON.parse(value);
-    if (Array.isArray(parsed)) members = parsed.filter((item): item is Record<string, string> => typeof item === "object" && item !== null);
-  } catch { return null; }
-  if (!members.length) return null;
-  return <div className="application-department-answers"><div><dt>Delegasyon katılımcıları ({members.length})</dt><dd><ol>{members.map((member, index) => <li key={`${applicationId}-${index}`}><strong>{member.fullName}</strong><br />{[member.schoolOrWorkplace, member.grade, member.email, member.phone, member.firstCommission, member.secondCommission, member.experience].filter(Boolean).join(" · ")}</li>)}</ol></dd></div></div>;
-}
 
 type PersonRecord = {
   id: string;
@@ -115,47 +106,94 @@ type FeedbackRecord = {
   createdAt: string;
 };
 
+type GossipRecord = {
+  id: string;
+  category: GossipCategory;
+  content: string;
+  status: "pending" | "approved" | "rejected";
+  createdAt: string;
+};
+
 type ApplicationData = { total: number; items: ApplicationRecord[] };
-type PanelSection =
-  | "settings"
-  | "announcements"
+
+type AdminTab =
+  | "overview"
   | "applications"
-  | "delegates"
-  | "delegations"
-  | "pr-inventory"
-  | "depot"
-  | "mail-ik"
-  | "mail-finans"
-  | "qr"
-  | "team"
-  | "speakers"
-  | "sponsors"
-  | "members"
-  | "commissions"
   | "feedback"
+  | "gossip"
+  | "commissions"
   | "program"
-  | "legal";
+  | "team"
+  | "content"
+  | "settings";
 
 type PanelRole = "owner" | "admin" | "president" | "member";
 
-const allSections: { id: PanelSection; label: string }[] = [
-  { id: "settings", label: "Etkinlik ayarları" },
-  { id: "announcements", label: "Duyurular" },
-  { id: "program", label: "Etkinlik programı" },
-  { id: "legal", label: "Hukuki metin taslakları" },
-  { id: "applications", label: "Ekip başvuruları" },
-  { id: "delegates", label: "Delege başvuruları" },
-  { id: "delegations", label: "Okul / kurum delegasyonları" },
-  { id: "team", label: "Ekibimiz" },
-  { id: "speakers", label: "Konuşmacılar" },
-  { id: "sponsors", label: "Sponsorlar" },
-  { id: "members", label: "Üyeler & IP" },
-  { id: "commissions", label: "Komisyonlar" },
-  { id: "feedback", label: "Feedback" },
-];
+function DelegationRosterAnswers({
+  applicationId,
+  value,
+}: {
+  applicationId: string;
+  value: string;
+}) {
+  let members: Array<Record<string, string>> = [];
+  try {
+    const parsed: unknown = JSON.parse(value);
+    if (Array.isArray(parsed)) {
+      members = parsed.filter(
+        (item): item is Record<string, string> =>
+          typeof item === "object" && item !== null,
+      );
+    }
+  } catch {
+    return null;
+  }
+  if (!members.length) return null;
+  return (
+    <div className="application-department-answers">
+      <div>
+        <dt>Delegasyon katılımcıları ({members.length})</dt>
+        <dd>
+          <ol style={{ margin: "6px 0 0", paddingLeft: 18 }}>
+            {members.map((member, index) => (
+              <li key={`${applicationId}-${index}`} style={{ marginBottom: 4 }}>
+                <strong>{member.fullName}</strong>
+                <br />
+                {[
+                  member.schoolOrWorkplace,
+                  member.grade,
+                  member.email,
+                  member.phone,
+                  member.firstCommission,
+                  member.secondCommission,
+                ]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </li>
+            ))}
+          </ol>
+        </dd>
+      </div>
+    </div>
+  );
+}
 
 function toDatetimeLocalInput(value: string) {
   return value ? toIstanbulDateTimeInput(value) : "";
+}
+
+function formatDate(iso: string) {
+  if (!iso) return "";
+  try {
+    return new Intl.DateTimeFormat("tr-TR", {
+      day: "numeric",
+      month: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+    }).format(new Date(iso));
+  } catch {
+    return iso;
+  }
 }
 
 export async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
@@ -183,6 +221,22 @@ export async function requestJson<T>(url: string, init?: RequestInit): Promise<T
   return payload as T;
 }
 
+const statusLabels: Record<ApplicationRecord["status"], string> = {
+  pending: "Bekliyor",
+  reviewing: "İnceleniyor",
+  accepted: "Kabul Edildi",
+  rejected: "Reddedildi",
+};
+
+const feedbackTypeLabels: Record<string, string> = {
+  criticism: "Şikâyet / Eleştiri",
+  suggestion: "Öneri",
+  idea: "Fikir",
+  other: "Değerlendirme",
+  contact: "İletişim Formu",
+  partnership: "İş Birliği",
+};
+
 export default function AdminPanel({
   email,
   role,
@@ -203,50 +257,18 @@ export default function AdminPanel({
   const isScoped = role === "president" || role === "member";
   const showModule = (dept: ApplicationDepartmentId) =>
     canManageContent || department === dept;
-  const moduleSections: { id: PanelSection; label: string }[] = [
-    ...(showModule("PR")
-      ? [
-          { id: "pr-inventory" as const, label: "PR Eşya Listesi" },
-        ]
-      : []),
-    ...(showModule("SAHA")
-      ? [{ id: "depot" as const, label: "Depo" }]
-      : []),
-    ...(department === "IK" || canManageContent
-      ? [{ id: "mail-ik" as const, label: "İK Mailleri" }]
-      : []),
-    ...(department === "FINANS" || canManageContent
-      ? [{ id: "mail-finans" as const, label: "Finans Mailleri" }]
-      : []),
-    ...(showModule("SAHA") || showModule("IK")
-      ? [{ id: "qr" as const, label: "QR Tara" }]
-      : []),
-  ];
-  const sections = canManageContent
-    ? [
-        ...allSections.filter((section) =>
-          ["settings", "announcements", "applications", "delegates", "delegations"].includes(section.id),
-        ),
-        ...moduleSections,
-        ...allSections.filter((section) =>
-          ["team", "speakers", "sponsors", "members", "commissions", "feedback", "legal"].includes(section.id),
-        ),
-      ]
-    : [
-        ...allSections.filter(
-          (section) =>
-            section.id === "applications" ||
-            (canReviewApplications && (section.id === "delegates" || section.id === "delegations")) ||
-            (section.id === "announcements" && canPostAnnouncements),
-        ),
-        ...moduleSections,
-      ];
-  const [activeSection, setActiveSection] = useState<PanelSection>(
-    canManageContent
-      ? "settings"
-      : moduleSections[0]?.id ??
-          (canPostAnnouncements ? "announcements" : "applications"),
-  );
+
+  const [activeTab, setActiveTab] = useState<AdminTab>("overview");
+  const [appSubtab, setAppSubtab] = useState<"team" | "delegate" | "delegation">("team");
+  const [teamSubtab, setTeamSubtab] = useState<"team" | "speaker">("team");
+  const [contentSubtab, setContentSubtab] = useState<"announcements" | "sponsors" | "legal">("announcements");
+  const [settingsSubtab, setSettingsSubtab] = useState<"general" | "members" | "modules">("general");
+  const [activeModule, setActiveModule] = useState<"pr" | "depot" | "mail-ik" | "mail-finans" | "qr">("pr");
+  const [gossipFilter, setGossipFilter] = useState<"all" | "pending" | "approved" | "rejected">("pending");
+  const [applicationDepartmentFilter, setApplicationDepartmentFilter] = useState<
+    ApplicationDepartmentId | "all"
+  >("all");
+
   const [applicationDeadline, setApplicationDeadline] = useState("");
   const [settings, setSettings] = useState<SiteSettings>(defaultSiteSettings);
   const [announcements, setAnnouncements] = useState<AnnouncementRecord[]>([]);
@@ -254,15 +276,15 @@ export default function AdminPanel({
     total: 0,
     items: [],
   });
-  const [applicationDepartmentFilter, setApplicationDepartmentFilter] = useState<
-    ApplicationDepartmentId | "all"
-  >("all");
   const [team, setTeam] = useState<PersonRecord[]>([]);
   const [speakers, setSpeakers] = useState<PersonRecord[]>([]);
   const [sponsors, setSponsors] = useState<SponsorRecord[]>([]);
   const [members, setMembers] = useState<MemberRecord[]>([]);
   const [commissions, setCommissions] = useState<CommissionRecord[]>([]);
   const [feedback, setFeedback] = useState<FeedbackRecord[]>([]);
+  const [gossip, setGossip] = useState<GossipRecord[]>([]);
+
+  const [editingCommission, setEditingCommission] = useState<CommissionRecord | null>(null);
   const [certificateLinks, setCertificateLinks] = useState<Record<string, string>>({});
   const [paymentReferences, setPaymentReferences] = useState<Record<string, string>>({});
   const [qrModal, setQrModal] = useState<{
@@ -270,6 +292,7 @@ export default function AdminPanel({
     url: string;
     dataUrl: string;
   } | null>(null);
+
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -290,6 +313,7 @@ export default function AdminPanel({
           nextMembers,
           nextCommissions,
           nextFeedback,
+          nextGossipRes,
         ] = await Promise.all([
           requestJson<SiteSettings>("/api/admin/settings"),
           requestJson<AnnouncementRecord[]>("/api/admin/announcements"),
@@ -299,7 +323,8 @@ export default function AdminPanel({
           requestJson<SponsorRecord[]>("/api/admin/sponsors"),
           requestJson<MemberRecord[]>("/api/admin/members"),
           requestJson<CommissionRecord[]>("/api/admin/commissions"),
-          requestJson<FeedbackRecord[]>("/api/admin/feedback"),
+          requestJson<FeedbackRecord[]>("/api/admin/feedback").catch(() => []),
+          requestJson<{ items?: GossipRecord[] }>("/api/admin/gossip").catch(() => ({ items: [] })),
         ]);
         setSettings(nextSettings);
         setAnnouncements(nextAnnouncements);
@@ -309,10 +334,9 @@ export default function AdminPanel({
         setSponsors(nextSponsors);
         setMembers(nextMembers);
         setCommissions(nextCommissions);
-        setFeedback(nextFeedback);
-        setApplicationDeadline(
-          toDatetimeLocalInput(nextSettings.applicationDeadline),
-        );
+        setFeedback(Array.isArray(nextFeedback) ? nextFeedback : []);
+        setGossip(Array.isArray(nextGossipRes.items) ? nextGossipRes.items : []);
+        setApplicationDeadline(toDatetimeLocalInput(nextSettings.applicationDeadline));
       } else {
         const [nextApplications, nextAnnouncements] = await Promise.all([
           requestJson<ApplicationData>("/api/admin/applications"),
@@ -331,64 +355,7 @@ export default function AdminPanel({
   }
 
   useEffect(() => {
-    let active = true;
-    const load = async () => {
-      try {
-        if (canManageContent) {
-          const [
-            nextSettings,
-            nextAnnouncements,
-            nextApplications,
-            nextTeam,
-            nextSpeakers,
-            nextSponsors,
-            nextMembers,
-            nextCommissions,
-          ] = await Promise.all([
-            requestJson<SiteSettings>("/api/admin/settings"),
-            requestJson<AnnouncementRecord[]>("/api/admin/announcements"),
-            requestJson<ApplicationData>("/api/admin/applications"),
-            requestJson<PersonRecord[]>("/api/admin/people?section=team"),
-            requestJson<PersonRecord[]>("/api/admin/people?section=speaker"),
-            requestJson<SponsorRecord[]>("/api/admin/sponsors"),
-            requestJson<MemberRecord[]>("/api/admin/members"),
-            requestJson<CommissionRecord[]>("/api/admin/commissions"),
-          ]);
-          if (!active) return;
-          setSettings(nextSettings);
-          setAnnouncements(nextAnnouncements);
-          setApplications(nextApplications);
-          setTeam(nextTeam);
-          setSpeakers(nextSpeakers);
-          setSponsors(nextSponsors);
-          setMembers(nextMembers);
-          setCommissions(nextCommissions);
-          setApplicationDeadline(
-            toDatetimeLocalInput(nextSettings.applicationDeadline),
-          );
-        } else {
-          const [nextApplications, nextAnnouncements] = await Promise.all([
-            requestJson<ApplicationData>("/api/admin/applications"),
-            canPostAnnouncements
-              ? requestJson<AnnouncementRecord[]>("/api/admin/announcements")
-              : Promise.resolve<AnnouncementRecord[]>([]),
-          ]);
-          if (!active) return;
-          setApplications(nextApplications);
-          setAnnouncements(nextAnnouncements);
-        }
-      } catch (loadError) {
-        if (active) {
-          setError(loadError instanceof Error ? loadError.message : "Panel yüklenemedi.");
-        }
-      } finally {
-        if (active) setLoading(false);
-      }
-    };
-    void load();
-    return () => {
-      active = false;
-    };
+    void loadPanel();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -419,8 +386,12 @@ export default function AdminPanel({
       applicationDeadline: String(formData.get("applicationDeadline") ?? ""),
       applicationOpen: formData.get("applicationOpen") === "on",
       applicationPolicyUrl: String(formData.get("applicationPolicyUrl") ?? ""),
-      applicationCapacity: formData.get("applicationCapacity") ? Number(formData.get("applicationCapacity")) : null,
-      participantCapacity: formData.get("participantCapacity") ? Number(formData.get("participantCapacity")) : null,
+      applicationCapacity: formData.get("applicationCapacity")
+        ? Number(formData.get("applicationCapacity"))
+        : null,
+      participantCapacity: formData.get("participantCapacity")
+        ? Number(formData.get("participantCapacity"))
+        : null,
       participationFee: settings.participationFee,
       delegateFee: Number(formData.get("delegateFee") ?? 850),
       delegationFee: Number(formData.get("delegationFee") ?? 800),
@@ -442,16 +413,14 @@ export default function AdminPanel({
     event.preventDefault();
     const form = event.currentTarget;
     const formData = new FormData(form);
-    const content = {
-      title: String(formData.get("title") ?? ""),
-      body: String(formData.get("body") ?? ""),
-      published: formData.get("published") === "on",
-    };
-
     await runAction(async () => {
       await requestJson("/api/admin/announcements", {
         method: "POST",
-        body: JSON.stringify(content),
+        body: JSON.stringify({
+          title: String(formData.get("title") ?? ""),
+          body: String(formData.get("body") ?? ""),
+          published: formData.get("published") === "on",
+        }),
       });
       form.reset();
     }, "Duyuru oluşturuldu.");
@@ -470,13 +439,16 @@ export default function AdminPanel({
     if (!window.confirm("Bu kayıt kalıcı olarak silinsin mi?")) return;
     await runAction(async () => {
       await requestJson(`/api/admin/${resource}/${id}`, { method: "DELETE" });
-      if (resource === "commissions") {
-        setCommissions(commissions.filter((c) => c.id !== id));
-      }
-      if (resource === "feedback") {
-        setFeedback(feedback.filter((f) => f.id !== id));
-      }
     }, "Kayıt silindi.");
+  }
+
+  async function updateGossipStatus(id: string, status: GossipRecord["status"]) {
+    await runAction(async () => {
+      await requestJson(`/api/admin/gossip/${id}`, {
+        method: "PATCH",
+        body: JSON.stringify({ status }),
+      });
+    }, status === "approved" ? "Paylaşım onaylandı ve yayına alındı." : "Paylaşım reddedildi.");
   }
 
   async function updateApplicationStatus(id: string, status: ApplicationRecord["status"]) {
@@ -488,12 +460,27 @@ export default function AdminPanel({
     }, "Başvuru durumu güncellendi.");
   }
 
-  async function updatePaymentStatus(id: string, paymentStatus: ApplicationRecord["paymentStatus"], paymentReference: string) {
-    await runAction(async () => { await requestJson(`/api/admin/applications/${id}`, { method: "PATCH", body: JSON.stringify({ paymentStatus, paymentReference }) }); }, "Ödeme durumu kaydedildi.");
+  async function updatePaymentStatus(
+    id: string,
+    paymentStatus: ApplicationRecord["paymentStatus"],
+    paymentReference: string,
+  ) {
+    await runAction(async () => {
+      await requestJson(`/api/admin/applications/${id}`, {
+        method: "PATCH",
+        body: JSON.stringify({ paymentStatus, paymentReference }),
+      });
+    }, "Ödeme durumu kaydedildi.");
   }
 
   async function issueCertificate(id: string) {
-    await runAction(async () => { const result = await requestJson<{certificateNumber:string}>(`/api/admin/applications/${id}/certificate`, { method: "POST" }); setCertificateLinks(current => ({ ...current, [id]: result.certificateNumber })); }, "Sertifika düzenlendi.");
+    await runAction(async () => {
+      const result = await requestJson<{ certificateNumber: string }>(
+        `/api/admin/applications/${id}/certificate`,
+        { method: "POST" },
+      );
+      setCertificateLinks((current) => ({ ...current, [id]: result.certificateNumber }));
+    }, "Sertifika düzenlendi.");
   }
 
   async function showApplicationQr(item: ApplicationRecord) {
@@ -502,7 +489,7 @@ export default function AdminPanel({
       const dataUrl = await QRCode.toDataURL(url, {
         width: 320,
         margin: 1,
-        color: { dark: "#111010", light: "#ffffff" },
+        color: { dark: "#0a0a0a", light: "#ffffff" },
       });
       setQrModal({ name: item.fullName, url, dataUrl });
     } catch {
@@ -510,27 +497,22 @@ export default function AdminPanel({
     }
   }
 
-  async function savePerson(
-    event: FormEvent<HTMLFormElement>,
-    section: "team" | "speaker",
-  ) {
+  async function savePerson(event: FormEvent<HTMLFormElement>, section: "team" | "speaker") {
     event.preventDefault();
     const form = event.currentTarget;
     const values = new FormData(form);
-    const person = {
-      section,
-      name: String(values.get("name") ?? ""),
-      title: String(values.get("title") ?? ""),
-      bio: String(values.get("bio") ?? ""),
-      imageUrl: String(values.get("imageUrl") ?? ""),
-      sortOrder: Number(values.get("sortOrder") ?? 0),
-      visible: values.get("visible") === "on",
-    };
-
     await runAction(async () => {
       await requestJson("/api/admin/people", {
         method: "POST",
-        body: JSON.stringify(person),
+        body: JSON.stringify({
+          section,
+          name: String(values.get("name") ?? ""),
+          title: String(values.get("title") ?? ""),
+          bio: String(values.get("bio") ?? ""),
+          imageUrl: String(values.get("imageUrl") ?? ""),
+          sortOrder: Number(values.get("sortOrder") ?? 0),
+          visible: values.get("visible") === "on",
+        }),
       });
       form.reset();
     }, section === "team" ? "Ekip üyesi eklendi." : "Konuşmacı eklendi.");
@@ -540,18 +522,16 @@ export default function AdminPanel({
     event.preventDefault();
     const form = event.currentTarget;
     const values = new FormData(form);
-    const sponsor = {
-      name: String(values.get("name") ?? ""),
-      logoUrl: String(values.get("logoUrl") ?? ""),
-      websiteUrl: String(values.get("websiteUrl") ?? ""),
-      sortOrder: Number(values.get("sortOrder") ?? 0),
-      visible: values.get("visible") === "on",
-    };
-
     await runAction(async () => {
       await requestJson("/api/admin/sponsors", {
         method: "POST",
-        body: JSON.stringify(sponsor),
+        body: JSON.stringify({
+          name: String(values.get("name") ?? ""),
+          logoUrl: String(values.get("logoUrl") ?? ""),
+          websiteUrl: String(values.get("websiteUrl") ?? ""),
+          sortOrder: Number(values.get("sortOrder") ?? 0),
+          visible: values.get("visible") === "on",
+        }),
       });
       form.reset();
     }, "Sponsor eklendi.");
@@ -567,615 +547,996 @@ export default function AdminPanel({
       .split(/[\s,;]+/)
       .map((item) => item.trim())
       .filter(Boolean);
-    const member = {
-      email: String(values.get("email") ?? ""),
-      role: memberRole,
-      department:
-        memberRole === "admin" || !memberDepartment ? null : memberDepartment,
-      allowedIps,
-    };
-
     await runAction(async () => {
       await requestJson("/api/admin/members", {
         method: "POST",
-        body: JSON.stringify(member),
+        body: JSON.stringify({
+          email: String(values.get("email") ?? ""),
+          role: memberRole,
+          department: memberRole === "admin" || !memberDepartment ? null : memberDepartment,
+          allowedIps,
+        }),
       });
       form.reset();
     }, "Panel üyesi eklendi.");
   }
 
-  const records = activeSection === "team" ? team : speakers;
-  const recordSection = activeSection === "team" ? "team" : "speaker";
-  const effectiveDepartmentFilter = isScoped
-    ? (department ?? "all")
-    : applicationDepartmentFilter;
-  const filteredApplications = applications.items.filter((application) => {
-    if (activeSection === "delegates") return application.department === "DELEGE";
-    if (activeSection === "delegations") return application.department === "DELEGASYON";
-    return effectiveDepartmentFilter === "all" || application.department === effectiveDepartmentFilter;
-  });
-
-  return (
-    <main className="admin-shell">
-      <header className="admin-topbar">
-        <Link className="wordmark" href="/" aria-label="ELİS ÇALIŞTAY ana sayfa">
-          <Image className="brand-logo" src="/elis-calistay-logo.png" alt="ELİS ÇALIŞTAY" width={768} height={768} />
-        </Link>
-        <div className="admin-user">
-          <span className="admin-role-badge">{roleLabel}</span>
-          <span>{email}</span>
-          <SignOutButton redirectUrl="/admin/sign-in">
-            <button type="button" className="admin-signout">Çıkış yap</button>
-          </SignOutButton>
-        </div>
-      </header>
-
-      {qrModal && (
-        <div
-          className="qr-modal-backdrop"
-          role="dialog"
-          aria-modal="true"
-          onClick={() => setQrModal(null)}
-        >
-          <div className="qr-modal" onClick={(event) => event.stopPropagation()}>
-            <button
-              type="button"
-              className="qr-modal-close"
-              aria-label="Kapat"
-              onClick={() => setQrModal(null)}
-            >
-              ✕
-            </button>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={qrModal.dataUrl} alt={`${qrModal.name} giriş QR kodu`} />
-            <strong>{qrModal.name}</strong>
-            <small>{qrModal.url}</small>
-            <p>Katılımcı bu kodu girişte personel okutmalıdır.</p>
-          </div>
-        </div>
-      )}
-
-      <div className="admin-layout">
-        <aside className="admin-sidebar">
-          <p className="eyebrow">ELİS ÇALIŞTAY / YÖNETİM</p>
-          <h1>Kontrol<br /><span>merkezi.</span></h1>
-          <nav aria-label="Yönetim bölümleri">
-            {sections.map((section) => (
-              <button
-                type="button"
-                key={section.id}
-                className={activeSection === section.id ? "admin-nav-link is-active" : "admin-nav-link"}
-                onClick={() => {
-                  setActiveSection(section.id);
-                  setError("");
-                  setNotice("");
-                }}
-              >
-                {section.label}
-                {["applications", "delegates", "delegations"].includes(section.id) && (
-                  <span className="admin-count">{section.id === "delegates" ? applications.items.filter(item => item.department === "DELEGE").length : section.id === "delegations" ? applications.items.filter(item => item.department === "DELEGASYON").length : applications.total}</span>
-                )}
-              </button>
-            ))}
-          </nav>
-          <Link className="admin-back-link" href="/">← Siteyi görüntüle</Link>
-        </aside>
-
-        <section className="admin-content">
-          <div className="admin-content-heading">
-            <div>
-              <p className="eyebrow">İÇERİKLERİNİ YÖNET</p>
-              <h2>{sections.find((section) => section.id === activeSection)?.label}</h2>
-            </div>
-            <button type="button" className="admin-refresh" onClick={() => void loadPanel()}>
-              Yenile ↻
-            </button>
-          </div>
-
-          {error && <p className="admin-alert error" role="alert">{error}</p>}
-          {notice && <p className="admin-alert success" role="status">{notice}</p>}
-          {loading && <p className="admin-loading">İçerikler yükleniyor…</p>}
-
-          {!loading && activeSection === "settings" && canManageContent && (
-            <form
-              key={`${settings.eventDate}|${settings.venue}|${settings.instagramUrl}|${settings.applicationPolicyUrl}|${settings.applicationOpen}`}
-              className="admin-form settings-form"
-              onSubmit={saveSettings}
-            >
-              <label>
-                Çalıştay tarihi
-                <input name="eventDate" required maxLength={100} defaultValue={settings.eventDate} />
-              </label>
-              <label>Etkinlik süresi (gün)<select name="eventDurationDays" defaultValue={settings.eventDurationDays}><option value={1}>1 gün</option><option value={2}>2 gün</option><option value={3}>3 gün</option></select></label>
-              <label>
-                Mekân
-                <input name="venue" required maxLength={240} defaultValue={settings.venue} />
-              </label>
-              <label>
-                Instagram profil bağlantısı
-                <input name="instagramUrl" type="url" required defaultValue={settings.instagramUrl} />
-              </label>
-              <label>Kurumsal iletişim e-postası<input name="contactEmail" type="email" defaultValue={settings.contactEmail} /></label>
-              <label>Ekip başvuru kontenjanı<input name="applicationCapacity" type="number" min={1} defaultValue={settings.applicationCapacity ?? ""} /></label>
-              <label>Delege kontenjanı<input name="participantCapacity" type="number" min={1} defaultValue={settings.participantCapacity ?? ""} /></label>
-              <label>Bireysel delege ücreti (TL)<input name="delegateFee" type="number" min={0} max={1000000} step={1} defaultValue={settings.delegateFee} required /></label>
-              <label>Okul/kurum delegasyonu toplam ücreti (TL)<input name="delegationFee" type="number" min={0} max={1000000} step={1} defaultValue={settings.delegationFee} required /></label>
-              <label>Son ödeme tarihi<input name="paymentDeadline" type="date" defaultValue={settings.paymentDeadline} /></label>
-              <label>Ücrete dahil hizmetler<textarea name="includedServices" maxLength={3000} rows={3} defaultValue={settings.includedServices} /></label>
-              <label>Ödeme yöntemleri<textarea name="paymentMethods" maxLength={1000} rows={2} defaultValue={settings.paymentMethods} /></label>
-              <label>İade ve iptal koşulları<textarea name="refundPolicy" maxLength={3000} rows={3} defaultValue={settings.refundPolicy} /></label>
-              <label>
-                Son başvuru tarihi
-                <input name="applicationDeadline" type="datetime-local" value={applicationDeadline} onChange={(e) => setApplicationDeadline(e.target.value)} />
-              </label>
-              <label>
-                KVKK aydınlatma metni bağlantısı
-                <input name="applicationPolicyUrl" type="url" placeholder="https://..." defaultValue={settings.applicationPolicyUrl} />
-              </label>
-              <label className="admin-checkbox">
-                <input name="applicationOpen" type="checkbox" defaultChecked={settings.applicationOpen} />
-                Ekip başvuruları açık
-              </label>
-              <p
-                className={
-                  settings.applicationPolicyUrl.trim()
-                    ? "admin-form-note is-ready"
-                    : "admin-form-note"
-                }
-              >
-                {settings.applicationPolicyUrl.trim()
-                  ? settings.applicationOpen
-                    ? "Aydınlatma metni bağlantısı eklendi; başvuru formu gönderime açık."
-                    : 'Aydınlatma metni bağlantısı eklendi; başvuruları açmak için "Ekip başvuruları açık" seçeneğini işaretleyip kaydedin.'
-                  : "Aydınlatma metni bağlantısı eklenmeden başvuru formu gönderime açılmaz."}
-              </p>
-              <button className="button button-dark" type="submit" disabled={saving}>
-                {saving ? "Kaydediliyor…" : "Ayarları kaydet"} <span aria-hidden="true">↗</span>
-              </button>
-            </form>
-          )}
-
-          {!loading && activeSection === "announcements" && canPostAnnouncements && (
-            <div className="admin-stack">
-              <form className="admin-form" onSubmit={saveAnnouncement}>
-                <h3>Yeni duyuru</h3>
-                <label>Başlık<input name="title" required minLength={3} maxLength={140} /></label>
-                <label>İçerik<textarea name="body" required minLength={3} maxLength={3000} rows={4} /></label>
-                <label className="admin-checkbox"><input name="published" type="checkbox" /> Hemen yayınla</label>
-                <button className="button button-dark" type="submit" disabled={saving}>Duyuru ekle <span aria-hidden="true">↗</span></button>
-              </form>
-              <div className="admin-record-list">
-                <h3>Mevcut duyurular ({announcements.length})</h3>
-                {announcements.length === 0 && <p>Henüz duyuru eklenmedi.</p>}
-                {announcements.map((item) => (
-                  <article className="admin-record" key={item.id}>
-                    <div><h4>{item.title}</h4><p>{item.body}</p><small>{new Date(item.createdAt).toLocaleDateString("tr-TR")}{item.authorLabel ? ` · ${item.authorLabel}` : ""}</small></div>
-                    <div className="admin-record-actions">
-                      <button type="button" onClick={() => void updateAnnouncement(item, { published: !item.published })}>
-                        {item.published ? "Yayından kaldır" : "Yayınla"}
-                      </button>
-                      <button type="button" className="danger-link" onClick={() => void deleteRecord("announcements", item.id)}>Sil</button>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {!loading && activeSection === "program" && canManageContent && <ScheduleAdmin />}
-          {!loading && activeSection === "legal" && canManageContent && <LegalAdmin />}
-
-
-          {!loading && activeSection === "pr-inventory" && <PrInventoryModule />}
-
-          {!loading && activeSection === "depot" && <DepotModule />}
-
-          {!loading && activeSection === "mail-ik" && (
-            <MailModule department="IK" canManageGoogle={canManageContent} />
-          )}
-
-          {!loading && activeSection === "mail-finans" && (
-            <MailModule
-              department="FINANS"
-              canManageGoogle={canManageContent}
-            />
-          )}
-
-          {!loading && activeSection === "qr" && <QrScanner />}
-
-          {!loading && ["applications", "delegates", "delegations"].includes(activeSection) && (
-            <div className="admin-stack">
-              <div className="application-total-card">
-                <span>{activeSection === "delegates" ? "BİREYSEL DELEGE BAŞVURULARI" : activeSection === "delegations" ? "OKUL / KURUM DELEGASYONLARI" : isScoped && department ? `${department} BAŞVURULARI` : "TOPLAM EKİP BAŞVURUSU"}</span>
-                <strong>{activeSection === "delegates" ? applications.items.filter(item => item.department === "DELEGE").length : activeSection === "delegations" ? applications.items.filter(item => item.department === "DELEGASYON").length : applications.total}</strong>
-                <small>{activeSection === "delegates" ? "Bireysel başvurular ve banka ödeme kontrolleri." : activeSection === "delegations" ? "Katılımcı listeleri, toplam delegasyon ücretleri ve ödeme kontrolleri." : isScoped ? "Yalnızca kendi departmanınızın başvuruları listelenir." : "Sayaç her yeni başvuruda otomatik artar."}</small>
-              </div>
-              <div className="admin-record-list">
-                <div className="application-list-heading">
-                  <h3>{activeSection === "delegates" ? "Delege başvuruları" : activeSection === "delegations" ? "Delegasyon başvuruları" : "Başvurular"} ({filteredApplications.length})</h3>
-                  {!isScoped && activeSection === "applications" && (
-                    <label>
-                      Departmana göre filtrele
-                      <select
-                        value={applicationDepartmentFilter}
-                        onChange={(event) => {
-                          const value = event.target.value;
-                          setApplicationDepartmentFilter(
-                            value === "all"
-                              ? "all"
-                              : isApplicationDepartment(value)
-                                ? value
-                                : "all",
-                          );
-                        }}
-                      >
-                        <option value="all">Tüm departmanlar</option>
-                        {applicationDepartmentIds.map((departmentId) => (
-                          <option key={departmentId} value={departmentId}>
-                            {departmentId} · {applicationDepartments[departmentId].name}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                  )}
-                </div>
-                {filteredApplications.length === 0 && (
-                  <p>
-                    {applications.items.length === 0
-                      ? "Henüz ekip başvurusu yok."
-                      : "Bu departmanda başvuru bulunmuyor."}
-                  </p>
-                )}
-                {filteredApplications.map((item) => {
-                  const departmentInfo = item.department
-                    ? applicationDepartments[item.department]
-                    : null;
-
-                  return (
-                  <article className="admin-record application-record" key={item.id}>
-                    <div className="application-record-main">
-                      <h4>{item.fullName}</h4>
-                      <p className="application-department-label">
-                        {departmentInfo
-                          ? `${item.department} · ${departmentInfo.name}`
-                          : `Önceki form · ${item.interestArea}`}
-                        {item.hasPhoto && <span className="photo-badge"> · REFERANS FOTOĞRAF VAR</span>}
-                      </p>
-                      <p><a href={`mailto:${item.email}`}>{item.email}</a> · {item.schoolOrWorkplace}</p>
-                      <p><strong>Motivasyon:</strong> {item.motivation}</p>
-                      {item.department === "DELEGASYON" && <DelegationRosterAnswers applicationId={item.id} value={item.departmentAnswers.participants ?? ""} />}
-                      {departmentInfo && (
-                        <dl className="application-department-answers">
-                          {departmentInfo.fields.map((field) => {
-                            const answer = item.departmentAnswers[field.key];
-                            if (!answer) return null;
-                            return (
-                              <div key={field.key}>
-                                <dt>{field.label}</dt>
-                                <dd>{answer}</dd>
-                              </div>
-                            );
-                          })}
-                        </dl>
-                      )}
-                      <small>{new Date(item.createdAt).toLocaleString("tr-TR")}</small>
-                    </div>
-                    <div className="application-record-side">
-                      <button
-                        type="button"
-                        className="admin-record-action-btn"
-                        onClick={() => void showApplicationQr(item)}
-                      >
-                        QR kod
-                      </button>
-                      <Link className="admin-record-action-btn" href={`/kapi/${item.id}`}>
-                        Doğrula ↗
-                      </Link>
-                      {canManageContent && item.status === "accepted" && <>{item.certificateNumber || certificateLinks[item.id] ? <Link className="admin-record-action-btn" href={`/sertifika/${item.certificateNumber || certificateLinks[item.id]}`}>Sertifikayı aç ↗</Link> : <button type="button" className="admin-record-action-btn" disabled={!item.checkedInAt} onClick={() => void issueCertificate(item.id)}>{item.checkedInAt ? "Sertifika düzenle" : "Giriş sonrası sertifika"}</button>}</>}
-                      {canReviewApplications || canManageContent ? (
-                        <label className="application-status">
-                          Durum
-                          <select value={item.status} onChange={(event) => void updateApplicationStatus(item.id, event.target.value as ApplicationRecord["status"])}>
-                            <option value="pending">Yeni</option>
-                            <option value="reviewing">İnceleniyor</option>
-                            <option value="accepted">Kabul</option>
-                            <option value="rejected">Olumsuz</option>
-                          </select>
-                        </label>
-                      ) : (
-                        <span className="application-status-readonly">
-                          {item.status === "pending" ? "Yeni" : item.status === "reviewing" ? "İnceleniyor" : item.status === "accepted" ? "Kabul" : "Olumsuz"}
-                        </span>
-                      )}
-                      {canManageContent && <><label className="application-status">Ödeme durumu<select value={item.paymentStatus} onChange={(event) => void updatePaymentStatus(item.id, event.target.value as ApplicationRecord["paymentStatus"], paymentReferences[item.id] ?? item.paymentReference)}><option value="unpaid">Ödenmedi</option><option value="pending">Kontrol edilecek</option><option value="paid">Ödeme doğrulandı</option><option value="refunded">İade edildi</option><option value="not_required">Ücret alınmayacak</option></select></label><label className="application-status">Ödeme referansı<input value={paymentReferences[item.id] ?? item.paymentReference} maxLength={160} onChange={event => setPaymentReferences(current=>({...current,[item.id]:event.target.value}))}/><button type="button" onClick={()=>void updatePaymentStatus(item.id,item.paymentStatus,paymentReferences[item.id]??item.paymentReference)}>Referansı kaydet</button></label></>}
-                    </div>
-                  </article>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-
-          {!loading && (activeSection === "team" || activeSection === "speakers") && canManageContent && (
-            <div className="admin-stack">
-              <form className="admin-form" onSubmit={(event) => savePerson(event, recordSection)}>
-                <h3>{recordSection === "team" ? "Yeni ekip üyesi" : "Yeni konuşmacı"}</h3>
-                <label>Ad soyad<input name="name" required minLength={2} maxLength={100} /></label>
-                <label>Ünvan / görev<input name="title" required minLength={2} maxLength={120} /></label>
-                <label>Kısa biyografi<textarea name="bio" maxLength={1000} rows={3} /></label>
-                <label>Görsel URL<input name="imageUrl" type="url" placeholder="https://..." /></label>
-                <label>Sıra<input name="sortOrder" type="number" min={0} max={1000} defaultValue={records.length} /></label>
-                <label className="admin-checkbox"><input name="visible" type="checkbox" defaultChecked /> Sitede görünür</label>
-                <button className="button button-dark" type="submit" disabled={saving}>{recordSection === "team" ? "Ekip üyesi ekle" : "Konuşmacı ekle"} <span aria-hidden="true">↗</span></button>
-              </form>
-              <div className="admin-record-list">
-                <h3>Mevcut {recordSection === "team" ? "ekip üyeleri" : "konuşmacılar"} ({records.length})</h3>
-                {records.length === 0 && <p>Henüz kayıt eklenmedi.</p>}
-                {records.map((item) => (
-                  <article className="admin-record" key={item.id}>
-                    <div><h4>{item.name}</h4><p>{item.title}</p>{item.bio && <p>{item.bio}</p>}<small>{item.imageUrl || "Görsel yok"}</small>
-                      <details><summary>Düzenle</summary><form className="admin-form" onSubmit={(event) => { event.preventDefault(); const data = new FormData(event.currentTarget); void updatePerson(item, { name: String(data.get("name")), title: String(data.get("title")), bio: String(data.get("bio")), imageUrl: String(data.get("imageUrl")) }); }}><label>Ad soyad<input name="name" defaultValue={item.name} required maxLength={100}/></label><label>Görev<input name="title" defaultValue={item.title} required maxLength={120}/></label><label>Biyografi<textarea name="bio" defaultValue={item.bio} maxLength={1000}/></label><label>Görsel URL<input name="imageUrl" defaultValue={item.imageUrl} type="url"/></label><button className="button button-dark">Kaydet</button></form></details>
-                    </div>
-                    <div className="admin-record-actions">
-                      <button type="button" onClick={() => void updatePerson(item, { visible: !item.visible })}>{item.visible ? "Gizle" : "Göster"}</button>
-                      <button type="button" className="danger-link" onClick={() => void deleteRecord("people", item.id)}>Sil</button>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {!loading && activeSection === "sponsors" && canManageContent && (
-            <div className="admin-stack">
-              <form className="admin-form" onSubmit={saveSponsor}>
-                <h3>Yeni sponsor</h3>
-                <label>Marka adı<input name="name" required minLength={2} maxLength={100} /></label>
-                <label>Logo URL<input name="logoUrl" type="url" placeholder="https://..." /></label>
-                <label>Web sitesi<input name="websiteUrl" type="url" placeholder="https://..." /></label>
-                <label>Sıra<input name="sortOrder" type="number" min={0} max={1000} defaultValue={sponsors.length} /></label>
-                <label className="admin-checkbox"><input name="visible" type="checkbox" defaultChecked /> Sitede görünür</label>
-                <button className="button button-dark" type="submit" disabled={saving}>Sponsor ekle <span aria-hidden="true">↗</span></button>
-              </form>
-              <div className="admin-record-list">
-                <h3>Mevcut sponsorlar ({sponsors.length})</h3>
-                {sponsors.length === 0 && <p>Henüz sponsor eklenmedi.</p>}
-                {sponsors.map((item) => (
-                  <article className="admin-record" key={item.id}>
-                    <div><h4>{item.name}</h4><p>{item.websiteUrl || "Web sitesi yok"}</p><small>{item.logoUrl || "Logo yok"}</small></div>
-                    <div className="admin-record-actions">
-                      <button type="button" onClick={() => void updateSponsor(item, { visible: !item.visible })}>{item.visible ? "Gizle" : "Göster"}</button>
-                      <button type="button" className="danger-link" onClick={() => void deleteRecord("sponsors", item.id)}>Sil</button>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {!loading && activeSection === "members" && canManageContent && (
-            <div className="admin-stack">
-              <form className="admin-form" onSubmit={saveMember}>
-                <h3>Yeni panel üyesi</h3>
-                <label>E-posta<input name="email" type="email" required maxLength={254} /></label>
-                <label>
-                  Rol
-                  <select name="role" defaultValue="member">
-                    <option value="admin">Admin (tüm bölümler)</option>
-                    <option value="president">Departman başkanı</option>
-                    <option value="member">Departman üyesi</option>
-                  </select>
-                </label>
-                <label>
-                  Departman
-                  <select name="department" defaultValue="">
-                    <option value="">Seçiniz</option>
-                    {applicationDepartmentIds
-                      .filter((id) => id !== "DELEGE")
-                      .map((departmentId) => (
-                        <option key={departmentId} value={departmentId}>
-                          {departmentId} · {applicationDepartments[departmentId].name}
-                        </option>
-                      ))}
-                  </select>
-                </label>
-                <label className="form-wide">
-                  İzin verilen IP adresleri (opsiyonel, virgül/boşluk ile ayrılmış)
-                  <input name="allowedIps" placeholder="85.34.10.2, 78.190.44.1" />
-                </label>
-                <p className="admin-form-note">
-                  IP listesi boş bırakılırsa üye her IP adresinden giriş yapabilir. IP girilirse yalnızca o adreslerden erişim verilir.
-                </p>
-                <button className="button button-dark" type="submit" disabled={saving}>Üye ekle <span aria-hidden="true">↗</span></button>
-              </form>
-              <div className="admin-record-list">
-                <h3>Panel üyeleri ({members.length})</h3>
-                {members.length === 0 && <p>Henüz panel üyesi eklenmedi.</p>}
-                {members.map((item) => (
-                  <article className="admin-record" key={item.id}>
-                    <div>
-                      <h4>{item.email}</h4>
-                      <p>
-                        {item.role === "admin" ? "Admin" : item.role === "president" ? "Başkan" : "Üye"}
-                        {item.department ? ` · ${item.department}` : ""}
-                      </p>
-                      <small>
-                        IP kısıtı: {item.allowedIps.length > 0 ? item.allowedIps.join(", ") : "Yok (her IP)"}
-                        {item.lastIp ? ` · Son IP: ${item.lastIp}` : ""}
-                        {item.lastSeenAt ? ` · Son görülme: ${new Date(item.lastSeenAt).toLocaleString("tr-TR")}` : ""}
-                      </small>
-                    </div>
-                    <div className="admin-record-actions">
-                      <button type="button" className="danger-link" onClick={() => void deleteRecord("members", item.id)}>Sil</button>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {!loading && activeSection === "commissions" && canManageContent && (
-            <div className="admin-stack">
-              <form className="admin-form" onSubmit={saveCommission}>
-                <h3>Yeni komisyon</h3>
-                <label>Slug (URL için)<input name="slug" required maxLength={50} placeholder="program" /></label>
-                <label>Komisyon adı<input name="name" required maxLength={100} placeholder="Program Komisyonu" /></label>
-                <label>Açıklama<textarea name="description" required maxLength={500} placeholder="Komisyonun görevi..." /></label>
-                <label>Başkan<input name="presidentName" maxLength={100} placeholder="Başkan adı" /></label>
-                <label className="form-wide">
-                  Konular (her satıra bir konu)
-                  <textarea name="topics" rows={5} placeholder="Konuşmacı davetleri&#10;Program akışı planlama&#10;..." />
-                </label>
-                <label>Sıra numarası<input name="sortOrder" type="number" defaultValue={commissions.length + 1} /></label>
-                <label className="admin-checkbox">
-                  <input name="visible" type="checkbox" defaultChecked />
-                  Görünür
-                </label>
-                <button className="button button-dark" type="submit" disabled={saving}>Komisyon ekle <span aria-hidden="true">↗</span></button>
-              </form>
-              <div className="admin-record-list">
-                <h3>Komisyonlar ({commissions.length})</h3>
-                {commissions.length === 0 && <p>Henüz komisyon eklenmedi.</p>}
-                {commissions.map((item) => (
-                  <article className="admin-record" key={item.id}>
-                    <div className="application-record-main">
-                      <h4>{item.name}</h4>
-                      <p>{item.description}</p>
-                      <small>
-                        Slug: {item.slug}
-                        {item.presidentName ? ` · Başkan: ${item.presidentName}` : ""}
-                        {item.topics.length > 0 ? ` · ${item.topics.length} konu` : ""}
-                      </small>
-                      {item.topics.length > 0 && (
-                        <div className="application-department-answers">
-                          {item.topics.map((topic, idx) => (
-                            <div key={idx}>
-                              <dt>{idx + 1}. Konu</dt>
-                              <dd>{topic}</dd>
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                      <details className="admin-record-edit">
-                        <summary>Komisyon bilgilerini düzenle</summary>
-                        <form className="admin-form" onSubmit={(event) => {
-                          event.preventDefault();
-                          const data = new FormData(event.currentTarget);
-                          const topicsText = String(data.get("topics") ?? "");
-                          void updateCommission(item, {
-                            name: String(data.get("name") ?? "").trim(),
-                            description: String(data.get("description") ?? "").trim(),
-                            presidentName: String(data.get("presidentName") ?? "").trim(),
-                            topics: topicsText.split(/\r?\n/).map((topic) => topic.trim()).filter(Boolean),
-                            sortOrder: Number(data.get("sortOrder")),
-                          });
-                        }}>
-                          <label>Komisyon adı<input name="name" required maxLength={100} defaultValue={item.name} /></label>
-                          <label>Açıklama<textarea name="description" required maxLength={500} defaultValue={item.description} /></label>
-                          <label>Başkan<input name="presidentName" maxLength={100} defaultValue={item.presidentName} /></label>
-                          <label>Konular (her satıra bir konu)<textarea name="topics" rows={4} defaultValue={item.topics.join("\n")} /></label>
-                          <label>Sıralama<input name="sortOrder" type="number" min={1} max={100} defaultValue={item.sortOrder} /></label>
-                          <button className="button button-dark" type="submit" disabled={saving}>Değişiklikleri kaydet</button>
-                        </form>
-                      </details>
-                    </div>
-                    <div className="admin-record-actions">
-                      <button type="button" onClick={() => void updateCommission(item, { visible: !item.visible })}>{item.visible ? "Gizle" : "Göster"}</button>
-                      <button type="button" className="danger-link" onClick={() => void deleteRecord("commissions", item.id)}>Sil</button>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {!loading && activeSection === "feedback" && canManageContent && (
-            <div className="admin-record-list">
-              <h3>Feedback ({feedback.length})</h3>
-              {feedback.length === 0 && <p>Henüz feedback yok.</p>}
-              {feedback.map((item) => (
-                <article className="admin-record" key={item.id}>
-                  <div className="application-record-main">
-                    <h4>{item.name || "İsimsiz"}</h4>
-                    <p>{item.email || "E-posta yok"}</p>
-                    <small>
-                      Tür: {item.feedbackType === "criticism" ? "Eleştiri" : item.feedbackType === "suggestion" ? "Öneri" : item.feedbackType === "idea" ? "Fikir" : item.feedbackType === "partnership" ? "İş birliği" : item.feedbackType === "contact" ? "İletişim" : "Diğer"}
-                      {item.rating ? ` · Puan: ${item.rating}/5` : ""}
-                      · {new Date(item.createdAt).toLocaleDateString("tr-TR")}
-                    </small>
-                    <p style={{ marginTop: "8px", fontSize: "14px", color: "#b7b1b2" }}>{item.content}</p>
-                  </div>
-                  <div className="admin-record-actions">
-                    <button type="button" onClick={() => void updateFeedback(item, { visible: !item.visible })}>{item.visible ? "Gizle" : "Göster"}</button>
-                    <button type="button" className="danger-link" onClick={() => void deleteRecord("feedback", item.id)}>Sil</button>
-                  </div>
-                </article>
-              ))}
-            </div>
-          )}
-        </section>
-      </div>
-    </main>
-  );
-
-  async function updatePerson(item: PersonRecord, patch: Partial<PersonRecord>) {
-    await runAction(async () => {
-      await requestJson(`/api/admin/people/${item.id}`, {
-        method: "PATCH",
-        body: JSON.stringify(patch),
-      });
-    }, "Kayıt güncellendi.");
-  }
-
-  async function updateSponsor(item: SponsorRecord, patch: Partial<SponsorRecord>) {
-    await runAction(async () => {
-      await requestJson(`/api/admin/sponsors/${item.id}`, {
-        method: "PATCH",
-        body: JSON.stringify(patch),
-      });
-    }, "Kayıt güncellendi.");
-  }
-
-  async function updateCommission(item: CommissionRecord, patch: Partial<CommissionRecord>) {
-    await runAction(async () => {
-      await requestJson(`/api/admin/commissions/${item.id}`, {
-        method: "PATCH",
-        body: JSON.stringify(patch),
-      });
-    }, "Komisyon güncellendi.");
-  }
-
-  async function updateFeedback(item: FeedbackRecord, patch: Partial<FeedbackRecord>) {
-    await runAction(async () => {
-      await requestJson(`/api/admin/feedback/${item.id}`, {
-        method: "PATCH",
-        body: JSON.stringify(patch),
-      });
-    }, "Feedback güncellendi.");
-  }
-
   async function saveCommission(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
-    const formData = new FormData(form);
-    const topicsText = formData.get("topics") as string;
-    const topics = topicsText ? topicsText.split("\n").filter(t => t.trim()) : [];
+    const values = new FormData(form);
+    const topicsRaw = String(values.get("topics") ?? "");
+    const topics = topicsRaw
+      .split(/\r?\n|,/)
+      .map((t) => t.trim())
+      .filter(Boolean);
+    const payload = {
+      slug: String(values.get("slug") ?? "").trim(),
+      name: String(values.get("name") ?? "").trim(),
+      description: String(values.get("description") ?? "").trim(),
+      presidentName: String(values.get("presidentName") ?? "").trim(),
+      topics,
+      sortOrder: Number(values.get("sortOrder") ?? 0),
+      visible: values.get("visible") === "on",
+    };
 
     await runAction(async () => {
-      const newCommission = await requestJson<CommissionRecord>("/api/admin/commissions", {
-        method: "POST",
-        body: JSON.stringify({
-          slug: formData.get("slug"),
-          name: formData.get("name"),
-          description: formData.get("description"),
-          presidentName: formData.get("presidentName"),
-          topics,
-          sortOrder: Number(formData.get("sortOrder")),
-          visible: formData.get("visible") === "on",
-        }),
-      });
-      setCommissions([...commissions, newCommission]);
+      if (editingCommission) {
+        await requestJson(`/api/admin/commissions/${editingCommission.id}`, {
+          method: "PATCH",
+          body: JSON.stringify(payload),
+        });
+        setEditingCommission(null);
+      } else {
+        await requestJson("/api/admin/commissions", {
+          method: "POST",
+          body: JSON.stringify(payload),
+        });
+      }
       form.reset();
-    }, "Komisyon eklendi.");
+    }, editingCommission ? "Komisyon güncellendi." : "Komisyon eklendi.");
   }
+
+  // Computed Metrics
+  const delegateCount = applications.items.filter((a) => a.department === "DELEGE").length;
+  const delegationCount = applications.items.filter((a) => a.department === "DELEGASYON").length;
+  const teamAppCount = applications.items.filter(
+    (a) => a.department !== "DELEGE" && a.department !== "DELEGASYON",
+  ).length;
+  const pendingGossipCount = gossip.filter((g) => g.status === "pending").length;
+
+  const tabs: { id: AdminTab; label: string; badge?: number; show: boolean }[] = [
+    { id: "overview", label: "Genel Bakış", show: true },
+    { id: "applications", label: "Başvurular", badge: applications.items.length, show: true },
+    { id: "feedback", label: "Feedback", badge: feedback.length, show: canManageContent },
+    { id: "gossip", label: "AnaGossipKutusu", badge: pendingGossipCount || undefined, show: canManageContent },
+    { id: "commissions", label: "Komisyonlar", show: canManageContent },
+    { id: "program", label: "Program", show: canManageContent },
+    { id: "team", label: "Ekip Yönetimi", show: canManageContent },
+    { id: "content", label: "Site İçerikleri", show: canManageContent || canPostAnnouncements },
+    { id: "settings", label: "Ayarlar", show: true },
+  ];
+
+  const visibleTabs = tabs.filter((t) => t.show);
+
+  const effectiveDepartmentFilter = isScoped
+    ? (department ?? "all")
+    : applicationDepartmentFilter;
+
+  const filteredApplications = applications.items.filter((app) => {
+    if (appSubtab === "delegate") return app.department === "DELEGE";
+    if (appSubtab === "delegation") return app.department === "DELEGASYON";
+    const isTeamApp = app.department !== "DELEGE" && app.department !== "DELEGASYON";
+    return (
+      isTeamApp &&
+      (effectiveDepartmentFilter === "all" || app.department === effectiveDepartmentFilter)
+    );
+  });
+
+  const filteredGossip =
+    gossipFilter === "all" ? gossip : gossip.filter((g) => g.status === gossipFilter);
+
+  const tabTitles: Record<AdminTab, { title: string; desc: string }> = {
+    overview: { title: "Genel Bakış", desc: "Organizasyon özeti ve son hareketler." },
+    applications: { title: "Başvurular", desc: "Ekip, delege ve okul delegasyonu başvurularını yönetin." },
+    feedback: { title: "Feedback", desc: "Katılımcı puanlamaları, öneri ve şikâyetler." },
+    gossip: { title: "AnaGossipKutusu", desc: "Anonim gönderileri onaylayın, reddedin veya silin." },
+    commissions: { title: "Komisyonlar", desc: "Komisyon içeriklerini, başkanları ve başlıkları düzenleyin." },
+    program: { title: "Program", desc: "Etkinlik günlerini ve oturum zaman çizelgesini yönetin." },
+    team: { title: "Ekip Yönetimi", desc: "Ekip üyelerini ve konuşmacıları ekleyin veya kaldırın." },
+    content: { title: "Site İçerikleri", desc: "Duyurular, sponsorlar ve hukuki metin taslakları." },
+    settings: { title: "Ayarlar", desc: "Etkinlik bilgileri, yetkililer ve departman modülleri." },
+  };
+
+  return (
+    <div className="admin-shell">
+      {/* Desktop Compact Sidebar */}
+      <aside className="admin-sidebar" aria-label="Yönetim menüsü">
+        <Link href="/" className="admin-brand">
+          <Image src="/elis-calistay-logo.png" alt="ELİS ULUSAL FORUM" width={32} height={32} />
+          <div className="admin-brand-text">
+            <strong>ELİS Admin</strong>
+            <span>{roleLabel}</span>
+          </div>
+        </Link>
+
+        <div className="admin-nav-group">
+          <span className="admin-nav-group-label">Yönetim</span>
+          {visibleTabs.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              className={`admin-nav-btn ${activeTab === tab.id ? "active" : ""}`}
+              onClick={() => {
+                setActiveTab(tab.id);
+                setError("");
+                setNotice("");
+              }}
+            >
+              <span>{tab.label}</span>
+              {tab.badge !== undefined && tab.badge > 0 && (
+                <span className="admin-nav-badge">{tab.badge}</span>
+              )}
+            </button>
+          ))}
+        </div>
+
+        <div className="admin-sidebar-footer">
+          <div className="admin-user-email" title={email}>{email}</div>
+          <Link href="/" className="btn btn-secondary btn-sm" style={{ width: "100%" }}>
+            Siteye Dön
+          </Link>
+          <SignOutButton redirectUrl="/admin/sign-in">
+            <button type="button" className="btn btn-ghost btn-sm" style={{ width: "100%" }}>
+              Çıkış Yap
+            </button>
+          </SignOutButton>
+        </div>
+      </aside>
+
+      {/* Mobile Top Bar + Tab Strip */}
+      <div className="admin-mobile-bar">
+        <Link href="/" className="mobile-brand">
+          <Image src="/elis-calistay-logo.png" alt="ELİS" width={24} height={24} />
+          <span>ELİS Admin</span>
+        </Link>
+        <SignOutButton redirectUrl="/admin/sign-in">
+          <button type="button" className="btn btn-ghost btn-sm">Çıkış</button>
+        </SignOutButton>
+      </div>
+      <nav className="admin-mobile-tabs" aria-label="Mobil yönetim sekmeleri">
+        {visibleTabs.map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            className={`pill-btn ${activeTab === tab.id ? "active" : ""}`}
+            onClick={() => setActiveTab(tab.id)}
+            style={{ whiteSpace: "nowrap" }}
+          >
+            {tab.label}
+            {tab.badge ? ` (${tab.badge})` : ""}
+          </button>
+        ))}
+      </nav>
+
+      {/* Main Content */}
+      <main className="admin-main" style={{ marginRight: 0 }}>
+        <header className="admin-topbar">
+          <div>
+            <h1>{tabTitles[activeTab].title}</h1>
+            <p>{tabTitles[activeTab].desc}</p>
+          </div>
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm"
+            onClick={() => void loadPanel()}
+            disabled={loading || saving}
+          >
+            {loading ? "Yükleniyor..." : "Yenile"}
+          </button>
+        </header>
+
+        {error && <p className="alert alert-error" style={{ marginBottom: 16 }} role="alert">{error}</p>}
+        {notice && <p className="alert alert-success" style={{ marginBottom: 16 }} role="status">{notice}</p>}
+
+        {/* QR Modal */}
+        {qrModal && (
+          <div
+            style={{
+              position: "fixed",
+              inset: 0,
+              background: "rgba(10,10,10,0.4)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              zIndex: 1200,
+              padding: 16,
+            }}
+            onClick={() => setQrModal(null)}
+          >
+            <div
+              className="admin-panel-box"
+              style={{ maxWidth: 360, width: "100%", textAlign: "center", marginBottom: 0 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={qrModal.dataUrl} alt={qrModal.name} style={{ margin: "0 auto 12px", width: 220 }} />
+              <h3 style={{ marginBottom: 4 }}>{qrModal.name}</h3>
+              <p style={{ fontSize: 12, wordBreak: "break-all", marginBottom: 16 }}>{qrModal.url}</p>
+              <button type="button" className="btn btn-primary btn-sm" onClick={() => setQrModal(null)}>
+                Kapat
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 1: GENEL BAKIŞ */}
+        {activeTab === "overview" && (
+          <div>
+            <div className="admin-kpi-grid">
+              <div className="admin-kpi">
+                <span>Toplam Delege</span>
+                <strong>{delegateCount}</strong>
+              </div>
+              <div className="admin-kpi">
+                <span>Toplam Delegasyon</span>
+                <strong>{delegationCount}</strong>
+              </div>
+              <div className="admin-kpi">
+                <span>Ekip Başvurusu</span>
+                <strong>{teamAppCount}</strong>
+              </div>
+              <div className="admin-kpi">
+                <span>Feedback Sayısı</span>
+                <strong>{feedback.length}</strong>
+              </div>
+              <div className="admin-kpi">
+                <span>Onay Bekleyen Gossip</span>
+                <strong>{pendingGossipCount}</strong>
+              </div>
+            </div>
+
+            <div className="admin-panel-box">
+              <h2>Son Aktiviteler</h2>
+              <div className="admin-list">
+                {applications.items.slice(0, 5).map((app) => (
+                  <div key={app.id} className="admin-record">
+                    <div className="admin-record-header">
+                      <div>
+                        <p className="admin-record-title">{app.fullName}</p>
+                        <p className="admin-record-meta">
+                          {app.department || "Genel"} · {app.schoolOrWorkplace} · {formatDate(app.createdAt)}
+                        </p>
+                      </div>
+                      <span className="tag">{statusLabels[app.status]}</span>
+                    </div>
+                  </div>
+                ))}
+                {applications.items.length === 0 && (
+                  <p style={{ fontSize: 14, color: "var(--muted-light)" }}>Henüz kayıtlı başvuru bulunmuyor.</p>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 2: BAŞVURULAR */}
+        {activeTab === "applications" && (
+          <div>
+            <div className="admin-subtabs">
+              <button
+                type="button"
+                className={`pill-btn ${appSubtab === "team" ? "active" : ""}`}
+                onClick={() => setAppSubtab("team")}
+              >
+                Ekip ({teamAppCount})
+              </button>
+              <button
+                type="button"
+                className={`pill-btn ${appSubtab === "delegate" ? "active" : ""}`}
+                onClick={() => setAppSubtab("delegate")}
+              >
+                Delege ({delegateCount})
+              </button>
+              <button
+                type="button"
+                className={`pill-btn ${appSubtab === "delegation" ? "active" : ""}`}
+                onClick={() => setAppSubtab("delegation")}
+              >
+                Delegasyon ({delegationCount})
+              </button>
+
+              {appSubtab === "team" && !isScoped && (
+                <select
+                  value={applicationDepartmentFilter}
+                  onChange={(e) =>
+                    setApplicationDepartmentFilter(e.target.value as ApplicationDepartmentId | "all")
+                  }
+                  style={{
+                    marginLeft: "auto",
+                    padding: "6px 10px",
+                    fontSize: 13,
+                    border: "1px solid var(--border-strong)",
+                    borderRadius: "var(--radius-sm)",
+                    background: "var(--white)",
+                  }}
+                >
+                  <option value="all">Tüm Departmanlar</option>
+                  {applicationDepartmentIds
+                    .filter((id) => id !== "DELEGE" && id !== "DELEGASYON")
+                    .map((id) => (
+                      <option key={id} value={id}>
+                        {applicationDepartments[id].name}
+                      </option>
+                    ))}
+                </select>
+              )}
+            </div>
+
+            <div className="admin-panel-box">
+              {filteredApplications.length === 0 ? (
+                <p style={{ fontSize: 14, color: "var(--muted-light)" }}>Bu kategoride başvuru bulunamadı.</p>
+              ) : (
+                <div className="admin-list">
+                  {filteredApplications.map((app) => (
+                    <div key={app.id} className="admin-record">
+                      <div className="admin-record-header">
+                        <div>
+                          <p className="admin-record-title">
+                            {app.fullName}{" "}
+                            <span className="tag" style={{ marginLeft: 6 }}>
+                              {app.department || "Genel"}
+                            </span>
+                          </p>
+                          <p className="admin-record-meta">
+                            {app.email} · {app.schoolOrWorkplace} · {formatDate(app.createdAt)}
+                          </p>
+                        </div>
+                        <div className="admin-record-actions">
+                          <select
+                            value={app.status}
+                            disabled={saving}
+                            onChange={(e) =>
+                              void updateApplicationStatus(
+                                app.id,
+                                e.target.value as ApplicationRecord["status"],
+                              )
+                            }
+                          >
+                            <option value="pending">Bekliyor</option>
+                            <option value="reviewing">İnceleniyor</option>
+                            <option value="accepted">Kabul Edildi</option>
+                            <option value="rejected">Reddedildi</option>
+                          </select>
+                          <button
+                            type="button"
+                            className="btn btn-secondary btn-sm"
+                            onClick={() => void showApplicationQr(app)}
+                          >
+                            QR
+                          </button>
+                          {(app.department === "DELEGE" || app.department === "DELEGASYON") && (
+                            <button
+                              type="button"
+                              className="btn btn-secondary btn-sm"
+                              disabled={saving}
+                              onClick={() => void issueCertificate(app.id)}
+                            >
+                              {certificateLinks[app.id] || app.certificateNumber ? "Sertifika ✓" : "Sertifika"}
+                            </button>
+                          )}
+                        </div>
+                      </div>
+
+                      {app.motivation && (
+                        <p style={{ fontSize: 13, color: "var(--muted)", margin: 0 }}>{app.motivation}</p>
+                      )}
+
+                      {app.department === "DELEGASYON" && app.departmentAnswers?.participants && (
+                        <DelegationRosterAnswers
+                          applicationId={app.id}
+                          value={app.departmentAnswers.participants}
+                        />
+                      )}
+
+                      {(app.department === "DELEGE" || app.department === "DELEGASYON") && (
+                        <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
+                          <span style={{ fontSize: 12, color: "var(--muted-light)" }}>Ödeme:</span>
+                          <select
+                            value={app.paymentStatus}
+                            onChange={(e) =>
+                              void updatePaymentStatus(
+                                app.id,
+                                e.target.value as ApplicationRecord["paymentStatus"],
+                                paymentReferences[app.id] ?? app.paymentReference,
+                              )
+                            }
+                            style={{ padding: "4px 8px", fontSize: 12, border: "1px solid var(--border-strong)", borderRadius: 4 }}
+                          >
+                            <option value="unpaid">Ödenmedi</option>
+                            <option value="pending">Onay Bekliyor</option>
+                            <option value="paid">Ödendi</option>
+                            <option value="refunded">İade Edildi</option>
+                            <option value="not_required">Gerekmiyor</option>
+                          </select>
+                          <input
+                            placeholder="Dekont / Ref"
+                            value={paymentReferences[app.id] ?? app.paymentReference}
+                            onChange={(e) =>
+                              setPaymentReferences((prev) => ({ ...prev, [app.id]: e.target.value }))
+                            }
+                            style={{ padding: "4px 8px", fontSize: 12, border: "1px solid var(--border-strong)", borderRadius: 4, width: 160 }}
+                          />
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* TAB 3: FEEDBACK */}
+        {activeTab === "feedback" && canManageContent && (
+          <div className="admin-panel-box">
+            <h2>Gelen Geri Bildirimler ({feedback.length})</h2>
+            {feedback.length === 0 ? (
+              <p style={{ fontSize: 14, color: "var(--muted-light)" }}>Henüz geri bildirim bulunmuyor.</p>
+            ) : (
+              <div className="admin-list">
+                {feedback.map((item) => (
+                  <div key={item.id} className="admin-record">
+                    <div className="admin-record-header">
+                      <div>
+                        <p className="admin-record-title">
+                          <span className="tag" style={{ marginRight: 8 }}>
+                            {feedbackTypeLabels[item.feedbackType] || item.feedbackType}
+                          </span>
+                          {item.rating ? `${"★".repeat(item.rating)}${"☆".repeat(5 - item.rating)}` : ""}
+                        </p>
+                        <p className="admin-record-meta">
+                          {item.name || "Anonim"} {item.email ? `· ${item.email}` : ""} · {formatDate(item.createdAt)}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        className="btn btn-danger btn-sm"
+                        disabled={saving}
+                        onClick={() => void deleteRecord("feedback", item.id)}
+                      >
+                        Sil
+                      </button>
+                    </div>
+                    <p style={{ fontSize: 14, color: "var(--ink-soft)", whiteSpace: "pre-wrap", margin: 0 }}>
+                      {item.content}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* TAB 4: ANAGOSSİPKUTUSU */}
+        {activeTab === "gossip" && canManageContent && (
+          <div>
+            <div className="admin-subtabs">
+              {(["pending", "approved", "rejected", "all"] as const).map((status) => (
+                <button
+                  key={status}
+                  type="button"
+                  className={`pill-btn ${gossipFilter === status ? "active" : ""}`}
+                  onClick={() => setGossipFilter(status)}
+                >
+                  {status === "pending" && `Onay Bekleyen (${pendingGossipCount})`}
+                  {status === "approved" && "Onaylananlar"}
+                  {status === "rejected" && "Reddedilenler"}
+                  {status === "all" && `Tümü (${gossip.length})`}
+                </button>
+              ))}
+            </div>
+
+            <div className="admin-panel-box">
+              {filteredGossip.length === 0 ? (
+                <p style={{ fontSize: 14, color: "var(--muted-light)" }}>Bu filtrede paylaşım yok.</p>
+              ) : (
+                <div className="admin-list">
+                  {filteredGossip.map((item) => (
+                    <div key={item.id} className="admin-record">
+                      <div className="admin-record-header">
+                        <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+                          <span className="tag">{gossipCategoryLabels[item.category] || item.category}</span>
+                          <span
+                            className={`tag ${
+                              item.status === "approved"
+                                ? "tag-success"
+                                : item.status === "rejected"
+                                  ? "tag-danger"
+                                  : "tag-warning"
+                            }`}
+                          >
+                            {item.status === "approved"
+                              ? "Yayında"
+                              : item.status === "rejected"
+                                ? "Reddedildi"
+                                : "Onay Bekliyor"}
+                          </span>
+                          <span className="admin-record-meta">{formatDate(item.createdAt)}</span>
+                        </div>
+                        <div className="admin-record-actions">
+                          {item.status !== "approved" && (
+                            <button
+                              type="button"
+                              className="btn btn-primary btn-sm"
+                              disabled={saving}
+                              onClick={() => void updateGossipStatus(item.id, "approved")}
+                            >
+                              Onayla
+                            </button>
+                          )}
+                          {item.status !== "rejected" && (
+                            <button
+                              type="button"
+                              className="btn btn-secondary btn-sm"
+                              disabled={saving}
+                              onClick={() => void updateGossipStatus(item.id, "rejected")}
+                            >
+                              Reddet
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            className="btn btn-danger btn-sm"
+                            disabled={saving}
+                            onClick={() => void deleteRecord("gossip", item.id)}
+                          >
+                            Sil
+                          </button>
+                        </div>
+                      </div>
+                      <p style={{ fontSize: 14, color: "var(--ink-soft)", whiteSpace: "pre-wrap", margin: 0 }}>
+                        {item.content}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* TAB 5: KOMİSYONLAR */}
+        {activeTab === "commissions" && canManageContent && (
+          <div>
+            <div className="admin-panel-box">
+              <h2>{editingCommission ? `Düzenle: ${editingCommission.name}` : "Yeni Komisyon Ekle"}</h2>
+              <form
+                key={editingCommission?.id || "new-commission"}
+                onSubmit={saveCommission}
+                className="admin-form"
+              >
+                <div className="form-grid-2">
+                  <label>
+                    Komisyon Adı
+                    <input name="name" defaultValue={editingCommission?.name || ""} required />
+                  </label>
+                  <label>
+                    Slug (URL)
+                    <input name="slug" defaultValue={editingCommission?.slug || ""} required placeholder="ornek-komisyon" />
+                  </label>
+                  <label>
+                    Komisyon Başkanı
+                    <input name="presidentName" defaultValue={editingCommission?.presidentName || ""} />
+                  </label>
+                  <label>
+                    Sıra
+                    <input name="sortOrder" type="number" defaultValue={editingCommission?.sortOrder ?? 0} />
+                  </label>
+                </div>
+                <label>
+                  Açıklama
+                  <textarea name="description" defaultValue={editingCommission?.description || ""} rows={2} required />
+                </label>
+                <label>
+                  Gündem & Çalışma Başlıkları (her satıra bir başlık)
+                  <textarea
+                    name="topics"
+                    defaultValue={editingCommission?.topics?.join("\n") || ""}
+                    rows={3}
+                  />
+                </label>
+                <label className="checkbox-row">
+                  <input name="visible" type="checkbox" defaultChecked={editingCommission?.visible ?? true} />
+                  Sitede görünür olsun
+                </label>
+                <div style={{ display: "flex", gap: 8 }}>
+                  <button type="submit" className="btn btn-primary btn-sm" disabled={saving}>
+                    {editingCommission ? "Güncelle" : "Komisyon Ekle"}
+                  </button>
+                  {editingCommission && (
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm"
+                      onClick={() => setEditingCommission(null)}
+                    >
+                      İptal
+                    </button>
+                  )}
+                </div>
+              </form>
+            </div>
+
+            <div className="admin-panel-box">
+              <h2>Mevcut Komisyonlar ({commissions.length})</h2>
+              <div className="admin-list">
+                {commissions.map((c) => (
+                  <div key={c.id} className="admin-record">
+                    <div className="admin-record-header">
+                      <div>
+                        <p className="admin-record-title">{c.name}</p>
+                        <p className="admin-record-meta">
+                          /komisyonlar/{c.slug} · Başkan: {c.presidentName || "Belirtilmedi"}
+                        </p>
+                      </div>
+                      <div className="admin-record-actions">
+                        <button
+                          type="button"
+                          className="btn btn-secondary btn-sm"
+                          onClick={() => setEditingCommission(c)}
+                        >
+                          Düzenle
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-danger btn-sm"
+                          onClick={() => void deleteRecord("commissions", c.id)}
+                        >
+                          Sil
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 6: PROGRAM */}
+        {activeTab === "program" && canManageContent && (
+          <div className="admin-panel-box">
+            <ScheduleAdmin />
+          </div>
+        )}
+
+        {/* TAB 7: EKİP YÖNETİMİ */}
+        {activeTab === "team" && canManageContent && (
+          <div>
+            <div className="admin-subtabs">
+              <button
+                type="button"
+                className={`pill-btn ${teamSubtab === "team" ? "active" : ""}`}
+                onClick={() => setTeamSubtab("team")}
+              >
+                Ekibimiz ({team.length})
+              </button>
+              <button
+                type="button"
+                className={`pill-btn ${teamSubtab === "speaker" ? "active" : ""}`}
+                onClick={() => setTeamSubtab("speaker")}
+              >
+                Konuşmacılar ({speakers.length})
+              </button>
+            </div>
+
+            <div className="admin-panel-box">
+              <h2>{teamSubtab === "team" ? "Yeni Ekip Üyesi" : "Yeni Konuşmacı"}</h2>
+              <form onSubmit={(e) => void savePerson(e, teamSubtab)} className="admin-form">
+                <div className="form-grid-2">
+                  <label>Ad Soyad<input name="name" required /></label>
+                  <label>Görev / Unvan<input name="title" required /></label>
+                  <label>Fotoğraf URL<input name="imageUrl" placeholder="https://..." /></label>
+                  <label>Sıra<input name="sortOrder" type="number" defaultValue={0} /></label>
+                </div>
+                <label>Kısa Bio<textarea name="bio" rows={2} /></label>
+                <label className="checkbox-row">
+                  <input name="visible" type="checkbox" defaultChecked />
+                  Sitede görünür olsun
+                </label>
+                <div>
+                  <button type="submit" className="btn btn-primary btn-sm" disabled={saving}>Ekle</button>
+                </div>
+              </form>
+            </div>
+
+            <div className="admin-panel-box">
+              <h2>{teamSubtab === "team" ? "Kayıtlı Ekip Üyeleri" : "Kayıtlı Konuşmacılar"}</h2>
+              <div className="admin-list">
+                {(teamSubtab === "team" ? team : speakers).map((person) => (
+                  <div key={person.id} className="admin-record">
+                    <div className="admin-record-header">
+                      <div>
+                        <p className="admin-record-title">{person.name}</p>
+                        <p className="admin-record-meta">{person.title}</p>
+                      </div>
+                      <button
+                        type="button"
+                        className="btn btn-danger btn-sm"
+                        onClick={() => void deleteRecord("people", person.id)}
+                      >
+                        Sil
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 8: SİTE İÇERİKLERİ */}
+        {activeTab === "content" && (
+          <div>
+            <div className="admin-subtabs">
+              <button
+                type="button"
+                className={`pill-btn ${contentSubtab === "announcements" ? "active" : ""}`}
+                onClick={() => setContentSubtab("announcements")}
+              >
+                Duyurular ({announcements.length})
+              </button>
+              {canManageContent && (
+                <>
+                  <button
+                    type="button"
+                    className={`pill-btn ${contentSubtab === "sponsors" ? "active" : ""}`}
+                    onClick={() => setContentSubtab("sponsors")}
+                  >
+                    Sponsorlar ({sponsors.length})
+                  </button>
+                  <button
+                    type="button"
+                    className={`pill-btn ${contentSubtab === "legal" ? "active" : ""}`}
+                    onClick={() => setContentSubtab("legal")}
+                  >
+                    Hukuki Metinler
+                  </button>
+                </>
+              )}
+            </div>
+
+            {contentSubtab === "announcements" && (
+              <>
+                <div className="admin-panel-box">
+                  <h2>Yeni Duyuru</h2>
+                  <form onSubmit={saveAnnouncement} className="admin-form">
+                    <label>Başlık<input name="title" required /></label>
+                    <label>İçerik<textarea name="body" rows={3} required /></label>
+                    <label className="checkbox-row">
+                      <input name="published" type="checkbox" defaultChecked />
+                      Yayında
+                    </label>
+                    <div>
+                      <button type="submit" className="btn btn-primary btn-sm" disabled={saving}>
+                        Duyuru Oluştur
+                      </button>
+                    </div>
+                  </form>
+                </div>
+                <div className="admin-panel-box">
+                  <h2>Mevcut Duyurular</h2>
+                  <div className="admin-list">
+                    {announcements.map((item) => (
+                      <div key={item.id} className="admin-record">
+                        <div className="admin-record-header">
+                          <div>
+                            <p className="admin-record-title">{item.title}</p>
+                            <p className="admin-record-meta">{item.published ? "Yayında" : "Taslak"} · {formatDate(item.createdAt)}</p>
+                          </div>
+                          <div className="admin-record-actions">
+                            <button
+                              type="button"
+                              className="btn btn-secondary btn-sm"
+                              onClick={() => void updateAnnouncement(item, { published: !item.published })}
+                            >
+                              {item.published ? "Gizle" : "Yayınla"}
+                            </button>
+                            <button
+                              type="button"
+                              className="btn btn-danger btn-sm"
+                              onClick={() => void deleteRecord("announcements", item.id)}
+                            >
+                              Sil
+                            </button>
+                          </div>
+                        </div>
+                        <p style={{ fontSize: 13, margin: 0 }}>{item.body}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </>
+            )}
+
+            {contentSubtab === "sponsors" && canManageContent && (
+              <>
+                <div className="admin-panel-box">
+                  <h2>Yeni Sponsor</h2>
+                  <form onSubmit={saveSponsor} className="admin-form">
+                    <div className="form-grid-2">
+                      <label>Ad<input name="name" required /></label>
+                      <label>Logo URL<input name="logoUrl" /></label>
+                      <label>Web Sitesi URL<input name="websiteUrl" /></label>
+                      <label>Sıra<input name="sortOrder" type="number" defaultValue={0} /></label>
+                    </div>
+                    <label className="checkbox-row">
+                      <input name="visible" type="checkbox" defaultChecked />
+                      Sitede görünür olsun
+                    </label>
+                    <div><button type="submit" className="btn btn-primary btn-sm" disabled={saving}>Ekle</button></div>
+                  </form>
+                </div>
+                <div className="admin-panel-box">
+                  <h2>Kayıtlı Sponsorlar</h2>
+                  <div className="admin-list">
+                    {sponsors.map((s) => (
+                      <div key={s.id} className="admin-record">
+                        <div className="admin-record-header">
+                          <p className="admin-record-title">{s.name}</p>
+                          <button type="button" className="btn btn-danger btn-sm" onClick={() => void deleteRecord("sponsors", s.id)}>Sil</button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </>
+            )}
+
+            {contentSubtab === "legal" && canManageContent && (
+              <div className="admin-panel-box">
+                <LegalAdmin />
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* TAB 9: AYARLAR & MODÜLLER */}
+        {activeTab === "settings" && (
+          <div>
+            <div className="admin-subtabs">
+              {canManageContent && (
+                <>
+                  <button
+                    type="button"
+                    className={`pill-btn ${settingsSubtab === "general" ? "active" : ""}`}
+                    onClick={() => setSettingsSubtab("general")}
+                  >
+                    Etkinlik Ayarları
+                  </button>
+                  <button
+                    type="button"
+                    className={`pill-btn ${settingsSubtab === "members" ? "active" : ""}`}
+                    onClick={() => setSettingsSubtab("members")}
+                  >
+                    Üyeler & IP
+                  </button>
+                </>
+              )}
+              <button
+                type="button"
+                className={`pill-btn ${settingsSubtab === "modules" ? "active" : ""}`}
+                onClick={() => setSettingsSubtab("modules")}
+              >
+                Departman Modülleri
+              </button>
+            </div>
+
+            {settingsSubtab === "general" && canManageContent && (
+              <div className="admin-panel-box">
+                <h2>Etkinlik Bilgileri</h2>
+                <form onSubmit={saveSettings} className="admin-form">
+                  <div className="form-grid-2">
+                    <label>Etkinlik Tarihi<input name="eventDate" defaultValue={settings.eventDate} required /></label>
+                    <label>Süre (Gün)<input name="eventDurationDays" type="number" min={1} max={3} defaultValue={settings.eventDurationDays} /></label>
+                    <label>Mekân<input name="venue" defaultValue={settings.venue} required /></label>
+                    <label>Instagram URL<input name="instagramUrl" defaultValue={settings.instagramUrl} required /></label>
+                    <label>İletişim E-posta<input name="contactEmail" type="email" defaultValue={settings.contactEmail} /></label>
+                    <label>Son Başvuru<input name="applicationDeadline" type="datetime-local" value={applicationDeadline} onChange={(e) => setApplicationDeadline(e.target.value)} /></label>
+                    <label>Delege Ücreti (TL)<input name="delegateFee" type="number" defaultValue={settings.delegateFee} /></label>
+                    <label>Delegasyon Ücreti (TL)<input name="delegationFee" type="number" defaultValue={settings.delegationFee} /></label>
+                  </div>
+                  <label>Ücrete Dahil Hizmetler<textarea name="includedServices" defaultValue={settings.includedServices} rows={2} /></label>
+                  <label>Ödeme Yöntemleri<textarea name="paymentMethods" defaultValue={settings.paymentMethods} rows={2} /></label>
+                  <label>İade Politikası<textarea name="refundPolicy" defaultValue={settings.refundPolicy} rows={2} /></label>
+                  <label className="checkbox-row">
+                    <input name="applicationOpen" type="checkbox" defaultChecked={settings.applicationOpen} />
+                    Başvurular açık olsun
+                  </label>
+                  <div>
+                    <button type="submit" className="btn btn-primary" disabled={saving}>Ayarları Kaydet</button>
+                  </div>
+                </form>
+              </div>
+            )}
+
+            {settingsSubtab === "members" && canManageContent && (
+              <>
+                <div className="admin-panel-box">
+                  <h2>Panel Üyesi Ekle</h2>
+                  <form onSubmit={saveMember} className="admin-form">
+                    <div className="form-grid-2">
+                      <label>E-posta<input name="email" type="email" required /></label>
+                      <label>
+                        Rol
+                        <select name="role" defaultValue="member">
+                          <option value="admin">Admin</option>
+                          <option value="president">Departman Başkanı</option>
+                          <option value="member">Departman Üyesi</option>
+                        </select>
+                      </label>
+                      <label>
+                        Departman
+                        <select name="department" defaultValue="">
+                          <option value="">Tümü / Yok</option>
+                          {["PR", "SAHA", "IT", "FINANS", "IK"].map((d) => (
+                            <option key={d} value={d}>{d}</option>
+                          ))}
+                        </select>
+                      </label>
+                      <label>İzinli IP’ler (virgülle)<input name="allowedIps" /></label>
+                    </div>
+                    <div><button type="submit" className="btn btn-primary btn-sm" disabled={saving}>Üye Ekle</button></div>
+                  </form>
+                </div>
+                <div className="admin-panel-box">
+                  <h2>Kayıtlı Panel Üyeleri ({members.length})</h2>
+                  <div className="admin-list">
+                    {members.map((m) => (
+                      <div key={m.id} className="admin-record">
+                        <div className="admin-record-header">
+                          <div>
+                            <p className="admin-record-title">{m.email}</p>
+                            <p className="admin-record-meta">{m.role} {m.department ? `· ${m.department}` : ""}</p>
+                          </div>
+                          <button type="button" className="btn btn-danger btn-sm" onClick={() => void deleteRecord("members", m.id)}>Sil</button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </>
+            )}
+
+            {settingsSubtab === "modules" && (
+              <div className="admin-panel-box">
+                <div className="admin-subtabs">
+                  {showModule("PR") && (
+                    <button type="button" className={`pill-btn ${activeModule === "pr" ? "active" : ""}`} onClick={() => setActiveModule("pr")}>PR Eşya</button>
+                  )}
+                  {showModule("SAHA") && (
+                    <button type="button" className={`pill-btn ${activeModule === "depot" ? "active" : ""}`} onClick={() => setActiveModule("depot")}>Depo</button>
+                  )}
+                  {(canManageContent || department === "IK") && (
+                    <button type="button" className={`pill-btn ${activeModule === "mail-ik" ? "active" : ""}`} onClick={() => setActiveModule("mail-ik")}>İK Mail</button>
+                  )}
+                  {(canManageContent || department === "FINANS") && (
+                    <button type="button" className={`pill-btn ${activeModule === "mail-finans" ? "active" : ""}`} onClick={() => setActiveModule("mail-finans")}>Finans Mail</button>
+                  )}
+                  {(showModule("SAHA") || showModule("IK")) && (
+                    <button type="button" className={`pill-btn ${activeModule === "qr" ? "active" : ""}`} onClick={() => setActiveModule("qr")}>QR Tara</button>
+                  )}
+                </div>
+                {activeModule === "pr" && <PrInventoryModule />}
+                {activeModule === "depot" && <DepotModule />}
+                {activeModule === "mail-ik" && <MailModule department="IK" canManageGoogle={canManageContent} />}
+                {activeModule === "mail-finans" && <MailModule department="FINANS" canManageGoogle={canManageContent} />}
+                {activeModule === "qr" && <QrScanner />}
+              </div>
+            )}
+          </div>
+        )}
+      </main>
+    </div>
+  );
 }

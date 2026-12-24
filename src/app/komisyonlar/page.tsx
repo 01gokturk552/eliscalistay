@@ -1,10 +1,15 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { neon } from "@neondatabase/serverless";
 import type { Commission } from "@/lib/content-types";
 import { defaultCommissions } from "@/lib/commissions";
 
-const hardcodedCommissions = defaultCommissions;
+export const metadata: Metadata = {
+  title: "Komisyonlar",
+  description: "ELİS ULUSAL FORUM 2027 akademik komisyonları ve çalışma başlıkları.",
+};
+export const dynamic = "force-dynamic";
 
 async function getCommissions(): Promise<Commission[]> {
   try {
@@ -25,10 +30,10 @@ async function getCommissions(): Promise<Commission[]> {
       WHERE visible = true
       ORDER BY sort_order ASC
     `;
-    return commissions as Commission[];
+    return commissions.length ? (commissions as Commission[]) : defaultCommissions;
   } catch (error) {
     console.error("Error fetching commissions:", error);
-    return hardcodedCommissions;
+    return defaultCommissions;
   }
 }
 
@@ -38,44 +43,36 @@ export default async function KomisyonlarPage() {
   return (
     <>
       <SiteHeader />
-
       <main>
-        <section className="section-wrap page-hero euro-arch-section">
-          <div className="section-label">
-            <span>KOMİTELER</span>
-            <span>AKADEMİK KOMİTELER</span>
-          </div>
-          <div className="page-heading">
-            <div>
-              <p className="eyebrow">AKADEMİK KOMİTELER</p>
-              <h1>
-                Her komite
-                <br />
-                <span>kendi alanında.</span>
-              </h1>
-            </div>
-            <p className="page-heading-copy">
-              ELİS ULUSAL FORUM'un akademik tartışma alanlarını temsil eden
-              komitelerimiz ile tanışın.
+        <div className="app-container-narrow">
+          <header className="page-header">
+            <span className="eyebrow">Komisyonlar</span>
+            <h1>{commissions.length} Akademik Komisyon</h1>
+            <p className="page-lead">
+              Her komisyonun çalışma başlıklarını, konusunu ve gündem maddelerini görmek için ilgili komisyona tıklayın.
             </p>
-          </div>
-          <div className="commission-grid">
-            {commissions.map((commission) => (
+          </header>
+
+          <div className="clean-list">
+            {commissions.map((commission, index) => (
               <Link
-                key={commission.id}
-                className="commission-card"
+                key={commission.slug}
                 href={`/komisyonlar/${commission.slug}`}
+                className="clean-row"
               >
-                <span className="card-index">{String(commissions.indexOf(commission) + 1).padStart(2, "0")}</span>
-                <h3>{commission.name}</h3>
-                <p>{commission.description}</p>
-                <span className="card-link">Detaylar <span aria-hidden="true">↗</span></span>
+                <div className="clean-row-meta">
+                  <span className="row-index">{String(index + 1).padStart(2, "0")}</span>
+                  <div>
+                    <h2 className="clean-row-title">{commission.name}</h2>
+                    <p className="clean-row-sub">{commission.description}</p>
+                  </div>
+                </div>
+                <span className="clean-row-arrow" aria-hidden="true">→</span>
               </Link>
             ))}
           </div>
-        </section>
+        </div>
       </main>
-
       <SiteFooter />
     </>
   );

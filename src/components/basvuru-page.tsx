@@ -19,67 +19,54 @@ export function BasvuruIndexPage() {
   return (
     <>
       <SiteHeader />
-
       <main>
-        <section
-          className="applications section-wrap page-hero"
-          aria-labelledby="apply-title"
-        >
+        <div className="section-wrap">
           <div className="section-label">
-            <span>02 / KATILIM</span>
-            <span>BAŞVURU TÜRÜNÜ SEÇ</span>
+            <span>Katılım</span>
+            <span>Son Başvuru: {formatDeadline(site.settings.applicationDeadline)}</span>
           </div>
           <div className="applications-heading">
-            <h2 id="apply-title">
-              Bu forumda
-              <br />
-              senin de <span>yerin var.</span>
-            </h2>
-            <div className="application-date">
-              <span>SON BAŞVURU TARİHİ</span>
-              <strong>
-                {formatDeadline(site.settings.applicationDeadline)}
-              </strong>
+            <div>
+              <h2 id="apply-title">Başvurularımız</h2>
             </div>
+            <p className="page-heading-copy">
+              ELİS ULUSAL FORUM ekibine katılmak veya delege/delegasyon olarak yer almak için ilgili başvuru türünü seçin.
+            </p>
           </div>
+
           <div className="application-type-grid">
             <Link className="application-type-card" href="/basvuru/ekip">
-              <span className="application-number">EKİP / 01 — 05</span>
-              <h3>Ekip başvurusu</h3>
+              <span className="application-number">01 · Ekip</span>
+              <h3>Ekip Başvurusu</h3>
               <p>
-                ELİS ULUSAL FORUM'u hayata geçiren ekibin bir parçası olmak için
-                departmanını seç ve kendi sayfandan başvurunu tamamla.
+                Organizasyonu hayata geçiren ekibin bir parçası olmak için departmanınızı seçin ve başvurunuzu tamamlayın.
               </p>
-              <span className="card-link">
-                Departman seç <span aria-hidden="true">↗</span>
-              </span>
+              <span className="card-link">Departman Seç →</span>
             </Link>
             <Link className="application-type-card" href="/basvuru/delege">
-              <span className="application-number">DELEGE / 06</span>
-              <h3>Delege başvurusu</h3>
+              <span className="application-number">02 · Delege</span>
+              <h3>Delege Başvurusu</h3>
               <p>
-                Forum delegei olarak komitelerde ve katılımcı deneyiminde yer
-                almak için başvurunu tamamla.
+                Forum delegesi olarak akademik komitelerde ve tartışmalarda yer almak için bireysel başvurunuzu tamamlayın.
               </p>
-              <span className="card-link">
-                Başvur <span aria-hidden="true">↗</span>
-              </span>
+              <span className="card-link">Başvur →</span>
             </Link>
             <Link className="application-type-card" href="/basvuru/delegasyon">
-              <span className="application-number">OKUL / KURUM</span>
-              <h3>Delegasyon başvurusu</h3>
-              <p>Okul veya kurumunuz adına katılımcı listesini gönderin. Kabul edilip ödeme tamamlanınca listedeki her kişiye ayrı QR verilir.</p>
-              <span className="card-link">Başvur <span aria-hidden="true">↗</span></span>
+              <span className="application-number">03 · Kurum</span>
+              <h3>Delegasyon Başvurusu</h3>
+              <p>
+                Okul veya kurumunuz adına 5–20 kişilik katılımcı listesiyle toplu başvuru yapın.
+              </p>
+              <span className="card-link">Başvur →</span>
             </Link>
           </div>
-          <p className="application-private-note">Başvuru yaptıysan <Link href="/basvuru/takip">durumunu takip et ↗</Link></p>
-          <p className="application-note">
-            <span className="live-dot" /> Başvurular yalnızca değerlendirme
-            amacıyla kullanılır.
-          </p>
-        </section>
-      </main>
 
+          <div className="application-private-note">
+            <span>Daha önce başvuru yaptıysanız:</span>
+            <Link href="/basvuru/takip">Başvuru durumunu takip et →</Link>
+          </div>
+        </div>
+      </main>
       <SiteFooter />
     </>
   );
@@ -91,53 +78,33 @@ export function BasvuruEkipPage() {
   return (
     <>
       <SiteHeader />
-
       <main>
-        <section
-          className="applications section-wrap page-hero"
-          aria-labelledby="apply-title"
-        >
+        <div className="section-wrap">
           <div className="section-label">
-            <span>KATILIM / EKİP</span>
-            <span>DEPARTMANINI SEÇ</span>
+            <span>Başvurular / Ekip</span>
+            <span>Son Başvuru: {formatDeadline(site.settings.applicationDeadline)}</span>
           </div>
           <div className="applications-heading">
-            <h2 id="apply-title">
-              Bu forumda
-              <br />
-              senin de <span>yerin var.</span>
-            </h2>
-            <div className="application-date">
-              <span>SON BAŞVURU TARİHİ</span>
-              <strong>
-                {formatDeadline(site.settings.applicationDeadline)}
-              </strong>
-            </div>
+            <h2 id="apply-title">Ekip Başvurusu</h2>
+            <p className="page-heading-copy">
+              Sana en uygun departmanı seç. Her ekip için ayrı sorularla kendi sayfasından başvurunu tamamla.
+            </p>
           </div>
           <div className="application-layout">
             <div className="application-intro">
-              <span className="application-number">EKİP / 01 — 05</span>
-              <h3>Ekibin parçası ol.</h3>
+              <span className="application-number">Ekip</span>
+              <h3>Departmanını Seç</h3>
               <p>
-                Sana en uygun departmanı seç. Her ekip için ayrı sorularla
-                kendi sayfasından başvurunu tamamla.
-              </p>
-              <p className="application-private-note">
                 Formu yapay zekâ kullanmadan doldurmalısın; aksi hâlde başvurun geçersiz sayılır.
               </p>
               <p className="application-private-note">
-                <Link href="/basvuru">← Başka bir başvuru türü seç</Link>
-              </p>
-              <p className="application-private-note">
-                Toplam başvuru sayacı yalnızca yönetim panelinde
-                görüntülenir.
+                <Link href="/basvuru">← Başvurulara Dön</Link>
               </p>
             </div>
             <DepartmentPicker />
           </div>
-        </section>
+        </div>
       </main>
-
       <SiteFooter />
     </>
   );
@@ -150,38 +117,23 @@ export function BasvuruDelegePage() {
   return (
     <>
       <SiteHeader />
-
       <main>
-        <section
-          className="applications section-wrap page-hero"
-          aria-labelledby="apply-title"
-        >
+        <div className="section-wrap">
           <div className="section-label">
-            <span>KATILIM / DELEGE</span>
-            <span>{departmentInfo.name.toLocaleUpperCase("tr-TR")}</span>
+            <span>Başvurular / Delege</span>
+            <span>Son Başvuru: {formatDeadline(site.settings.applicationDeadline)}</span>
           </div>
           <div className="applications-heading">
-            <h2 id="apply-title">
-              {departmentInfo.name}
-              <br />
-              <span>başvurusu yap.</span>
-            </h2>
-            <div className="application-date">
-              <span>SON BAŞVURU TARİHİ</span>
-              <strong>
-                {formatDeadline(site.settings.applicationDeadline)}
-              </strong>
-            </div>
+            <h2 id="apply-title">{departmentInfo.name}</h2>
+            <p className="page-heading-copy">{departmentInfo.description}</p>
           </div>
           <div className="application-layout">
             <div className="application-intro">
-              <span className="application-number">DELEGE / 06</span>
-              <h3>{departmentInfo.name}</h3>
-              <p>{departmentInfo.description}</p>
+              <span className="application-number">Bireysel</span>
+              <h3>Delege Katılımı</h3>
+              <p>Ücret: {site.settings.delegateFee} TL</p>
               <p className="application-private-note">
-                Ekip başvurusu için{" "}
-                <Link href="/basvuru/ekip">departman seçim sayfasına</Link>{" "}
-                dönebilirsin.
+                <Link href="/basvuru">← Başvurulara Dön</Link>
               </p>
             </div>
             <ApplicationForm
@@ -190,9 +142,8 @@ export function BasvuruDelegePage() {
               department="DELEGE"
             />
           </div>
-        </section>
+        </div>
       </main>
-
       <SiteFooter />
     </>
   );
@@ -201,7 +152,42 @@ export function BasvuruDelegePage() {
 export function BasvuruDelegasyonPage() {
   const { site, siteError } = usePublicSiteData();
   const departmentInfo = applicationDepartments.DELEGASYON;
-  return <><SiteHeader/><main><section className="applications section-wrap page-hero" aria-labelledby="apply-title"><div className="section-label"><span>KATILIM / DELEGASYON</span><span>OKUL VE KURUMLAR</span></div><div className="applications-heading"><h2 id="apply-title">Okul / kurum<br/><span>delegasyonu.</span></h2><div className="application-date"><span>TOPLAM ÜCRET</span><strong>{site.settings.delegationFee} TL</strong></div></div><div className="application-layout"><div className="application-intro"><span className="application-number">DELEGASYON</span><h3>{departmentInfo.name}</h3><p>{departmentInfo.description} Katılımcı listesindeki her kişi için, ödeme onayından sonra ayrı QR kodu oluşturulur.</p><p className="application-private-note"><Link href="/basvuru">← Başka bir başvuru türü seç</Link></p></div><ApplicationForm site={site} siteError={siteError} department="DELEGASYON"/></div></section></main><SiteFooter/></>;
+
+  return (
+    <>
+      <SiteHeader />
+      <main>
+        <div className="section-wrap">
+          <div className="section-label">
+            <span>Başvurular / Delegasyon</span>
+            <span>Toplam Ücret: {site.settings.delegationFee} TL</span>
+          </div>
+          <div className="applications-heading">
+            <h2 id="apply-title">{departmentInfo.name}</h2>
+            <p className="page-heading-copy">
+              {departmentInfo.description} Ödeme onayından sonra listedeki her kişi için ayrı QR kodu oluşturulur.
+            </p>
+          </div>
+          <div className="application-layout">
+            <div className="application-intro">
+              <span className="application-number">Okul / Kurum</span>
+              <h3>Toplu Başvuru</h3>
+              <p>5–20 katılımcı eklenebilir.</p>
+              <p className="application-private-note">
+                <Link href="/basvuru">← Başvurulara Dön</Link>
+              </p>
+            </div>
+            <ApplicationForm
+              site={site}
+              siteError={siteError}
+              department="DELEGASYON"
+            />
+          </div>
+        </div>
+      </main>
+      <SiteFooter />
+    </>
+  );
 }
 
 export function BasvuruDepartmentPage({
@@ -215,38 +201,23 @@ export function BasvuruDepartmentPage({
   return (
     <>
       <SiteHeader />
-
       <main>
-        <section
-          className="applications section-wrap page-hero"
-          aria-labelledby="apply-title"
-        >
+        <div className="section-wrap">
           <div className="section-label">
-            <span>KATILIM / EKİP</span>
-            <span>{departmentInfo.name.toLocaleUpperCase("tr-TR")}</span>
+            <span>Başvurular / Ekip</span>
+            <span>Son Başvuru: {formatDeadline(site.settings.applicationDeadline)}</span>
           </div>
           <div className="applications-heading">
-            <h2 id="apply-title">
-              {departmentInfo.name}
-              <br />
-              <span>başvurusu yap.</span>
-            </h2>
-            <div className="application-date">
-              <span>SON BAŞVURU TARİHİ</span>
-              <strong>
-                {formatDeadline(site.settings.applicationDeadline)}
-              </strong>
-            </div>
+            <h2 id="apply-title">{departmentInfo.name}</h2>
+            <p className="page-heading-copy">{departmentInfo.description}</p>
           </div>
           <div className="application-layout">
             <div className="application-intro">
-              <span className="application-number">EKİP / 01 — 05</span>
+              <span className="application-number">Departman</span>
               <h3>{departmentInfo.name}</h3>
               <p>{departmentInfo.description}</p>
               <p className="application-private-note">
-                Ekip başvurusu için{" "}
-                <Link href="/basvuru/ekip">departman seçim sayfasına</Link>{" "}
-                dönebilirsin.
+                <Link href="/basvuru/ekip">← Departman Seçimine Dön</Link>
               </p>
             </div>
             <ApplicationForm
@@ -255,9 +226,8 @@ export function BasvuruDepartmentPage({
               department={department}
             />
           </div>
-        </section>
+        </div>
       </main>
-
       <SiteFooter />
     </>
   );

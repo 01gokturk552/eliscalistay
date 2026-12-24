@@ -5,7 +5,11 @@ import { neon } from "@neondatabase/serverless";
 import type { Commission } from "@/lib/content-types";
 import { defaultCommissions } from "@/lib/commissions";
 
-const hardcodedCommissions: Record<string, Commission> = Object.fromEntries(defaultCommissions.map((commission) => [commission.slug, commission]));
+export const dynamic = "force-dynamic";
+
+const fallbackBySlug: Record<string, Commission> = Object.fromEntries(
+  defaultCommissions.map((c) => [c.slug, c]),
+);
 
 async function getCommission(slug: string): Promise<Commission | null> {
   try {
@@ -25,14 +29,18 @@ async function getCommission(slug: string): Promise<Commission | null> {
       FROM commissions
       WHERE slug = ${slug} AND visible = true
     `;
-    return result.length > 0 ? (result[0] as Commission) : null;
+    return result.length > 0 ? (result[0] as Commission) : fallbackBySlug[slug] || null;
   } catch (error) {
     console.error("Error fetching commission:", error);
-    return hardcodedCommissions[slug] || null;
+    return fallbackBySlug[slug] || null;
   }
 }
 
-export default async function CommissionPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function CommissionPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
   const commission = await getCommission(slug);
 
@@ -43,36 +51,51 @@ export default async function CommissionPage({ params }: { params: Promise<{ slu
   return (
     <>
       <SiteHeader />
-
       <main>
-        <section className="section-wrap page-hero">
-          <div className="section-label">
-            <span>KOMİSYONLAR</span>
-            <span>{commission.name.toUpperCase()}</span>
-          </div>
-          <div className="page-heading">
-            <div>
-              <p className="eyebrow">KOMİSYON DETAYLARI</p>
-              <h1>
-                {commission.name}
-              </h1>
-            </div>
-            <p className="page-heading-copy">
-              {commission.description}
-            </p>
-          </div>
-          <div className="commission-detail-panel">
-            <section><h2>KOMİSYON BAŞKANI</h2><p className="commission-president">{commission.presidentName || "Yakında açıklanacak"}</p></section>
-            <section><h2>ÇALIŞMA BAŞLIKLARI</h2>{commission.topics.length ? <ul className="commission-topic-list">{commission.topics.map((topic, index) => <li key={`${topic}-${index}`}><span>{String(index + 1).padStart(2, "0")}</span>{topic}</li>)}</ul> : <p className="page-heading-copy">Çalışma başlıkları yakında açıklanacak.</p>}</section>
-          </div>
-          <div className="page-controls">
-            <Link className="button button-dark" href="/komisyonlar">
-              Tüm Komisyonlar <span aria-hidden="true">↗</span>
+        <div className="app-container-narrow">
+          <div style={{ marginBottom: 24 }}>
+            <Link href="/komisyonlar" className="btn btn-ghost btn-sm" style={{ paddingLeft: 0 }}>
+              ← Tüm Komisyonlar
             </Link>
           </div>
-        </section>
-      </main>
 
+          <header className="page-header">
+            <span className="eyebrow">Komisyon Detayı</span>
+            <h1>{commission.name}</h1>
+            <p className="page-lead">{commission.description}</p>
+          </header>
+
+          <section className="section-block">
+            <span className="eyebrow">Komisyon Başkanı</span>
+            <p style={{ fontSize: 18, fontWeight: 600, color: "var(--ink)", margin: 0 }}>
+              {commission.presidentName || "Yakında açıklanacak"}
+            </p>
+          </section>
+
+          <section className="section-block">
+            <span className="eyebrow">Tartışılacak Gündem & Çalışma Başlıkları</span>
+            {commission.topics && commission.topics.length > 0 ? (
+              <div className="clean-list" style={{ marginTop: 12 }}>
+                {commission.topics.map((topic, index) => (
+                  <div key={`${topic}-${index}`} className="clean-row">
+                    <div className="clean-row-meta">
+                      <span className="row-index">{String(index + 1).padStart(2, "0")}</span>
+                      <span style={{ fontSize: 15, fontWeight: 500, color: "var(--ink)" }}>{topic}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p style={{ marginTop: 8 }}>Çalışma başlıkları yakında açıklanacak.</p>
+            )}
+          </section>
+
+          <section className="section-block" style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
+            <Link href="/basvuru/delege" className="btn btn-primary">Delege Başvurusu Yap</Link>
+            <Link href="/komisyonlar" className="btn btn-secondary">Komisyonlara Dön</Link>
+          </section>
+        </div>
+      </main>
       <SiteFooter />
     </>
   );

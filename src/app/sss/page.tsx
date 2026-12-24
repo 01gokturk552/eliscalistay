@@ -2,8 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getPublicSiteData } from "@/lib/site-data";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
-export const metadata: Metadata = { title: "Sıkça Sorulan Sorular | ELİS ULUSAL FORUM", description: "ELİS ULUSAL FORUM başvuru ve forum hakkında sıkça sorulan sorular." };
+
+export const metadata: Metadata = {
+  title: "Sıkça Sorulan Sorular",
+  description: "ELİS ULUSAL FORUM başvuru ve forum hakkında sıkça sorulan sorular.",
+};
 export const dynamic = "force-dynamic";
+
 export default async function SssPage() {
   const { settings } = await getPublicSiteData();
   const faq = [
@@ -16,7 +21,47 @@ export default async function SssPage() {
     ["Başvurum kabul edilince nasıl haber alırım?", "Başvuruda verdiğin e-posta adresini takip et. Kabul bildirimi ve ödeme adımları bu adrese gönderilir."],
     ["İade koşulları nelerdir?", settings.refundPolicy || "İptal ve iade koşulları kabul bildirimiyle paylaşılır."],
     ["Delegasyona yeni katılımcı ekleyebilir miyim?", "Evet. Delegasyon formundaki 'Yeni katılımcı ekle' düğmesiyle 5–20 kişi arasında katılımcı ekleyebilirsin."],
-    ["Programı nereden takip edebilirim?", "Program kesinleştikçe Etkinlik Programı sayfasında yayımlanır."],
+    ["Programı nereden takip edebilirim?", "Program kesinleştikçe Program sayfasında yayımlanır."],
   ];
-  return <><SiteHeader/><main className="section-wrap page-hero faq-page"><div className="section-label"><span>YARDIM</span><span>SIKÇA SORULAN SORULAR</span></div><div className="page-heading"><div><p className="eyebrow">MERAK ETTİKLERİN</p><h1>Yanıtlar<br/><span>burada.</span></h1></div><p className="page-heading-copy">Başvuru, ödeme ve forum akışıyla ilgili sık sorulanları derledik.</p></div><div className="faq-list">{faq.map(([q,a], index)=><details key={q}><summary><span>{String(index + 1).padStart(2,"0")}</span>{q}<b aria-hidden="true">+</b></summary><p>{a}</p></details>)}</div><div className="faq-contact"><div><p className="eyebrow">YANITINI BULAMADIN MI?</p><h2>Bize yaz.</h2></div><Link className="button button-dark" href="/iletisim">İletişime geç <span aria-hidden="true">↗</span></Link></div></main><SiteFooter/></>;
+
+  return (
+    <>
+      <SiteHeader />
+      <main>
+        <div className="app-container-narrow">
+          <header className="page-header">
+            <span className="eyebrow">Yardım</span>
+            <h1>Sıkça Sorulan Sorular</h1>
+            <p className="page-lead">
+              Başvuru, ödeme, delegasyon ve etkinlik akışıyla ilgili en çok sorulan soruların yanıtları.
+            </p>
+          </header>
+
+          <div className="faq-list">
+            {faq.map(([q, a], index) => (
+              <details key={q}>
+                <summary>
+                  <span className="faq-summary-left">
+                    <span className="row-index">{String(index + 1).padStart(2, "0")}</span>
+                    <span>{q}</span>
+                  </span>
+                  <span className="faq-plus" aria-hidden="true">+</span>
+                </summary>
+                <p>{a}</p>
+              </details>
+            ))}
+          </div>
+
+          <section className="section-block" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 16 }}>
+            <div>
+              <h2 className="section-heading" style={{ marginBottom: 4 }}>Yanıtınızı bulamadınız mı?</h2>
+              <p style={{ margin: 0, fontSize: 14 }}>Ekibimizle doğrudan iletişime geçebilirsiniz.</p>
+            </div>
+            <Link href="/iletisim" className="btn btn-primary">İletişime Geç</Link>
+          </section>
+        </div>
+      </main>
+      <SiteFooter />
+    </>
+  );
 }
