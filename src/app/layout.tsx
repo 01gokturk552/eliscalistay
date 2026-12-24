@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import Providers from "@/components/providers";
 import "./globals.css";
 import "./site.css";
+import "./polish.css";
 
 export const metadata: Metadata = {
   title: { default: "ELİS ULUSAL FORUM 2027 | Europe", template: "%s | ELİS ULUSAL FORUM" },

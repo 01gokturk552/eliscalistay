@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { neon } from "@neondatabase/serverless";
 import type { Commission } from "@/lib/content-types";
 import { defaultCommissions } from "@/lib/commissions";
+import { getCommissionCover } from "@/lib/commission-covers";
 
 export const dynamic = "force-dynamic";
 
@@ -48,25 +49,39 @@ export default async function CommissionPage({
     notFound();
   }
 
+  const cover = getCommissionCover(commission.slug);
+
   return (
     <>
       <SiteHeader />
       <main>
         <div className="app-container-narrow">
-          <div style={{ marginBottom: 24 }}>
+          <div style={{ marginBottom: 20 }}>
             <Link href="/komisyonlar" className="btn btn-ghost btn-sm" style={{ paddingLeft: 0 }}>
               ← Tüm Komisyonlar
             </Link>
           </div>
 
-          <header className="page-header">
-            <span className="eyebrow">Komisyon Detayı</span>
-            <h1>{commission.name}</h1>
-            <p className="page-lead">{commission.description}</p>
-          </header>
+          <div
+            className="commission-detail-cover"
+            style={{ backgroundColor: cover.tone }}
+          >
+            <span
+              className="commission-cover-bar"
+              style={{ backgroundColor: cover.accent }}
+            />
+            <div className="commission-detail-cover-inner">
+              <span className="commission-cover-kicker">{cover.kicker}</span>
+              <h1>{commission.name}</h1>
+              <p>{commission.description}</p>
+            </div>
+            <span className="commission-detail-roman" aria-hidden="true">
+              {cover.roman}
+            </span>
+          </div>
 
           <section className="section-block">
-            <span className="eyebrow">Komisyon Başkanı</span>
+            <span className="eyebrow eyebrow-bronze">Komisyon Başkanı</span>
             <p style={{ fontSize: 18, fontWeight: 600, color: "var(--ink)", margin: 0 }}>
               {commission.presidentName || "Yakında açıklanacak"}
             </p>
@@ -91,7 +106,10 @@ export default async function CommissionPage({
           </section>
 
           <section className="section-block" style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-            <Link href="/basvuru/delege" className="btn btn-primary">Delege Başvurusu Yap</Link>
+            <Link href="/basvuru/delege" className="btn btn-primary btn-arrow">
+              <span>Delege Başvurusu Yap</span>
+              <span className="btn-arrow-icon" aria-hidden="true">→</span>
+            </Link>
             <Link href="/komisyonlar" className="btn btn-secondary">Komisyonlara Dön</Link>
           </section>
         </div>

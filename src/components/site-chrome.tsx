@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { usePublicSiteData } from "@/components/use-public-site";
 
 type NavItem = {
   href: string;
@@ -92,6 +93,13 @@ const icons = {
       <path d="M6 6l12 12M18 6L6 18" />
     </svg>
   ),
+  instagram: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="15" height="15">
+      <rect x="2" y="2" width="20" height="20" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" />
+    </svg>
+  ),
 };
 
 const primaryNav: NavItem[] = [
@@ -107,10 +115,10 @@ const primaryNav: NavItem[] = [
 ];
 
 const mobileQuickNav: NavItem[] = [
-  primaryNav[0], // Ana Sayfa
-  primaryNav[2], // Program
-  primaryNav[3], // Komisyonlar
-  primaryNav[7], // AnaGossipKutusu
+  primaryNav[0],
+  primaryNav[2],
+  primaryNav[3],
+  primaryNav[7],
 ];
 
 function isActiveRoute(pathname: string, href: string) {
@@ -155,6 +163,7 @@ export function SiteHeader() {
                 aria-label={item.label}
                 aria-current={active ? "page" : undefined}
               >
+                {active && <span className="side-nav-active-bar" aria-hidden="true" />}
                 {item.icon}
                 <span className="side-nav-tooltip">{item.label}</span>
               </Link>
@@ -169,6 +178,9 @@ export function SiteHeader() {
             className={`side-nav-cta ${isActiveRoute(pathname, "/basvuru") ? "active" : ""}`}
             aria-label="Başvurular"
           >
+            {isActiveRoute(pathname, "/basvuru") && (
+              <span className="side-nav-active-bar" aria-hidden="true" />
+            )}
             {icons.apply}
             <span className="side-nav-tooltip">Başvurular</span>
           </Link>
@@ -178,6 +190,9 @@ export function SiteHeader() {
               className={`side-nav-item ${isActiveRoute(pathname, "/admin") ? "active" : ""}`}
               aria-label="Yönetim Paneli"
             >
+              {isActiveRoute(pathname, "/admin") && (
+                <span className="side-nav-active-bar" aria-hidden="true" />
+              )}
               {icons.admin}
               <span className="side-nav-tooltip">Admin Panel</span>
             </Link>
@@ -208,6 +223,7 @@ export function SiteHeader() {
                 className={`bottom-nav-item ${active ? "active" : ""}`}
                 aria-current={active ? "page" : undefined}
               >
+                {active && <span className="bottom-nav-dot" aria-hidden="true" />}
                 {item.icon}
                 <span>{item.shortLabel}</span>
               </Link>
@@ -283,6 +299,10 @@ export function SiteHeader() {
 }
 
 export function SiteFooter() {
+  const { site } = usePublicSiteData();
+  const instagramUrl = site.settings.instagramUrl || "https://www.instagram.com/eliscalistay/";
+  const contactEmail = site.settings.contactEmail;
+
   return (
     <footer className="site-footer">
       <div className="footer-inner">
@@ -292,6 +312,21 @@ export function SiteFooter() {
             <span>ELİS ULUSAL FORUM</span>
           </div>
           <p>Gençleri akademik tartışma, araştırma ve diplomasi etrafında bir araya getiren ulusal forum.</p>
+          <div className="footer-contact-meta">
+            <span>{site.settings.eventDate || "23–25 Haziran 2027"}</span>
+            <span>{site.settings.venue || "İstanbul, Türkiye"}</span>
+          </div>
+          <div className="footer-social">
+            <a href={instagramUrl} target="_blank" rel="noreferrer" className="footer-social-link">
+              {icons.instagram}
+              <span>@eliscalistay</span>
+            </a>
+            {contactEmail && (
+              <a href={`mailto:${contactEmail}`} className="footer-social-link">
+                <span>{contactEmail}</span>
+              </a>
+            )}
+          </div>
         </div>
 
         <div className="footer-cols">
@@ -320,7 +355,7 @@ export function SiteFooter() {
       </div>
 
       <div className="footer-bottom">
-        <span>© 2027 ELİS ULUSAL FORUM</span>
+        <span>© 2027 ELİS ULUSAL FORUM · Europe</span>
         <span>İstanbul, Türkiye</span>
       </div>
     </footer>

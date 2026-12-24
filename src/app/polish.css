@@ -1,0 +1,472 @@
+/* Subtle Polish Layer — Editorial Display Typography, Bronze Micro-Accents,
+   European Architecture Frame, Commission Covers, Smooth Transitions & Mobile Polish */
+
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap");
+
+:root {
+  --bronze: #9a7b4f;
+  --bronze-soft: rgba(154, 123, 79, 0.14);
+  --serif-font: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+
+.eyebrow-bronze {
+  color: var(--bronze);
+}
+
+/* Smooth lightweight page transition */
+@keyframes pageFadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-transition {
+  animation: pageFadeRise 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition {
+    animation: none;
+  }
+}
+
+/* Characterful ELİS display title */
+.brand-display-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0 0 18px;
+  line-height: 1;
+}
+
+.brand-display-main {
+  font-family: var(--serif-font);
+  font-size: clamp(58px, 11vw, 108px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 0.92;
+  color: var(--ink);
+}
+
+.brand-display-sub {
+  font-family: var(--font);
+  font-size: clamp(13px, 1.8vw, 16px);
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 10px;
+  padding-left: 3px;
+}
+
+/* Refined Button Hover Micro-Interactions */
+.btn,
+.button {
+  transition:
+    background var(--ease),
+    color var(--ease),
+    border-color var(--ease),
+    transform 160ms ease;
+}
+
+.btn:hover:not(:disabled),
+.button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn:active:not(:disabled),
+.button:active:not(:disabled) {
+  transform: translateY(0) scale(0.99);
+}
+
+.btn-arrow-icon {
+  display: inline-block;
+  transition: transform 180ms ease;
+}
+
+.btn-arrow:hover .btn-arrow-icon {
+  transform: translateX(3px);
+}
+
+/* Right Vertical Nav Active Indicator & Hover Micro-Interactions */
+.side-nav-item,
+.side-nav-cta {
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    transform 160ms ease;
+}
+
+.side-nav-item:hover svg,
+.side-nav-cta:hover svg {
+  transform: scale(1.06);
+}
+
+.side-nav-item svg,
+.side-nav-cta svg {
+  transition: transform 160ms ease;
+}
+
+.side-nav-active-bar {
+  position: absolute;
+  left: -13px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.5px;
+  height: 20px;
+  background: var(--bronze);
+  border-radius: 2px;
+}
+
+/* Mobile bottom nav active bronze dot */
+.bottom-nav-item {
+  position: relative;
+}
+
+.bottom-nav-dot {
+  position: absolute;
+  top: 4px;
+  width: 18px;
+  height: 2px;
+  background: var(--bronze);
+  border-radius: 2px;
+}
+
+/* Subtle Countdown Bronze Top Line */
+.countdown-cell {
+  border-top: 2px solid var(--ink);
+  transition: border-color var(--ease);
+}
+
+.countdown-cell:first-child {
+  border-top-color: var(--bronze);
+}
+
+/* European Architecture Photo Area on Home */
+.hero-architecture-section {
+  padding: 36px 0 12px;
+}
+
+.hero-architecture-frame {
+  margin: 0;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+
+.hero-architecture-img {
+  width: 100%;
+  height: clamp(210px, 34vw, 360px);
+  object-fit: cover;
+  object-position: center 42%;
+  filter: grayscale(100%) contrast(1.02) brightness(0.98);
+  transition: filter 450ms ease, transform 600ms ease;
+}
+
+.hero-architecture-frame:hover .hero-architecture-img {
+  filter: grayscale(65%) contrast(1.03);
+  transform: scale(1.015);
+}
+
+.hero-architecture-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  font-size: 12px;
+  color: var(--muted-light);
+  border-top: 1px solid var(--border);
+  background: var(--white);
+}
+
+.hero-architecture-caption span:first-child {
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bronze);
+}
+
+/* Modern Stats Highlight (300+ Delege & 100 Ekip) */
+.stats-highlight {
+  padding: 40px 0;
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.stats-highlight-primary {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.stat-feature {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 16px;
+  border-left: 2px solid var(--bronze);
+}
+
+.stat-feature-num {
+  font-family: var(--serif-font);
+  font-size: clamp(38px, 5vw, 52px);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-feature-title {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.stat-feature-sub {
+  display: block;
+  font-size: 12px;
+  color: var(--muted-light);
+}
+
+.stats-highlight-secondary {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  padding-left: 28px;
+  border-left: 1px solid var(--border);
+}
+
+/* Quick link arrow polish */
+.quick-link-arrow {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink);
+  display: inline-block;
+  transition: transform 180ms ease, color 180ms ease;
+}
+
+.quick-link-cell:hover .quick-link-arrow,
+.commission-cover:hover .quick-link-arrow {
+  transform: translateX(3px);
+  color: var(--bronze);
+}
+
+/* Commission Editorial Covers */
+.commission-cover-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.commission-cover {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  background: var(--white);
+  transition: border-color 180ms ease, transform 200ms ease;
+  overflow: hidden;
+}
+
+.commission-cover:hover {
+  border-color: var(--ink);
+  transform: translateY(-2px);
+}
+
+.commission-cover-art {
+  position: relative;
+  height: 118px;
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+.commission-cover-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+}
+
+.commission-cover-roman {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  font-family: var(--serif-font);
+  font-size: 52px;
+  font-weight: 500;
+  line-height: 1;
+  color: rgba(10, 10, 10, 0.08);
+  pointer-events: none;
+  user-select: none;
+}
+
+.commission-cover-kicker {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.commission-cover-body {
+  padding: 18px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 8px;
+}
+
+.commission-cover-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.commission-cover-count {
+  font-size: 11px;
+  color: var(--muted-light);
+}
+
+.commission-cover-body h2 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.commission-cover-body p {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 8px;
+  flex: 1;
+}
+
+/* Commission Detail Editorial Cover Header */
+.commission-detail-cover {
+  position: relative;
+  border: 1px solid var(--border);
+  padding: 36px 28px 32px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.commission-detail-cover-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 560px;
+}
+
+.commission-detail-cover h1 {
+  font-family: var(--serif-font);
+  font-size: clamp(32px, 5vw, 44px);
+  font-weight: 600;
+  line-height: 1.05;
+  margin: 10px 0 10px;
+  color: var(--ink);
+}
+
+.commission-detail-cover p {
+  font-size: 15px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.commission-detail-roman {
+  font-family: var(--serif-font);
+  font-size: clamp(72px, 12vw, 120px);
+  font-weight: 500;
+  line-height: 0.8;
+  color: rgba(10, 10, 10, 0.06);
+  user-select: none;
+  flex-shrink: 0;
+}
+
+/* Enhanced Footer Social & Contact */
+.footer-contact-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink);
+  transition: color var(--ease);
+}
+
+.footer-social-link:hover {
+  color: var(--bronze);
+}
+
+/* Responsive Optimizations */
+@media (max-width: 960px) {
+  .commission-cover-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .stats-highlight {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .stats-highlight-secondary {
+    padding-left: 0;
+    padding-top: 20px;
+    border-left: none;
+    border-top: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 640px) {
+  .commission-cover-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .stats-highlight-primary {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .commission-detail-cover {
+    padding: 28px 20px 24px;
+  }
+  .commission-detail-roman {
+    display: none;
+  }
+  .hero-architecture-caption {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

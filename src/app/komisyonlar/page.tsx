@@ -4,6 +4,7 @@ import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { neon } from "@neondatabase/serverless";
 import type { Commission } from "@/lib/content-types";
 import { defaultCommissions } from "@/lib/commissions";
+import { getCommissionCover } from "@/lib/commission-covers";
 
 export const metadata: Metadata = {
   title: "Komisyonlar",
@@ -44,32 +45,54 @@ export default async function KomisyonlarPage() {
     <>
       <SiteHeader />
       <main>
-        <div className="app-container-narrow">
+        <div className="app-container">
           <header className="page-header">
-            <span className="eyebrow">Komisyonlar</span>
+            <span className="eyebrow eyebrow-bronze">Komisyonlar</span>
             <h1>{commissions.length} Akademik Komisyon</h1>
             <p className="page-lead">
-              Her komisyonun çalışma başlıklarını, konusunu ve gündem maddelerini görmek için ilgili komisyona tıklayın.
+              Her komisyonun çalışma başlıklarını, konusunu ve gündem maddelerini görmek için ilgili kapağa tıklayın.
             </p>
           </header>
 
-          <div className="clean-list">
-            {commissions.map((commission, index) => (
-              <Link
-                key={commission.slug}
-                href={`/komisyonlar/${commission.slug}`}
-                className="clean-row"
-              >
-                <div className="clean-row-meta">
-                  <span className="row-index">{String(index + 1).padStart(2, "0")}</span>
-                  <div>
-                    <h2 className="clean-row-title">{commission.name}</h2>
-                    <p className="clean-row-sub">{commission.description}</p>
+          <div className="commission-cover-grid">
+            {commissions.map((commission, index) => {
+              const cover = getCommissionCover(commission.slug);
+              return (
+                <Link
+                  key={commission.slug}
+                  href={`/komisyonlar/${commission.slug}`}
+                  className="commission-cover"
+                >
+                  <div
+                    className="commission-cover-art"
+                    style={{
+                      backgroundColor: cover.tone,
+                      borderBottomColor: "var(--border)",
+                    }}
+                  >
+                    <span
+                      className="commission-cover-bar"
+                      style={{ backgroundColor: cover.accent }}
+                    />
+                    <span className="commission-cover-roman">{cover.roman}</span>
+                    <span className="commission-cover-kicker">{cover.kicker}</span>
                   </div>
-                </div>
-                <span className="clean-row-arrow" aria-hidden="true">→</span>
-              </Link>
-            ))}
+                  <div className="commission-cover-body">
+                    <div className="commission-cover-meta">
+                      <span className="row-index">{String(index + 1).padStart(2, "0")}</span>
+                      {commission.topics?.length ? (
+                        <span className="commission-cover-count">
+                          {commission.topics.length} başlık
+                        </span>
+                      ) : null}
+                    </div>
+                    <h2>{commission.name}</h2>
+                    <p>{commission.description}</p>
+                    <span className="quick-link-arrow">Komisyonu İncele →</span>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </main>
