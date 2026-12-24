@@ -37,7 +37,7 @@ export default function IletisimPage() {
 
       <main>
         <section
-          className="section-wrap page-hero"
+          className="section-wrap page-hero euro-arch-section"
           aria-labelledby="contact-title"
         >
           <div className="section-label">

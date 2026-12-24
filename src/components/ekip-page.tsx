@@ -62,7 +62,7 @@ export default function EkipPage() {
 
       <main>
         <section
-          className="people section-wrap page-hero"
+          className="people section-wrap page-hero euro-arch-section"
           aria-labelledby="team-title"
         >
           <div className="section-label">

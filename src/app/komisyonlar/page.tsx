@@ -40,7 +40,7 @@ export default async function KomisyonlarPage() {
       <SiteHeader />
 
       <main>
-        <section className="section-wrap page-hero">
+        <section className="section-wrap page-hero euro-arch-section">
           <div className="section-label">
             <span>KOMİTELER</span>
             <span>AKADEMİK KOMİTELER</span>

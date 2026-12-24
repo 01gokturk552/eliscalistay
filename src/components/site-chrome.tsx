@@ -5,12 +5,24 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-const navLinks = [
+interface NavItem {
+  href: string;
+  label: string;
+  children?: { href: string; label: string }[];
+}
+
+const navLinks: NavItem[] = [
   { href: "/", label: "Ana Sayfa" },
-  { href: "/hakkimizda", label: "Hakkımızda" },
+  {
+    href: "/hakkimizda",
+    label: "Hakkımızda",
+    children: [
+      { href: "/hakkimizda", label: "Hakkımızda" },
+      { href: "/ekip", label: "Ekibimiz" },
+    ],
+  },
   { href: "/komisyonlar", label: "Komiteler" },
   { href: "/program", label: "Program" },
-  { href: "/ekip", label: "Ekibimiz" },
   { href: "/iletisim", label: "İletişim" },
   { href: "/basvuru", label: "Başvur" },
 ];
@@ -19,6 +31,7 @@ export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [adminAllowed, setAdminAllowed] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState<string | null>(null);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -40,6 +53,27 @@ export function SiteHeader() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  const handleDropdownToggle = (label: string) => {
+    setDropdownOpen(dropdownOpen === label ? null : label);
+  };
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      const target = event.target as HTMLElement;
+      if (!target.closest('.nav-item')) {
+        setDropdownOpen(null);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  // Close dropdown on route change
+  useEffect(() => {
+    setDropdownOpen(null);
+  }, [pathname]);
 
   return (
     <header className={`site-header ${scrolled ? "scrolled" : ""}`}>
@@ -70,14 +104,41 @@ export function SiteHeader() {
         aria-label="Ana menü"
       >
         {navLinks.map((link) => (
-          <Link
-            key={link.href}
-            href={link.href}
-            aria-current={pathname === link.href ? "page" : undefined}
-            onClick={() => setMenuOpen(false)}
-          >
-            {link.label}
-          </Link>
+          <div key={link.href} className="nav-item">
+            {link.children ? (
+              <>
+                <button
+                  className="nav-link-with-dropdown"
+                  onClick={() => handleDropdownToggle(link.label)}
+                  aria-expanded={dropdownOpen === link.label}
+                >
+                  {link.label}
+                  <span className="dropdown-arrow" aria-hidden="true">▼</span>
+                </button>
+                <ul className={`nav-dropdown ${dropdownOpen === link.label ? "is-open" : ""}`}>
+                  {link.children.map((child) => (
+                    <li key={child.href}>
+                      <Link
+                        href={child.href}
+                        aria-current={pathname === child.href ? "page" : undefined}
+                        onClick={() => { setMenuOpen(false); setDropdownOpen(null); }}
+                      >
+                        {child.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <Link
+                href={link.href}
+                aria-current={pathname === link.href ? "page" : undefined}
+                onClick={() => setMenuOpen(false)}
+              >
+                {link.label}
+              </Link>
+            )}
+          </div>
         ))}
         {adminAllowed && (
           <Link
