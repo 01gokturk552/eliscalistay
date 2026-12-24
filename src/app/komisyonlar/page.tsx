@@ -47,7 +47,7 @@ export default async function KomisyonlarPage() {
       <main>
         <div className="app-container">
           <header className="page-header">
-            <span className="eyebrow eyebrow-bronze">Komisyonlar</span>
+            <span className="eyebrow eyebrow-accent">Komisyonlar</span>
             <h1>{commissions.length} Akademik Komisyon</h1>
             <p className="page-lead">
               Her komisyonun çalışma başlıklarını, konusunu ve gündem maddelerini görmek için ilgili kapağa tıklayın.

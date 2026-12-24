@@ -119,7 +119,7 @@ export default function PublicHome() {
         <div className="app-container">
           {/* Hero */}
           <section className="home-hero">
-            <span className="eyebrow eyebrow-bronze">2027 Teması · Europe</span>
+            <span className="eyebrow eyebrow-accent">2027 Teması · Europe</span>
 
             <h1 className="brand-display-title">
               <span className="brand-display-main">ELİS</span>

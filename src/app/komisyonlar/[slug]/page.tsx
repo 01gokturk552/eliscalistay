@@ -81,7 +81,7 @@ export default async function CommissionPage({
           </div>
 
           <section className="section-block">
-            <span className="eyebrow eyebrow-bronze">Komisyon Başkanı</span>
+            <span className="eyebrow eyebrow-accent">Komisyon Başkanı</span>
             <p style={{ fontSize: 18, fontWeight: 600, color: "var(--ink)", margin: 0 }}>
               {commission.presidentName || "Yakında açıklanacak"}
             </p>

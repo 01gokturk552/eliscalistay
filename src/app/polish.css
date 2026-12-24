@@ -1,23 +1,39 @@
-/* Subtle Polish Layer — Editorial Display Typography, Bronze Micro-Accents,
-   European Architecture Frame, Commission Covers, Smooth Transitions & Mobile Polish */
+/* Pure Monochrome Editorial Polish Layer
+   Palette: strictly black, white, off-white, and refined neutral grays.
+   Zero gold, bronze, or yellow tones. */
 
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap");
 
 :root {
-  --bronze: #9a7b4f;
-  --bronze-soft: rgba(154, 123, 79, 0.14);
+  --mono-ink: #0a0a0a;
+  --mono-charcoal: #262626;
+  --mono-slate: #525252;
+  --mono-muted: #737373;
+  --mono-subtle: #a3a3a3;
+  --mono-line: #e5e5e5;
+  --mono-line-strong: #d4d4d4;
+  --mono-off: #fafafa;
+  --mono-white: #ffffff;
   --serif-font: "Cormorant Garamond", Georgia, "Times New Roman", serif;
 }
 
-.eyebrow-bronze {
-  color: var(--bronze);
+/* Refined Editorial Eyebrow */
+.eyebrow {
+  letter-spacing: 0.14em;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--mono-muted);
 }
 
-/* Smooth lightweight page transition */
+.eyebrow-accent {
+  color: var(--mono-ink);
+}
+
+/* Lightweight Page Transition */
 @keyframes pageFadeRise {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -26,7 +42,7 @@
 }
 
 .page-transition {
-  animation: pageFadeRise 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: pageFadeRise 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -35,43 +51,62 @@
   }
 }
 
-/* Characterful ELİS display title */
+/* Editorial Typographic Hierarchy */
+.page-header h1 {
+  font-family: var(--serif-font);
+  font-size: clamp(36px, 5.5vw, 54px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.04;
+  color: var(--mono-ink);
+}
+
+.section-heading {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--mono-ink);
+}
+
+/* Characterful ELİS Display Title */
 .brand-display-title {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  margin: 0 0 18px;
+  margin: 0 0 20px;
   line-height: 1;
 }
 
 .brand-display-main {
   font-family: var(--serif-font);
-  font-size: clamp(58px, 11vw, 108px);
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 0.92;
-  color: var(--ink);
+  font-size: clamp(64px, 12vw, 118px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 0.88;
+  color: var(--mono-ink);
 }
 
 .brand-display-sub {
   font-family: var(--font);
-  font-size: clamp(13px, 1.8vw, 16px);
+  font-size: clamp(12px, 1.6vw, 14px);
   font-weight: 500;
-  letter-spacing: 0.32em;
+  letter-spacing: 0.36em;
   text-transform: uppercase;
-  color: var(--muted);
-  margin-top: 10px;
+  color: var(--mono-slate);
+  margin-top: 12px;
   padding-left: 3px;
 }
 
-/* Refined Button Hover Micro-Interactions */
+/* Refined Buttons — quiet, tactile, premium */
 .btn,
 .button {
+  letter-spacing: 0.01em;
+  font-weight: 500;
   transition:
-    background var(--ease),
-    color var(--ease),
-    border-color var(--ease),
-    transform 160ms ease;
+    background 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .btn:hover:not(:disabled),
@@ -93,7 +128,12 @@
   transform: translateX(3px);
 }
 
-/* Right Vertical Nav Active Indicator & Hover Micro-Interactions */
+/* Subtle Right Vertical Nav Active Indicator & Hover */
+.side-nav {
+  background: rgba(255, 255, 255, 0.94);
+  border-left: 1px solid var(--mono-line);
+}
+
 .side-nav-item,
 .side-nav-cta {
   transition:
@@ -103,14 +143,14 @@
     transform 160ms ease;
 }
 
+.side-nav-item svg,
+.side-nav-cta svg {
+  transition: transform 180ms ease, stroke-width 180ms ease;
+}
+
 .side-nav-item:hover svg,
 .side-nav-cta:hover svg {
   transform: scale(1.06);
-}
-
-.side-nav-item svg,
-.side-nav-cta svg {
-  transition: transform 160ms ease;
 }
 
 .side-nav-active-bar {
@@ -118,60 +158,67 @@
   left: -13px;
   top: 50%;
   transform: translateY(-50%);
-  width: 2.5px;
-  height: 20px;
-  background: var(--bronze);
-  border-radius: 2px;
+  width: 2px;
+  height: 22px;
+  background: var(--mono-ink);
+  border-radius: 1px;
 }
 
-/* Mobile bottom nav active bronze dot */
+/* Mobile bottom nav active indicator */
 .bottom-nav-item {
   position: relative;
 }
 
 .bottom-nav-dot {
   position: absolute;
-  top: 4px;
-  width: 18px;
+  top: 0;
+  width: 24px;
   height: 2px;
-  background: var(--bronze);
-  border-radius: 2px;
+  background: var(--mono-ink);
 }
 
-/* Subtle Countdown Bronze Top Line */
+/* Countdown — pure monochrome hairline */
 .countdown-cell {
-  border-top: 2px solid var(--ink);
-  transition: border-color var(--ease);
+  border-top: 1px solid var(--mono-line-strong);
+  transition: border-color 180ms ease;
 }
 
 .countdown-cell:first-child {
-  border-top-color: var(--bronze);
+  border-top: 2px solid var(--mono-ink);
 }
 
-/* European Architecture Photo Area on Home */
+.countdown-num {
+  font-family: var(--serif-font);
+  font-size: clamp(32px, 4.5vw, 42px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--mono-ink);
+}
+
+/* European Architecture Editorial Frame */
 .hero-architecture-section {
-  padding: 36px 0 12px;
+  padding: 40px 0 16px;
 }
 
 .hero-architecture-frame {
   margin: 0;
-  border: 1px solid var(--border);
-  background: var(--bg-subtle);
+  border: 1px solid var(--mono-line);
+  background: var(--mono-off);
   overflow: hidden;
 }
 
 .hero-architecture-img {
   width: 100%;
-  height: clamp(210px, 34vw, 360px);
+  height: clamp(220px, 34vw, 380px);
   object-fit: cover;
   object-position: center 42%;
-  filter: grayscale(100%) contrast(1.02) brightness(0.98);
-  transition: filter 450ms ease, transform 600ms ease;
+  filter: grayscale(100%) contrast(1.06) brightness(0.97);
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1), filter 500ms ease;
 }
 
 .hero-architecture-frame:hover .hero-architecture-img {
-  filter: grayscale(65%) contrast(1.03);
-  transform: scale(1.015);
+  transform: scale(1.02);
+  filter: grayscale(100%) contrast(1.1) brightness(1);
 }
 
 .hero-architecture-caption {
@@ -180,24 +227,25 @@
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  padding: 12px 16px;
+  padding: 12px 18px;
   font-size: 12px;
-  color: var(--muted-light);
-  border-top: 1px solid var(--border);
-  background: var(--white);
+  color: var(--mono-muted);
+  border-top: 1px solid var(--mono-line);
+  background: var(--mono-white);
 }
 
 .hero-architecture-caption span:first-child {
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--bronze);
+  font-size: 10.5px;
+  color: var(--mono-ink);
 }
 
-/* Modern Stats Highlight (300+ Delege & 100 Ekip) */
+/* Modern Monochrome Stats Highlight */
 .stats-highlight {
-  padding: 40px 0;
-  border-bottom: 1px solid var(--border);
+  padding: 44px 0;
+  border-bottom: 1px solid var(--mono-line);
   display: grid;
   grid-template-columns: 1.8fr 1fr;
   gap: 32px;
@@ -207,24 +255,24 @@
 .stats-highlight-primary {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
+  gap: 28px;
 }
 
 .stat-feature {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding-left: 16px;
-  border-left: 2px solid var(--bronze);
+  padding-left: 18px;
+  border-left: 1.5px solid var(--mono-ink);
 }
 
 .stat-feature-num {
   font-family: var(--serif-font);
-  font-size: clamp(38px, 5vw, 52px);
-  font-weight: 600;
-  line-height: 0.95;
-  letter-spacing: -0.02em;
-  color: var(--ink);
+  font-size: clamp(42px, 5.5vw, 58px);
+  font-weight: 500;
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+  color: var(--mono-ink);
   font-variant-numeric: tabular-nums;
 }
 
@@ -232,13 +280,13 @@
   display: block;
   font-size: 14px;
   font-weight: 600;
-  color: var(--ink);
+  color: var(--mono-ink);
 }
 
 .stat-feature-sub {
   display: block;
   font-size: 12px;
-  color: var(--muted-light);
+  color: var(--mono-muted);
 }
 
 .stats-highlight-secondary {
@@ -246,50 +294,57 @@
   grid-template-columns: repeat(2, 1fr);
   gap: 20px;
   padding-left: 28px;
-  border-left: 1px solid var(--border);
+  border-left: 1px solid var(--mono-line);
+}
+
+.stat-value {
+  font-family: var(--serif-font);
+  font-size: 38px;
+  font-weight: 500;
+  line-height: 1;
 }
 
 /* Quick link arrow polish */
 .quick-link-arrow {
   font-size: 12px;
   font-weight: 500;
-  color: var(--ink);
+  color: var(--mono-ink);
   display: inline-block;
-  transition: transform 180ms ease, color 180ms ease;
+  transition: transform 180ms ease, opacity 180ms ease;
 }
 
 .quick-link-cell:hover .quick-link-arrow,
 .commission-cover:hover .quick-link-arrow {
-  transform: translateX(3px);
-  color: var(--bronze);
+  transform: translateX(4px);
+  opacity: 0.72;
 }
 
-/* Commission Editorial Covers */
+/* Monochrome Commission Editorial Covers */
 .commission-cover-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  gap: 1px;
+  background: var(--mono-line);
+  border: 1px solid var(--mono-line);
 }
 
 .commission-cover {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--border);
-  background: var(--white);
-  transition: border-color 180ms ease, transform 200ms ease;
+  background: var(--mono-white);
+  transition: background 200ms ease;
   overflow: hidden;
 }
 
 .commission-cover:hover {
-  border-color: var(--ink);
-  transform: translateY(-2px);
+  background: var(--mono-off);
 }
 
 .commission-cover-art {
   position: relative;
-  height: 118px;
-  padding: 16px;
-  border-bottom: 1px solid var(--border);
+  height: 120px;
+  padding: 18px;
+  border-bottom: 1px solid var(--mono-line);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -301,32 +356,38 @@
   top: 0;
   left: 0;
   right: 0;
-  height: 2.5px;
+  height: 2px;
 }
 
 .commission-cover-roman {
   position: absolute;
-  top: 10px;
-  right: 14px;
+  top: 8px;
+  right: 16px;
   font-family: var(--serif-font);
-  font-size: 52px;
-  font-weight: 500;
+  font-size: 58px;
+  font-weight: 400;
   line-height: 1;
   color: rgba(10, 10, 10, 0.08);
   pointer-events: none;
   user-select: none;
+  transition: transform 350ms ease, color 350ms ease;
+}
+
+.commission-cover:hover .commission-cover-roman {
+  transform: translateY(-2px);
+  color: rgba(10, 10, 10, 0.14);
 }
 
 .commission-cover-kicker {
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--mono-slate);
 }
 
 .commission-cover-body {
-  padding: 18px 18px 20px;
+  padding: 20px 18px 22px;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -341,7 +402,7 @@
 
 .commission-cover-count {
   font-size: 11px;
-  color: var(--muted-light);
+  color: var(--mono-muted);
 }
 
 .commission-cover-body h2 {
@@ -349,20 +410,21 @@
   font-weight: 600;
   margin: 0;
   line-height: 1.3;
+  letter-spacing: -0.01em;
 }
 
 .commission-cover-body p {
   font-size: 13px;
-  color: var(--muted);
-  margin: 0 0 8px;
+  color: var(--mono-slate);
+  margin: 0 0 10px;
   flex: 1;
 }
 
 /* Commission Detail Editorial Cover Header */
 .commission-detail-cover {
   position: relative;
-  border: 1px solid var(--border);
-  padding: 36px 28px 32px;
+  border: 1px solid var(--mono-line);
+  padding: 40px 32px 36px;
   margin-bottom: 12px;
   overflow: hidden;
   display: flex;
@@ -379,43 +441,43 @@
 
 .commission-detail-cover h1 {
   font-family: var(--serif-font);
-  font-size: clamp(32px, 5vw, 44px);
-  font-weight: 600;
-  line-height: 1.05;
-  margin: 10px 0 10px;
-  color: var(--ink);
+  font-size: clamp(34px, 5vw, 48px);
+  font-weight: 500;
+  line-height: 1.04;
+  margin: 10px 0 12px;
+  color: var(--mono-ink);
 }
 
 .commission-detail-cover p {
   font-size: 15px;
-  color: var(--muted);
+  color: var(--mono-slate);
   margin: 0;
 }
 
 .commission-detail-roman {
   font-family: var(--serif-font);
-  font-size: clamp(72px, 12vw, 120px);
-  font-weight: 500;
-  line-height: 0.8;
+  font-size: clamp(76px, 12vw, 128px);
+  font-weight: 400;
+  line-height: 0.78;
   color: rgba(10, 10, 10, 0.06);
   user-select: none;
   flex-shrink: 0;
 }
 
-/* Enhanced Footer Social & Contact */
+/* Footer Social & Contact (pure monochrome) */
 .footer-contact-meta {
   display: flex;
   flex-direction: column;
   gap: 2px;
   font-size: 12px;
-  color: var(--muted);
+  color: var(--mono-slate);
   margin-top: 4px;
 }
 
 .footer-social {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 14px;
   margin-top: 8px;
 }
 
@@ -425,12 +487,36 @@
   gap: 6px;
   font-size: 12px;
   font-weight: 500;
-  color: var(--ink);
-  transition: color var(--ease);
+  color: var(--mono-ink);
+  transition: opacity 180ms ease;
 }
 
 .footer-social-link:hover {
-  color: var(--bronze);
+  opacity: 0.65;
+}
+
+/* Admin Monochrome Cohesion */
+.admin-shell {
+  background: var(--mono-off);
+}
+
+.admin-topbar h1 {
+  font-family: var(--serif-font);
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.admin-kpi strong {
+  font-family: var(--serif-font);
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.admin-panel-box {
+  border-color: var(--mono-line);
+  border-radius: 2px;
 }
 
 /* Responsive Optimizations */
@@ -446,14 +532,13 @@
     padding-left: 0;
     padding-top: 20px;
     border-left: none;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--mono-line);
   }
 }
 
 @media (max-width: 640px) {
   .commission-cover-grid {
     grid-template-columns: 1fr;
-    gap: 14px;
   }
   .stats-highlight-primary {
     grid-template-columns: 1fr;
