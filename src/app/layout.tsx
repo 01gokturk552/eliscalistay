@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Providers from "@/components/providers";
+import GlobalBackground from "@/components/global-background";
 import "./globals.css";
 import "./site.css";
 import "./polish.css";
@@ -22,7 +23,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="tr">
       <body>
-        <Providers clerkEnabled={clerkEnabled}>{children}</Providers>
+        <Providers clerkEnabled={clerkEnabled}>
+          <GlobalBackground />
+          {children}
+        </Providers>
       </body>
     </html>
   );

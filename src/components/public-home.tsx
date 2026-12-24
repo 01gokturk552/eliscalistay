@@ -116,15 +116,6 @@ export default function PublicHome() {
       <SiteHeader />
 
       <main className="home-page-shell">
-        <div className="home-bg-layer" aria-hidden="true">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=1600&q=80"
-            alt=""
-            className="home-bg-img"
-          />
-          <div className="home-bg-overlay" />
-        </div>
         <div className="app-container home-foreground">
           {/* Hero */}
           <section className="home-hero">
