@@ -1,0 +1,558 @@
+/* Scoped styles for Application pages (/basvuru, /basvuru/ekip, /basvuru/delege, /basvuru/delegasyon, /basvuru/[department])
+   Pure monochrome palette: black, white, off-white, neutral grays. */
+
+.apply-page .section-wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px 28px 72px;
+}
+
+.apply-page .section-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #737373;
+  padding-bottom: 14px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.apply-page .applications-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  padding-bottom: 28px;
+  margin-bottom: 36px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.apply-page .applications-heading h2 {
+  font-family: var(--serif-font, Georgia, serif);
+  font-size: clamp(34px, 5vw, 48px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin: 0;
+  color: #0a0a0a;
+}
+
+.apply-page .page-heading-copy {
+  max-width: 420px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #525252;
+  margin: 0;
+}
+
+/* Application Type Selector (/basvuru) */
+.apply-page .application-type-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: #e5e5e5;
+  border: 1px solid #e5e5e5;
+  margin-bottom: 24px;
+}
+
+.apply-page .application-type-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 28px 24px;
+  background: #ffffff;
+  transition: background 160ms ease;
+}
+
+.apply-page .application-type-card:hover {
+  background: #fafafa;
+}
+
+.apply-page .application-number {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #737373;
+}
+
+.apply-page .application-type-card h3 {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin: 0;
+  color: #0a0a0a;
+}
+
+.apply-page .application-type-card p {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #525252;
+  margin: 0;
+  flex: 1;
+}
+
+.apply-page .card-link {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #0a0a0a;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Two-Column Application Layout */
+.apply-page .application-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 44px;
+  align-items: start;
+}
+
+.apply-page .application-intro {
+  position: sticky;
+  top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-right: 12px;
+}
+
+.apply-page .application-intro h3 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+  color: #0a0a0a;
+}
+
+.apply-page .application-intro p {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #525252;
+  margin: 0;
+}
+
+.apply-page .apply-meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 0;
+  margin: 6px 0;
+  border-top: 1px solid #e5e5e5;
+  border-bottom: 1px solid #e5e5e5;
+  font-size: 13px;
+}
+
+.apply-page .apply-meta-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.apply-page .apply-meta-row span {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #737373;
+}
+
+.apply-page .apply-meta-row strong {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #0a0a0a;
+}
+
+.apply-page .application-private-note {
+  font-size: 13px;
+  color: #737373;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.apply-page .application-private-note a {
+  color: #0a0a0a;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Department Picker (/basvuru/ekip) */
+.apply-page .department-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: #e5e5e5;
+  border: 1px solid #e5e5e5;
+}
+
+.apply-page .department-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  gap: 6px 12px;
+  padding: 22px 20px;
+  background: #ffffff;
+  transition: background 160ms ease;
+  align-items: start;
+}
+
+.apply-page .department-card:hover {
+  background: #fafafa;
+}
+
+.apply-page .department-code {
+  grid-column: 1;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #737373;
+}
+
+.apply-page .department-option-copy {
+  grid-column: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.apply-page .department-option-copy strong {
+  font-size: 16px;
+  font-weight: 600;
+  color: #0a0a0a;
+}
+
+.apply-page .department-option-copy small {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #525252;
+}
+
+.apply-page .department-arrow {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  font-size: 16px;
+  color: #a3a3a3;
+  transition: color 160ms ease, transform 160ms ease;
+}
+
+.apply-page .department-card:hover .department-arrow {
+  color: #0a0a0a;
+  transform: translate(2px, -2px);
+}
+
+/* Main Form (.team-application-form) */
+.apply-page .team-application-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 18px;
+  width: 100%;
+  min-width: 0;
+  background: #ffffff;
+  border-top: 1px solid #0a0a0a;
+  padding-top: 24px;
+}
+
+.apply-page .team-application-form > label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #171717;
+  min-width: 0;
+}
+
+.apply-page .team-application-form .form-wide {
+  grid-column: 1 / -1;
+}
+
+.apply-page .team-application-form input,
+.apply-page .team-application-form select,
+.apply-page .team-application-form textarea {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 11px 13px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #0a0a0a;
+  background: #ffffff;
+  border: 1px solid #d4d4d4;
+  border-radius: 4px;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.apply-page .team-application-form input[type="file"] {
+  padding: 9px 11px;
+  background: #fafafa;
+  font-size: 13px;
+}
+
+.apply-page .team-application-form textarea {
+  resize: vertical;
+  min-height: 112px;
+}
+
+.apply-page .team-application-form input:focus,
+.apply-page .team-application-form select:focus,
+.apply-page .team-application-form textarea:focus {
+  outline: none;
+  border-color: #0a0a0a;
+  background: #fafafa;
+}
+
+/* Strictly Hide Honeypot Field */
+.apply-page .honeypot-field {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Delegation Roster Section */
+.apply-page .team-application-form section[aria-label="Delegasyon katılımcıları"] {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 0;
+  border-top: 1px solid #e5e5e5;
+  border-bottom: 1px solid #e5e5e5;
+  min-width: 0;
+}
+
+.apply-page .team-application-form section[aria-label="Delegasyon katılımcıları"] h3 {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0;
+  color: #0a0a0a;
+}
+
+.apply-page .team-application-form section[aria-label="Delegasyon katılımcıları"] > p {
+  font-size: 13px;
+  color: #525252;
+  margin: 0;
+}
+
+.apply-page .delegation-members-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0a0a0a;
+}
+
+.apply-page .delegation-add-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #0a0a0a;
+  background: #fafafa;
+  border: 1px solid #d4d4d4;
+  border-radius: 4px;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.apply-page .delegation-add-button:hover:not(:disabled) {
+  background: #0a0a0a;
+  border-color: #0a0a0a;
+  color: #ffffff;
+}
+
+.apply-page .delegation-add-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.apply-page .delegation-member-card {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 16px;
+  margin: 0;
+  padding: 18px 18px 20px;
+  border: 1px solid #e5e5e5;
+  border-radius: 4px;
+  background: #fafafa;
+  min-width: 0;
+}
+
+.apply-page .delegation-member-card legend {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0a0a0a;
+  padding: 0 6px;
+}
+
+.apply-page .delegation-member-card label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #262626;
+  min-width: 0;
+}
+
+.apply-page .delegation-member-card .form-wide {
+  grid-column: 1 / -1;
+}
+
+.apply-page .delegation-remove-button {
+  grid-column: 1 / -1;
+  justify-self: end;
+  font-size: 12px;
+  font-weight: 500;
+  color: #525252;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 2px 0;
+}
+
+.apply-page .delegation-remove-button:hover {
+  color: #0a0a0a;
+}
+
+/* Privacy Consent Row */
+.apply-page .team-application-form .privacy-consent {
+  flex-direction: row !important;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 16px;
+  background: #fafafa;
+  border: 1px solid #e5e5e5;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: #404040;
+  cursor: pointer;
+}
+
+.apply-page .team-application-form .privacy-consent input[type="checkbox"] {
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px;
+  margin-top: 3px;
+  accent-color: #0a0a0a;
+  flex-shrink: 0;
+}
+
+.apply-page .team-application-form .privacy-consent a {
+  color: #0a0a0a;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Notices & Messages */
+.apply-page .application-policy-note {
+  margin: 0;
+  padding: 12px 14px;
+  font-size: 13px;
+  color: #404040;
+  background: #fafafa;
+  border: 1px solid #e5e5e5;
+  border-radius: 4px;
+}
+
+.apply-page .form-message {
+  margin: 0;
+  padding: 14px 16px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  border-radius: 4px;
+  border: 1px solid #d4d4d4;
+}
+
+.apply-page .form-message.success {
+  background: #fafafa;
+  border-color: #0a0a0a;
+  color: #0a0a0a;
+  font-weight: 500;
+}
+
+.apply-page .form-message.error {
+  background: #f5f5f5;
+  border-color: #404040;
+  color: #0a0a0a;
+}
+
+/* Submit Button */
+.apply-page .team-application-form button[type="submit"] {
+  width: 100%;
+  min-height: 48px;
+  font-size: 14px;
+  font-weight: 600;
+  background: #0a0a0a;
+  color: #ffffff;
+  border: 1px solid #0a0a0a;
+  border-radius: 4px;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.apply-page .team-application-form button[type="submit"]:hover:not(:disabled) {
+  background: #262626;
+  transform: translateY(-1px);
+}
+
+.apply-page .team-application-form button[type="submit"]:disabled {
+  background: #e5e5e5;
+  border-color: #e5e5e5;
+  color: #737373;
+  cursor: not-allowed;
+}
+
+/* Mobile Responsive */
+@media (max-width: 900px) {
+  .apply-page .application-type-grid {
+    grid-template-columns: 1fr;
+  }
+  .apply-page .application-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .apply-page .application-intro {
+    position: static;
+    padding-right: 0;
+  }
+  .apply-page .department-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .apply-page .section-wrap {
+    padding: 28px 16px 56px;
+  }
+  .apply-page .team-application-form,
+  .apply-page .delegation-member-card {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .apply-page .delegation-member-card {
+    padding: 14px 14px 16px;
+  }
+}

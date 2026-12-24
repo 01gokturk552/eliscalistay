@@ -12,6 +12,7 @@ import {
   applicationDepartments,
   type ApplicationDepartmentId,
 } from "@/lib/content-types";
+import "@/app/applications.css";
 
 export function BasvuruIndexPage() {
   const { site } = usePublicSiteData();
@@ -19,16 +20,14 @@ export function BasvuruIndexPage() {
   return (
     <>
       <SiteHeader />
-      <main>
+      <main className="apply-page">
         <div className="section-wrap">
           <div className="section-label">
             <span>Katılım</span>
             <span>Son Başvuru: {formatDeadline(site.settings.applicationDeadline)}</span>
           </div>
           <div className="applications-heading">
-            <div>
-              <h2 id="apply-title">Başvurularımız</h2>
-            </div>
+            <h2 id="apply-title">Başvurularımız</h2>
             <p className="page-heading-copy">
               ELİS ULUSAL FORUM ekibine katılmak veya delege/delegasyon olarak yer almak için ilgili başvuru türünü seçin.
             </p>
@@ -78,7 +77,7 @@ export function BasvuruEkipPage() {
   return (
     <>
       <SiteHeader />
-      <main>
+      <main className="apply-page">
         <div className="section-wrap">
           <div className="section-label">
             <span>Başvurular / Ekip</span>
@@ -92,11 +91,21 @@ export function BasvuruEkipPage() {
           </div>
           <div className="application-layout">
             <div className="application-intro">
-              <span className="application-number">Ekip</span>
+              <span className="application-number">Bilgilendirme</span>
               <h3>Departmanını Seç</h3>
               <p>
                 Formu yapay zekâ kullanmadan doldurmalısın; aksi hâlde başvurun geçersiz sayılır.
               </p>
+              <div className="apply-meta-list">
+                <div className="apply-meta-row">
+                  <span>Son Başvuru</span>
+                  <strong>{formatDeadline(site.settings.applicationDeadline)}</strong>
+                </div>
+                <div className="apply-meta-row">
+                  <span>Şartlar</span>
+                  <strong>Tüm zorunlu (*) alanlar eksiksiz doldurulmalıdır.</strong>
+                </div>
+              </div>
               <p className="application-private-note">
                 <Link href="/basvuru">← Başvurulara Dön</Link>
               </p>
@@ -117,7 +126,7 @@ export function BasvuruDelegePage() {
   return (
     <>
       <SiteHeader />
-      <main>
+      <main className="apply-page">
         <div className="section-wrap">
           <div className="section-label">
             <span>Başvurular / Delege</span>
@@ -129,9 +138,22 @@ export function BasvuruDelegePage() {
           </div>
           <div className="application-layout">
             <div className="application-intro">
-              <span className="application-number">Bireysel</span>
-              <h3>Delege Katılımı</h3>
-              <p>Ücret: {site.settings.delegateFee} TL</p>
+              <span className="application-number">Bireysel Katılım</span>
+              <h3>Delege Bilgileri</h3>
+              <div className="apply-meta-list">
+                <div className="apply-meta-row">
+                  <span>Katılım Ücreti</span>
+                  <strong>{site.settings.delegateFee} TL</strong>
+                </div>
+                <div className="apply-meta-row">
+                  <span>Son Başvuru</span>
+                  <strong>{formatDeadline(site.settings.applicationDeadline)}</strong>
+                </div>
+                <div className="apply-meta-row">
+                  <span>Motivasyon</span>
+                  <strong>En az 100 kelime</strong>
+                </div>
+              </div>
               <p className="application-private-note">
                 <Link href="/basvuru">← Başvurulara Dön</Link>
               </p>
@@ -156,7 +178,7 @@ export function BasvuruDelegasyonPage() {
   return (
     <>
       <SiteHeader />
-      <main>
+      <main className="apply-page">
         <div className="section-wrap">
           <div className="section-label">
             <span>Başvurular / Delegasyon</span>
@@ -172,7 +194,20 @@ export function BasvuruDelegasyonPage() {
             <div className="application-intro">
               <span className="application-number">Okul / Kurum</span>
               <h3>Toplu Başvuru</h3>
-              <p>5–20 katılımcı eklenebilir.</p>
+              <div className="apply-meta-list">
+                <div className="apply-meta-row">
+                  <span>Toplam Ücret</span>
+                  <strong>{site.settings.delegationFee} TL</strong>
+                </div>
+                <div className="apply-meta-row">
+                  <span>Katılımcı Sayısı</span>
+                  <strong>5 – 20 kişi arası</strong>
+                </div>
+                <div className="apply-meta-row">
+                  <span>Motivasyon</span>
+                  <strong>En az 50 kelime</strong>
+                </div>
+              </div>
               <p className="application-private-note">
                 <Link href="/basvuru">← Başvurulara Dön</Link>
               </p>
@@ -201,7 +236,7 @@ export function BasvuruDepartmentPage({
   return (
     <>
       <SiteHeader />
-      <main>
+      <main className="apply-page">
         <div className="section-wrap">
           <div className="section-label">
             <span>Başvurular / Ekip</span>
@@ -216,6 +251,16 @@ export function BasvuruDepartmentPage({
               <span className="application-number">Departman</span>
               <h3>{departmentInfo.name}</h3>
               <p>{departmentInfo.description}</p>
+              <div className="apply-meta-list">
+                <div className="apply-meta-row">
+                  <span>Son Başvuru</span>
+                  <strong>{formatDeadline(site.settings.applicationDeadline)}</strong>
+                </div>
+                <div className="apply-meta-row">
+                  <span>Motivasyon</span>
+                  <strong>En az 50 kelime</strong>
+                </div>
+              </div>
               <p className="application-private-note">
                 <Link href="/basvuru/ekip">← Departman Seçimine Dön</Link>
               </p>

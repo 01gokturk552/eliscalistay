@@ -402,8 +402,12 @@ export function ApplicationForm({
       >
         {submitting
           ? "Gönderiliyor…"
-          : `${application.department} departmanına başvur`}{" "}
-        <span aria-hidden="true">↗</span>
+          : isIndividualDelegate
+            ? "Delege Başvurusunu Gönder"
+            : isDelegation
+              ? "Delegasyon Başvurusunu Gönder"
+              : `${selectedDepartment.name} Başvurusunu Gönder`}{" "}
+        <span aria-hidden="true">→</span>
       </button>
     </form>
   );

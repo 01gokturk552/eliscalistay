@@ -115,8 +115,17 @@ export default function PublicHome() {
     <>
       <SiteHeader />
 
-      <main>
-        <div className="app-container">
+      <main className="home-page-shell">
+        <div className="home-bg-layer" aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=1600&q=80"
+            alt=""
+            className="home-bg-img"
+          />
+          <div className="home-bg-overlay" />
+        </div>
+        <div className="app-container home-foreground">
           {/* Hero */}
           <section className="home-hero">
             <span className="eyebrow eyebrow-accent">2027 Teması · Europe</span>
@@ -186,21 +195,7 @@ export default function PublicHome() {
             </div>
           </section>
 
-          {/* Subtle European Architecture Editorial Photo */}
-          <section className="hero-architecture-section" aria-label="Avrupa mimarisi">
-            <figure className="hero-architecture-frame">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=1600&q=80"
-                alt="Avrupa mimarisi — Roma Kolezyum"
-                className="hero-architecture-img"
-              />
-              <figcaption className="hero-architecture-caption">
-                <span>Europe · 2027</span>
-                <span>Tarih, diplomasi ve akademik mirasın buluşma noktası.</span>
-              </figcaption>
-            </figure>
-          </section>
+          {/* Arka plan yalnızca ana sayfada görünür */}
 
           {/* Modern Organization Stats Highlight */}
           <section className="stats-highlight" aria-label="Organizasyon istatistikleri">
