@@ -653,7 +653,7 @@ export default function AdminPanel({
       {/* Desktop Compact Sidebar */}
       <aside className="admin-sidebar" aria-label="Yönetim menüsü">
         <Link href="/" className="admin-brand">
-          <Image src="/elis-calistay-logo.png" alt="ELİS ULUSAL FORUM" width={32} height={32} />
+          <Image src="/elis-ulusal-forum-logo.png" alt="ELİS ULUSAL FORUM" width={32} height={32} />
           <div className="admin-brand-text">
             <strong>ELİS Admin</strong>
             <span>{roleLabel}</span>
@@ -697,7 +697,7 @@ export default function AdminPanel({
       {/* Mobile Top Bar + Tab Strip */}
       <div className="admin-mobile-bar">
         <Link href="/" className="mobile-brand">
-          <Image src="/elis-calistay-logo.png" alt="ELİS" width={24} height={24} />
+          <Image src="/elis-ulusal-forum-logo.png" alt="ELİS" width={24} height={24} />
           <span>ELİS Admin</span>
         </Link>
         <SignOutButton redirectUrl="/admin/sign-in">

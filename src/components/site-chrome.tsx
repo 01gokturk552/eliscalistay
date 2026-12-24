@@ -149,7 +149,7 @@ export function SiteHeader() {
       {/* Desktop: Fixed Right Vertical Navigation */}
       <aside className="side-nav" aria-label="Ana navigasyon">
         <Link href="/" className="side-nav-brand" title="ELİS ULUSAL FORUM">
-          <Image src="/elis-calistay-logo.png" alt="ELİS ULUSAL FORUM" width={36} height={36} priority />
+          <Image src="/elis-ulusal-forum-logo.png" alt="ELİS ULUSAL FORUM" width={36} height={36} priority />
         </Link>
 
         <nav className="side-nav-links">
@@ -203,7 +203,7 @@ export function SiteHeader() {
       {/* Mobile: Compact Top Brand Strip */}
       <div className="mobile-top-bar">
         <Link href="/" className="mobile-brand">
-          <Image src="/elis-calistay-logo.png" alt="ELİS ULUSAL FORUM" width={28} height={28} priority />
+          <Image src="/elis-ulusal-forum-logo.png" alt="ELİS ULUSAL FORUM" width={28} height={28} priority />
           <span>ELİS ULUSAL FORUM</span>
         </Link>
         <Link href="/basvuru" className="mobile-top-cta">
@@ -308,7 +308,7 @@ export function SiteFooter() {
       <div className="footer-inner">
         <div className="footer-brand">
           <div className="footer-brand-row">
-            <Image src="/elis-calistay-logo.png" alt="ELİS ULUSAL FORUM" width={26} height={26} />
+            <Image src="/elis-ulusal-forum-logo.png" alt="ELİS ULUSAL FORUM" width={26} height={26} />
             <span>ELİS ULUSAL FORUM</span>
           </div>
           <p>Gençleri akademik tartışma, araştırma ve diplomasi etrafında bir araya getiren ulusal forum.</p>

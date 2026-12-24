@@ -107,8 +107,8 @@ export default function AkademiPanel({ email, name }: AkademiPanelProps) {
   return (
     <>
       <header className="admin-topbar">
-        <Link className="wordmark" href="/" aria-label="ELİS ÇALIŞTAY ana sayfa">
-          <Image className="brand-logo" src="/elis-calistay-logo.png" alt="ELİS ÇALIŞTAY" width={768} height={768} />
+        <Link className="wordmark" href="/" aria-label="ELİS ULUSAL FORUM ana sayfa">
+          <Image className="brand-logo" src="/elis-ulusal-forum-logo.png" alt="ELİS ULUSAL FORUM" width={768} height={768} />
         </Link>
         <div className="admin-user">
           <span>{name || email}</span>

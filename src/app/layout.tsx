@@ -10,8 +10,8 @@ export const metadata: Metadata = {
   title: { default: "ELİS ULUSAL FORUM 2027 | Europe", template: "%s | ELİS ULUSAL FORUM" },
   description: "ELİS ULUSAL FORUM, gençleri akademik tartışma, araştırma, diplomasi, müzakere ve fikir üretimi etrafında bir araya getiren ulusal bir forumdur. 2027 teması: Europe.",
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://eliscalistay.vercel.app"),
-  openGraph: { title: "ELİS ULUSAL FORUM 2027", description: "Europe - Akademik Tartışma, Araştırma ve Diplomasi Forumu", images: ["/elis-calistay-logo.png"], locale: "tr_TR", type: "website" },
-  icons: { icon: "/elis-calistay-logo.png" },
+  openGraph: { title: "ELİS ULUSAL FORUM 2027", description: "Europe - Akademik Tartışma, Araştırma ve Diplomasi Forumu", images: ["/elis-ulusal-forum-logo.png"], locale: "tr_TR", type: "website" },
+  icons: { icon: "/elis-ulusal-forum-logo.png" },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

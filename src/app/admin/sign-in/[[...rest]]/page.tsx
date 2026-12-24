@@ -16,7 +16,7 @@ export default function AdminSignInPage() {
         <section className="admin-access-card">
           <Link href="/" className="admin-signin-brand" aria-label="ELİS ULUSAL FORUM ana sayfa">
             <Image
-              src="/elis-calistay-logo.png"
+              src="/elis-ulusal-forum-logo.png"
               alt="ELİS ULUSAL FORUM"
               width={44}
               height={44}
@@ -38,7 +38,7 @@ export default function AdminSignInPage() {
       <div className="admin-signin-inner">
         <Link href="/" className="admin-signin-brand" aria-label="ELİS ULUSAL FORUM ana sayfa">
           <Image
-            src="/elis-calistay-logo.png"
+            src="/elis-ulusal-forum-logo.png"
             alt="ELİS ULUSAL FORUM"
             width={48}
             height={48}
