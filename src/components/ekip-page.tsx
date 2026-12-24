@@ -136,17 +136,47 @@ export default function EkipPage() {
 
             <div className="org-stem" aria-hidden="true" />
 
-            {/* ÜÇÜNCÜ KADEME: Ortada geniş Başkanlar başlığı */}
-            <div className="org-tier org-tier-header">
-              <div className="org-section-banner">
-                <span>Akademik Kadro</span>
-                <h2>Başkanlar</h2>
+            {/* ÜÇÜNCÜ KADEME (MERKEZ / ANA BÖLÜM): Ekip Başkanlarımız */}
+            <div className="org-tier org-tier-header org-tier-primary">
+              <div className="org-section-banner org-section-banner-primary">
+                <span>Yönetim &amp; Departman Liderleri</span>
+                <h2>Ekip Başkanlarımız</h2>
+              </div>
+            </div>
+
+            {otherMembers.length > 0 && (
+              <>
+                <div className="org-stem" aria-hidden="true" />
+                <div className="org-tier-bar-wrap">
+                  <div className="org-horizontal-bar org-bar-leaders" aria-hidden="true" />
+                  <div className="org-leaders-grid">
+                    {otherMembers.map((person) => (
+                      <div key={person.id} className="org-leader-col">
+                        <div className="org-branch-stem" aria-hidden="true" />
+                        <OrgPersonBox
+                          label={person.title}
+                          person={person}
+                          variant="default"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </>
+            )}
+
+            <div className="org-stem org-stem-lg" aria-hidden="true" />
+
+            {/* ALT KADEME (AYRI KADEME): Akademik Kadro */}
+            <div className="org-tier org-tier-header org-tier-secondary">
+              <div className="org-section-banner org-section-banner-secondary">
+                <span>Komisyon Başkanları</span>
+                <h2>Akademik Kadro</h2>
               </div>
             </div>
 
             <div className="org-stem" aria-hidden="true" />
 
-            {/* ALT KADEME: Komisyon Başkanları yan yana */}
             <div className="org-tier-bar-wrap">
               <div className="org-horizontal-bar org-bar-commissions" aria-hidden="true" />
               <div className="org-commissions-grid">
@@ -193,24 +223,6 @@ export default function EkipPage() {
               </div>
             </div>
           </section>
-
-          {/* Other non-executive team members if any exist in DB */}
-          {otherMembers.length > 0 && (
-            <section className="section-block" style={{ marginTop: 48 }}>
-              <span className="eyebrow">Diğer Yönetim &amp; Departman Üyeleri</span>
-              <h2 className="section-heading" style={{ marginBottom: 24 }}>Ekip Üyeleri</h2>
-              <div className="org-other-grid">
-                {otherMembers.map((person) => (
-                  <OrgPersonBox
-                    key={person.id}
-                    label={person.title}
-                    person={person}
-                    variant="default"
-                  />
-                ))}
-              </div>
-            </section>
-          )}
         </div>
       </main>
       <SiteFooter />
