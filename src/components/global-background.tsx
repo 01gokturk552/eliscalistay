@@ -227,7 +227,7 @@ export default function GlobalBackground() {
             alt=""
             decoding="async"
             loading={idx === 0 ? "eager" : "lazy"}
-            className={`site-bg-img${isActive ? " is-active" : ""}`}
+            className={`site-bg-img is-${slide.id}${isActive ? " is-active" : ""}`}
             onLoad={() => {
               loadedRef.current.add(idx);
             }}

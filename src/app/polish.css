@@ -228,6 +228,37 @@
   opacity: 1;
 }
 
+/* Per-city minimal zoom & wide-angle framing (only requested 6 slides) */
+.site-bg-img.is-rome {
+  transform: none;
+  object-position: center 48%;
+}
+
+.site-bg-img.is-paris {
+  transform: none;
+  object-position: center 46%;
+}
+
+.site-bg-img.is-athens {
+  transform: none;
+  object-position: center 46%;
+}
+
+.site-bg-img.is-london {
+  transform: none;
+  object-position: center 44%;
+}
+
+.site-bg-img.is-pisa {
+  transform: none;
+  object-position: center 38%;
+}
+
+.site-bg-img.is-barcelona {
+  transform: none;
+  object-position: center 42%;
+}
+
 .site-bg-overlay {
   position: absolute;
   inset: 0;
