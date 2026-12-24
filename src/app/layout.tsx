@@ -5,6 +5,7 @@ import GlobalBackground from "@/components/global-background";
 import "./globals.css";
 import "./site.css";
 import "./polish.css";
+import "./org-chart.css";
 
 export const metadata: Metadata = {
   title: { default: "ELİS ULUSAL FORUM 2027 | Europe", template: "%s | ELİS ULUSAL FORUM" },

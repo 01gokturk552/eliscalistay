@@ -5,6 +5,7 @@ import { neon } from "@neondatabase/serverless";
 import type { Commission } from "@/lib/content-types";
 import { defaultCommissions } from "@/lib/commissions";
 import { getCommissionCover } from "@/lib/commission-covers";
+import { getPresidentFullName, parseCommissionPresidents } from "@/lib/commission-presidents";
 
 export const metadata: Metadata = {
   title: "Komisyonlar",
@@ -15,6 +16,7 @@ export const dynamic = "force-dynamic";
 async function getCommissions(): Promise<Commission[]> {
   try {
     const sql = neon(process.env.DATABASE_URL!);
+    await sql`ALTER TABLE commissions ADD COLUMN IF NOT EXISTS presidents JSONB NOT NULL DEFAULT '[]'::jsonb`.catch(() => {});
     const commissions = await sql`
       SELECT
         id,
@@ -22,6 +24,7 @@ async function getCommissions(): Promise<Commission[]> {
         name,
         description,
         president_name as "presidentName",
+        presidents,
         topics,
         sort_order as "sortOrder",
         visible,
@@ -31,7 +34,12 @@ async function getCommissions(): Promise<Commission[]> {
       WHERE visible = true
       ORDER BY sort_order ASC
     `;
-    return commissions.length ? (commissions as Commission[]) : defaultCommissions;
+    return commissions.length
+      ? commissions.map((c) => ({
+          ...(c as Commission),
+          presidents: parseCommissionPresidents(c.presidents, String(c.presidentName ?? "")),
+        }))
+      : defaultCommissions;
   } catch (error) {
     console.error("Error fetching commissions:", error);
     return defaultCommissions;
@@ -57,6 +65,10 @@ export default async function KomisyonlarPage() {
           <div className="commission-cover-grid">
             {commissions.map((commission, index) => {
               const cover = getCommissionCover(commission.slug);
+              const presidents = parseCommissionPresidents(
+                commission.presidents,
+                commission.presidentName,
+              );
               return (
                 <Link
                   key={commission.slug}
@@ -88,6 +100,12 @@ export default async function KomisyonlarPage() {
                     </div>
                     <h2>{commission.name}</h2>
                     <p>{commission.description}</p>
+                    {presidents.length > 0 && (
+                      <p style={{ fontSize: 12, color: "var(--muted)", marginTop: 4 }}>
+                        Başkan{presidents.length > 1 ? "lar" : ""}:{" "}
+                        {presidents.map(getPresidentFullName).filter(Boolean).join(", ")}
+                      </p>
+                    )}
                     <span className="quick-link-arrow">Komisyonu İncele →</span>
                   </div>
                 </Link>

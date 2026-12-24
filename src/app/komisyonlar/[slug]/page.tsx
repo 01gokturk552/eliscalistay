@@ -5,6 +5,7 @@ import { neon } from "@neondatabase/serverless";
 import type { Commission } from "@/lib/content-types";
 import { defaultCommissions } from "@/lib/commissions";
 import { getCommissionCover } from "@/lib/commission-covers";
+import { getPresidentFullName, parseCommissionPresidents } from "@/lib/commission-presidents";
 
 export const dynamic = "force-dynamic";
 
@@ -12,9 +13,19 @@ const fallbackBySlug: Record<string, Commission> = Object.fromEntries(
   defaultCommissions.map((c) => [c.slug, c]),
 );
 
+function getInitials(name: string) {
+  return name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((p) => p.slice(0, 1).toLocaleUpperCase("tr-TR"))
+    .join("");
+}
+
 async function getCommission(slug: string): Promise<Commission | null> {
   try {
     const sql = neon(process.env.DATABASE_URL!);
+    await sql`ALTER TABLE commissions ADD COLUMN IF NOT EXISTS presidents JSONB NOT NULL DEFAULT '[]'::jsonb`.catch(() => {});
     const result = await sql`
       SELECT
         id,
@@ -22,6 +33,7 @@ async function getCommission(slug: string): Promise<Commission | null> {
         name,
         description,
         president_name as "presidentName",
+        presidents,
         topics,
         sort_order as "sortOrder",
         visible,
@@ -30,7 +42,16 @@ async function getCommission(slug: string): Promise<Commission | null> {
       FROM commissions
       WHERE slug = ${slug} AND visible = true
     `;
-    return result.length > 0 ? (result[0] as Commission) : fallbackBySlug[slug] || null;
+    if (result.length > 0) {
+      return {
+        ...(result[0] as Commission),
+        presidents: parseCommissionPresidents(
+          result[0].presidents,
+          String(result[0].presidentName ?? ""),
+        ),
+      };
+    }
+    return fallbackBySlug[slug] || null;
   } catch (error) {
     console.error("Error fetching commission:", error);
     return fallbackBySlug[slug] || null;
@@ -50,6 +71,10 @@ export default async function CommissionPage({
   }
 
   const cover = getCommissionCover(commission.slug);
+  const presidents = parseCommissionPresidents(
+    commission.presidents,
+    commission.presidentName,
+  );
 
   return (
     <>
@@ -81,10 +106,36 @@ export default async function CommissionPage({
           </div>
 
           <section className="section-block">
-            <span className="eyebrow eyebrow-accent">Komisyon Başkanı</span>
-            <p style={{ fontSize: 18, fontWeight: 600, color: "var(--ink)", margin: 0 }}>
-              {commission.presidentName || "Yakında açıklanacak"}
-            </p>
+            <span className="eyebrow eyebrow-accent">
+              Komisyon Başkan{presidents.length > 1 ? "ları" : "ı"}
+            </span>
+            {presidents.length > 0 ? (
+              <div className="commission-presidents-grid">
+                {presidents.map((pres, idx) => {
+                  const fullName = getPresidentFullName(pres);
+                  return (
+                    <article key={`${fullName}-${idx}`} className="commission-president-card">
+                      <div className="org-photo">
+                        {pres.imageUrl ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={pres.imageUrl} alt={fullName} />
+                        ) : (
+                          <span className="org-initials">{getInitials(fullName)}</span>
+                        )}
+                      </div>
+                      <div className="commission-president-info">
+                        <h3>{fullName}</h3>
+                        <span>{pres.role || "Komisyon Başkanı"}</span>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            ) : (
+              <p style={{ fontSize: 16, fontWeight: 500, color: "var(--muted)", margin: "6px 0 0" }}>
+                Yakında açıklanacak
+              </p>
+            )}
           </section>
 
           <section className="section-block">

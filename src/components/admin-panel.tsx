@@ -23,6 +23,8 @@ import {
 } from "@/lib/content-types";
 import { toIstanbulDateTimeInput } from "@/lib/istanbul-time";
 import { gossipCategoryLabels, type GossipCategory } from "@/lib/gossip-moderation";
+import { CommissionPresidentsEditor, TeamLeadersEditor } from "@/components/org-chart-admin";
+import { formatCommissionPresidentNames, parseCommissionPresidents, type CommissionPresident } from "@/lib/commission-presidents";
 
 type AnnouncementRecord = {
   id: string;
@@ -88,6 +90,7 @@ type CommissionRecord = {
   name: string;
   description: string;
   presidentName: string;
+  presidents?: CommissionPresident[];
   topics: string[];
   sortOrder: number;
   visible: boolean;
@@ -122,6 +125,7 @@ type AdminTab =
   | "feedback"
   | "gossip"
   | "commissions"
+  | "leaders"
   | "program"
   | "team"
   | "content"
@@ -285,6 +289,7 @@ export default function AdminPanel({
   const [gossip, setGossip] = useState<GossipRecord[]>([]);
 
   const [editingCommission, setEditingCommission] = useState<CommissionRecord | null>(null);
+  const [commissionPresidents, setCommissionPresidents] = useState<CommissionPresident[]>([]);
   const [certificateLinks, setCertificateLinks] = useState<Record<string, string>>({});
   const [paymentReferences, setPaymentReferences] = useState<Record<string, string>>({});
   const [qrModal, setQrModal] = useState<{
@@ -574,7 +579,8 @@ export default function AdminPanel({
       slug: String(values.get("slug") ?? "").trim(),
       name: String(values.get("name") ?? "").trim(),
       description: String(values.get("description") ?? "").trim(),
-      presidentName: String(values.get("presidentName") ?? "").trim(),
+      presidentName: formatCommissionPresidentNames(commissionPresidents.map((p) => ({ firstName: p.firstName.trim(), lastName: p.lastName.trim(), role: p.role.trim() || "Komisyon Başkanı", imageUrl: p.imageUrl.trim() })).filter((p) => p.firstName || p.lastName).slice(0, 3)),
+      presidents: commissionPresidents.map((p) => ({ firstName: p.firstName.trim(), lastName: p.lastName.trim(), role: p.role.trim() || "Komisyon Başkanı", imageUrl: p.imageUrl.trim() })).filter((p) => p.firstName || p.lastName).slice(0, 3),
       topics,
       sortOrder: Number(values.get("sortOrder") ?? 0),
       visible: values.get("visible") === "on",
@@ -587,11 +593,13 @@ export default function AdminPanel({
           body: JSON.stringify(payload),
         });
         setEditingCommission(null);
+        setCommissionPresidents([]);
       } else {
         await requestJson("/api/admin/commissions", {
           method: "POST",
           body: JSON.stringify(payload),
         });
+        setCommissionPresidents([]);
       }
       form.reset();
     }, editingCommission ? "Komisyon güncellendi." : "Komisyon eklendi.");
@@ -611,6 +619,7 @@ export default function AdminPanel({
     { id: "feedback", label: "Feedback", badge: feedback.length, show: canManageContent },
     { id: "gossip", label: "AnaGossipKutusu", badge: pendingGossipCount || undefined, show: canManageContent },
     { id: "commissions", label: "Komisyonlar", show: canManageContent },
+    { id: "leaders", label: "Ekip Başkanlarını Düzenle", show: canManageContent },
     { id: "program", label: "Program", show: canManageContent },
     { id: "team", label: "Ekip Yönetimi", show: canManageContent },
     { id: "content", label: "Site İçerikleri", show: canManageContent || canPostAnnouncements },
@@ -641,7 +650,8 @@ export default function AdminPanel({
     applications: { title: "Başvurular", desc: "Ekip, delege ve okul delegasyonu başvurularını yönetin." },
     feedback: { title: "Feedback", desc: "Katılımcı puanlamaları, öneri ve şikâyetler." },
     gossip: { title: "AnaGossipKutusu", desc: "Anonim gönderileri onaylayın, reddedin veya silin." },
-    commissions: { title: "Komisyonlar", desc: "Komisyon içeriklerini, başkanları ve başlıkları düzenleyin." },
+    commissions: { title: "Komisyonlar", desc: "Komisyon içeriklerini, 1–3 başkanı ve başlıkları düzenleyin." },
+    leaders: { title: "Ekip Başkanlarını Düzenle", desc: "Organizasyon şemasındaki GK, Genel Sekreter, Orga Başkanı ve ekip liderlerini yönetin." },
     program: { title: "Program", desc: "Etkinlik günlerini ve oturum zaman çizelgesini yönetin." },
     team: { title: "Ekip Yönetimi", desc: "Ekip üyelerini ve konuşmacıları ekleyin veya kaldırın." },
     content: { title: "Site İçerikleri", desc: "Duyurular, sponsorlar ve hukuki metin taslakları." },
@@ -1126,14 +1136,11 @@ export default function AdminPanel({
                     <input name="slug" defaultValue={editingCommission?.slug || ""} required placeholder="ornek-komisyon" />
                   </label>
                   <label>
-                    Komisyon Başkanı
-                    <input name="presidentName" defaultValue={editingCommission?.presidentName || ""} />
-                  </label>
-                  <label>
                     Sıra
                     <input name="sortOrder" type="number" defaultValue={editingCommission?.sortOrder ?? 0} />
                   </label>
                 </div>
+                <CommissionPresidentsEditor presidents={commissionPresidents} onChange={setCommissionPresidents} onError={setError} />
                 <label>
                   Açıklama
                   <textarea name="description" defaultValue={editingCommission?.description || ""} rows={2} required />
@@ -1158,7 +1165,7 @@ export default function AdminPanel({
                     <button
                       type="button"
                       className="btn btn-secondary btn-sm"
-                      onClick={() => setEditingCommission(null)}
+                      onClick={() => { setEditingCommission(null); setCommissionPresidents([]); }}
                     >
                       İptal
                     </button>
@@ -1176,14 +1183,14 @@ export default function AdminPanel({
                       <div>
                         <p className="admin-record-title">{c.name}</p>
                         <p className="admin-record-meta">
-                          /komisyonlar/{c.slug} · Başkan: {c.presidentName || "Belirtilmedi"}
+                          /komisyonlar/{c.slug} · Başkanlar: {parseCommissionPresidents(c.presidents, c.presidentName).map((p) => `${p.firstName} ${p.lastName}`.trim()).filter(Boolean).join(", ") || "Belirtilmedi"}
                         </p>
                       </div>
                       <div className="admin-record-actions">
                         <button
                           type="button"
                           className="btn btn-secondary btn-sm"
-                          onClick={() => setEditingCommission(c)}
+                          onClick={() => { setEditingCommission(c); setCommissionPresidents(parseCommissionPresidents(c.presidents, c.presidentName)); }}
                         >
                           Düzenle
                         </button>
@@ -1201,6 +1208,11 @@ export default function AdminPanel({
               </div>
             </div>
           </div>
+        )}
+
+        {/* TAB 5B: EKİP BAŞKANLARINI DÜZENLE */}
+        {activeTab === "leaders" && canManageContent && (
+          <TeamLeadersEditor team={team} saving={saving} requestJson={requestJson} runAction={runAction} onError={setError} />
         )}
 
         {/* TAB 6: PROGRAM */}
@@ -1228,6 +1240,7 @@ export default function AdminPanel({
               >
                 Konuşmacılar ({speakers.length})
               </button>
+              <button type="button" className="btn btn-primary btn-sm" style={{ marginLeft: "auto" }} onClick={() => setActiveTab("leaders")}>Ekip Başkanlarını Düzenle</button>
             </div>
 
             <div className="admin-panel-box">

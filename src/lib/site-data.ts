@@ -4,6 +4,7 @@ import {
   applicationDepartmentIds,
   applicationDepartments,
 } from "@/lib/content-types";
+import { parseCommissionPresidents } from "@/lib/commission-presidents";
 import { defaultSiteSettings, initialPublicSiteData, type PublicSiteData, type SiteSettings } from "@/lib/content-types";
 
 const isHttpsUrl = (value: string) => {
@@ -26,11 +27,12 @@ const instagramUrl = httpsUrl.refine((value) => {
     return false;
   }
 });
-const safeImageUrl = z.string().max(500).refine(
+const safeImageUrl = z.string().max(450_000).refine(
   (value) =>
     value === "" ||
     (value.startsWith("/") && !value.startsWith("//")) ||
-    (value.startsWith("https://") && httpsUrl.safeParse(value).success),
+    (value.startsWith("https://") && httpsUrl.safeParse(value).success) ||
+    /^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(value),
 );
 
 export const settingsInputSchema = z.object({
@@ -263,12 +265,13 @@ export async function getPublicSiteData(): Promise<PublicSiteData> {
         refundPolicy: String(row.refund_policy ?? ""),
       };
     }
+    await sql`ALTER TABLE commissions ADD COLUMN IF NOT EXISTS presidents JSONB NOT NULL DEFAULT '[]'::jsonb`.catch(() => {});
     const [announcementRows, teamRows, speakerRows, sponsorRows, commissionRows] = await Promise.all([
       sql`SELECT id, title, body, author_label, created_at FROM announcements WHERE published = true ORDER BY created_at DESC LIMIT 6`,
       sql`SELECT id, name, title, image_url, bio FROM people WHERE section = 'team' AND visible = true ORDER BY sort_order, created_at`,
       sql`SELECT id, name, title, image_url, bio FROM people WHERE section = 'speaker' AND visible = true ORDER BY sort_order, created_at`,
       sql`SELECT id, name, logo_url, website_url FROM sponsors WHERE visible = true ORDER BY sort_order, created_at`,
-      sql`SELECT id, slug, name, description, president_name, topics, sort_order, visible, created_at, updated_at FROM commissions WHERE visible = true ORDER BY sort_order, created_at`,
+      sql`SELECT id, slug, name, description, president_name, presidents, topics, sort_order, visible, created_at, updated_at FROM commissions WHERE visible = true ORDER BY sort_order, created_at`,
     ]);
     announcements = announcementRows.map((item) => ({
       id: String(item.id), title: String(item.title), body: String(item.body),
@@ -284,11 +287,15 @@ export async function getPublicSiteData(): Promise<PublicSiteData> {
       id: String(item.id), name: String(item.name), logoUrl: String(item.logo_url ?? ""),
       websiteUrl: String(item.website_url ?? ""),
     }));
-    commissions = commissionRows.length ? commissionRows.map((item) => ({
-      id: String(item.id), slug: String(item.slug), name: String(item.name), description: String(item.description ?? ""),
-      presidentName: String(item.president_name ?? ""), topics: Array.isArray(item.topics) ? item.topics.map(String) : [],
-      sortOrder: Number(item.sort_order), visible: Boolean(item.visible), createdAt: toIsoDate(item.created_at), updatedAt: toIsoDate(item.updated_at),
-    })) : initialPublicSiteData.commissions;
+    commissions = commissionRows.length ? commissionRows.map((item) => {
+      const presidentName = String(item.president_name ?? "");
+      const presidents = parseCommissionPresidents(item.presidents, presidentName);
+      return {
+        id: String(item.id), slug: String(item.slug), name: String(item.name), description: String(item.description ?? ""),
+        presidentName, presidents, topics: Array.isArray(item.topics) ? item.topics.map(String) : [],
+        sortOrder: Number(item.sort_order), visible: Boolean(item.visible), createdAt: toIsoDate(item.created_at), updatedAt: toIsoDate(item.updated_at),
+      };
+    }) : initialPublicSiteData.commissions;
   } catch (error) {
     console.error("Failed to load public site content; using fallback values.", error);
   }

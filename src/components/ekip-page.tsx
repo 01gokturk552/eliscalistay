@@ -1,14 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { usePublicSiteData } from "@/components/use-public-site";
+import { getPresidentFullName, parseCommissionPresidents } from "@/lib/commission-presidents";
 import type { PublicPerson } from "@/lib/content-types";
-
-function teamDepartment(person: PublicPerson) {
-  const title = person.title.trim();
-  return title.replace(/\s+başkanı?$/i, "").replace(/\s+yöneticisi$/i, "") || "Ekip";
-}
 
 function getInitials(name: string) {
   return name
@@ -19,52 +16,77 @@ function getInitials(name: string) {
     .join("");
 }
 
-function MemberCard({ person }: { person: PublicPerson }) {
+function OrgPersonBox({
+  label,
+  person,
+  variant = "default",
+}: {
+  label: string;
+  person: PublicPerson | null;
+  variant?: "top" | "mid" | "default";
+}) {
   return (
-    <article className="team-member">
-      <div className="team-photo">
-        {person.imageUrl ? (
+    <article className={`org-node org-node-${variant}`}>
+      <span className="org-node-role">{person?.title || label}</span>
+      <div className="org-photo">
+        {person?.imageUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={person.imageUrl} alt={person.name} />
         ) : (
-          <span className="team-initials">{getInitials(person.name)}</span>
+          <span className="org-initials">
+            {person?.name ? getInitials(person.name) : "—"}
+          </span>
         )}
       </div>
-      <h3>{person.name}</h3>
-      <span>{person.title}</span>
+      <h3 className="org-node-name">
+        {person?.name || "Yakında Açıklanacak"}
+      </h3>
     </article>
   );
 }
 
 export default function EkipPage() {
   const { site } = usePublicSiteData();
-  const leadership = site.team.filter((p) =>
-    /genel koordinatör|genel sekreter|organizasyon başkanı/i.test(p.title),
-  );
-  const rest = site.team.filter((p) => !leadership.includes(p));
-  const orgMembers = rest.filter((p) =>
-    /başkan|koordinatör|yönetici|direktör/i.test(p.title),
-  );
-  const otherMembers = rest.filter((p) => !orgMembers.includes(p));
 
-  const departmentGroups = Object.entries(
-    orgMembers.reduce<Record<string, PublicPerson[]>>((acc, person) => {
-      const dept = teamDepartment(person);
-      acc[dept] = [...(acc[dept] ?? []), person];
-      return acc;
-    }, {}),
-  );
+  const usedIds = new Set<string>();
+  const take = (matcher: RegExp): PublicPerson | null => {
+    const found = site.team.find((p) => !usedIds.has(p.id) && matcher.test(p.title));
+    if (found) usedIds.add(found.id);
+    return found ?? null;
+  };
+
+  // Top Tier: GK (Left) — ELİS Logo — GK (Right)
+  const gkLeft = take(/\bgk\b|genel koordinatör/i);
+  const gkRight = take(/\bgk\b|genel koordinatör/i);
+
+  // Second Tier: Genel Sekreter — Orga Başkanı — Genel Sekreter
+  const gsLeft = take(/genel sekreter|\bgs\b/i);
+  const orgaPresident = take(/orga\s*başkan|organizasyon\s*başkan/i);
+  const gsRight = take(/genel sekreter|\bgs\b/i);
+
+  // Any remaining team members not placed in Tier 1 or Tier 2
+  const otherMembers = site.team.filter((p) => !usedIds.has(p.id));
+
+  // Bottom Tier: Commissions & their 1–3 presidents
+  const commissionsWithData = site.commissions.map((commission) => ({
+    ...commission,
+    presidentList: parseCommissionPresidents(
+      commission.presidents,
+      commission.presidentName,
+    ),
+  }));
 
   return (
     <>
       <SiteHeader />
       <main>
-        <div className="app-container">
-          <header className="page-header">
+        <div className="app-container org-page-container">
+          <header className="page-header" style={{ textAlign: "center", maxWidth: 680, margin: "0 auto 40px" }}>
             <span className="eyebrow">Ekibimiz</span>
-            <h1>Organizasyon Ekibi</h1>
+            <h1>Organizasyon Şeması</h1>
             <p className="page-lead">
-              ELİS ULUSAL FORUM’u hayata geçiren yönetim ve departman ekipleri. Ekibimize katılmak için{" "}
+              ELİS ULUSAL FORUM yönetim kademeleri ve akademik komisyon başkanları.
+              Ekibimize katılmak için{" "}
               <Link href="/basvuru/ekip" style={{ color: "var(--ink)", textDecoration: "underline", textUnderlineOffset: 3 }}>
                 ekip başvuru sayfasını
               </Link>{" "}
@@ -72,51 +94,119 @@ export default function EkipPage() {
             </p>
           </header>
 
-          {site.team.length === 0 && (
-            <div className="empty-state">
-              <h3>Ekip üyeleri yakında açıklanacak</h3>
-              <p>Yönetim ve departman ekipleri admin panelinden eklendiğinde burada listelenecektir.</p>
+          {/* HIERARCHICAL MONOCHROME ORGANIZATION CHART */}
+          <section className="org-chart" aria-label="ELİS Ulusal Forum Organizasyon Şeması">
+            {/* EN ÜST KADEME: GK — ELİS LOGO — GK */}
+            <div className="org-tier org-tier-top">
+              <OrgPersonBox label="GK" person={gkLeft} variant="top" />
+              <div className="org-tier-top-connector" aria-hidden="true" />
+              <div className="org-logo-hub">
+                <Image
+                  src="/elis-ulusal-forum-logo.png"
+                  alt="ELİS ULUSAL FORUM"
+                  width={120}
+                  height={120}
+                  priority
+                />
+              </div>
+              <div className="org-tier-top-connector" aria-hidden="true" />
+              <OrgPersonBox label="GK" person={gkRight} variant="top" />
             </div>
-          )}
 
-          {leadership.length > 0 && (
-            <section className="section-block">
-              <span className="eyebrow">Yönetim</span>
-              <h2 className="section-heading" style={{ marginBottom: 24 }}>Yönetim Ekibi</h2>
-              <div className="team-grid">
-                {leadership.map((person) => (
-                  <MemberCard key={person.id} person={person} />
+            <div className="org-stem" aria-hidden="true" />
+
+            {/* İKİNCİ KADEME: Genel Sekreter — Orga Başkanı — Genel Sekreter */}
+            <div className="org-tier-bar-wrap">
+              <div className="org-horizontal-bar org-bar-mid" aria-hidden="true" />
+              <div className="org-tier org-tier-mid">
+                <div className="org-branch">
+                  <div className="org-branch-stem" aria-hidden="true" />
+                  <OrgPersonBox label="Genel Sekreter" person={gsLeft} variant="mid" />
+                </div>
+                <div className="org-branch">
+                  <div className="org-branch-stem" aria-hidden="true" />
+                  <OrgPersonBox label="Orga Başkanı" person={orgaPresident} variant="mid" />
+                </div>
+                <div className="org-branch">
+                  <div className="org-branch-stem" aria-hidden="true" />
+                  <OrgPersonBox label="Genel Sekreter" person={gsRight} variant="mid" />
+                </div>
+              </div>
+            </div>
+
+            <div className="org-stem" aria-hidden="true" />
+
+            {/* ÜÇÜNCÜ KADEME: Ortada geniş Başkanlar başlığı */}
+            <div className="org-tier org-tier-header">
+              <div className="org-section-banner">
+                <span>Akademik Kadro</span>
+                <h2>Başkanlar</h2>
+              </div>
+            </div>
+
+            <div className="org-stem" aria-hidden="true" />
+
+            {/* ALT KADEME: Komisyon Başkanları yan yana */}
+            <div className="org-tier-bar-wrap">
+              <div className="org-horizontal-bar org-bar-commissions" aria-hidden="true" />
+              <div className="org-commissions-grid">
+                {commissionsWithData.map((commission) => (
+                  <div key={commission.id || commission.slug} className="org-commission-col">
+                    <div className="org-branch-stem" aria-hidden="true" />
+                    <div className="org-commission-box">
+                      <Link
+                        href={commission.slug ? `/komisyonlar/${commission.slug}` : "/komisyonlar"}
+                        className="org-commission-title"
+                      >
+                        {commission.name}
+                      </Link>
+                      {commission.presidentList.length > 0 ? (
+                        <div
+                          className={`org-commission-presidents count-${commission.presidentList.length}`}
+                        >
+                          {commission.presidentList.map((pres, pIdx) => {
+                            const fullName = getPresidentFullName(pres);
+                            return (
+                              <div key={`${commission.id}-p-${pIdx}`} className="org-sub-person">
+                                <div className="org-photo org-photo-sm">
+                                  {pres.imageUrl ? (
+                                    // eslint-disable-next-line @next/next/no-img-element
+                                    <img src={pres.imageUrl} alt={fullName} />
+                                  ) : (
+                                    <span className="org-initials">{getInitials(fullName)}</span>
+                                  )}
+                                </div>
+                                <strong className="org-sub-name">{fullName}</strong>
+                                <span className="org-sub-role">
+                                  {pres.role || "Komisyon Başkanı"}
+                                </span>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      ) : (
+                        <p className="org-empty-note">Yakında açıklanacak</p>
+                      )}
+                    </div>
+                  </div>
                 ))}
               </div>
-            </section>
-          )}
+            </div>
+          </section>
 
-          {departmentGroups.length > 0 && (
-            <section className="section-block">
-              <span className="eyebrow">Organizasyon Ekibi</span>
-              <h2 className="section-heading" style={{ marginBottom: 24 }}>Departmanlar</h2>
-              {departmentGroups.map(([deptName, people]) => (
-                <div key={deptName} style={{ marginBottom: 36 }}>
-                  <h3 style={{ fontSize: 15, fontWeight: 600, color: "var(--muted)", margin: "0 0 16px" }}>
-                    {deptName}
-                  </h3>
-                  <div className="team-grid">
-                    {people.map((person) => (
-                      <MemberCard key={person.id} person={person} />
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </section>
-          )}
-
+          {/* Other non-executive team members if any exist in DB */}
           {otherMembers.length > 0 && (
-            <section className="section-block">
-              <span className="eyebrow">Diğer Ekipler</span>
+            <section className="section-block" style={{ marginTop: 48 }}>
+              <span className="eyebrow">Diğer Yönetim &amp; Departman Üyeleri</span>
               <h2 className="section-heading" style={{ marginBottom: 24 }}>Ekip Üyeleri</h2>
-              <div className="team-grid">
+              <div className="org-other-grid">
                 {otherMembers.map((person) => (
-                  <MemberCard key={person.id} person={person} />
+                  <OrgPersonBox
+                    key={person.id}
+                    label={person.title}
+                    person={person}
+                    variant="default"
+                  />
                 ))}
               </div>
             </section>

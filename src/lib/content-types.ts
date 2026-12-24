@@ -284,12 +284,20 @@ export const initialPublicSiteData: PublicSiteData = {
   })),
 };
 
+export type CommissionPresident = {
+  firstName: string;
+  lastName: string;
+  role: string;
+  imageUrl: string;
+};
+
 export type Commission = {
   id: string;
   slug: string;
   name: string;
   description: string;
   presidentName: string;
+  presidents?: CommissionPresident[];
   topics: string[];
   sortOrder: number;
   visible: boolean;
