@@ -25,24 +25,27 @@ export default function AydinlatmaPage() {
           </h1>
 
           <p className="content-date">
-            Son güncelleme: [Doldurulacak: GG.AA.YYYY] · Yayımlanmadan önce yetkin
-            bir hukukçu tarafından incelenmesi önerilen taslak metindir.
+            Son güncelleme: 25 Aralık 2026 · Yayımlanmadan önce yetkin bir
+            hukukçu tarafından incelenmesi önerilen taslak metindir.
           </p>
 
           <div className="content-block highlight">
             <p>
-              Bu aydınlatma metni, gençleri akademik tartışma, araştırma,
+              Bu aydınlatma metni; gençleri akademik tartışma, araştırma,
               diplomasi ve müzakere etrafında bir araya getiren{" "}
-              <strong>ELİS Ulusal Forum</strong> kapsamında yürütülen delege
-              başvuruları, delegasyon başvuruları, ekip başvuruları, komisyon
-              çalışmaları, forum katılımı, etkinlik alanı giriş doğrulama
-              işlemleri, görsel/işitsel kayıtlar, geri bildirim formları ve
-              paylaşım alanları çerçevesinde elde edilen kişisel verilerin{" "}
+              <strong>ELİS Ulusal Forum</strong> kapsamında yürütülen delege,
+              delegasyon ve ekip başvuruları, komisyon çalışmaları, etkinlik
+              katılımı ve giriş doğrulama işlemleri ile fotoğraf/video
+              kayıtları, geri bildirim formu ve paylaşım alanı (
+              <em>AnaGossipKutusu</em>) süreçlerinde işlenen kişisel veriler
+              hakkında{" "}
               <strong>
                 6698 sayılı Kişisel Verilerin Korunması Kanunu (&ldquo;KVKK&rdquo;)
               </strong>{" "}
-              uyarınca işlenmesine ilişkin katılımcıları ve ziyaretçileri
-              bilgilendirmek amacıyla hazırlanmıştır.
+              uyarınca katılımcıları ve ziyaretçileri bilgilendirmek amacıyla
+              hazırlanmıştır. Veri sorumlusuna ilişkin kimlik ve iletişim
+              bilgileri aşağıda yer alan <em>07 – İletişim ve KVKK Başvuruları</em>{" "}
+              bölümünde sunulmuştur.
             </p>
           </div>
 
