@@ -266,6 +266,7 @@ export async function getPublicSiteData(): Promise<PublicSiteData> {
       };
     }
     await sql`ALTER TABLE commissions ADD COLUMN IF NOT EXISTS presidents JSONB NOT NULL DEFAULT '[]'::jsonb`.catch(() => {});
+    await sql`UPDATE people SET title = REPLACE(title, 'IT (Bilgi Teknolojileri)', 'IT') WHERE title LIKE '%IT (Bilgi Teknolojileri)%'`.catch(() => {});
     const [announcementRows, teamRows, speakerRows, sponsorRows, commissionRows] = await Promise.all([
       sql`SELECT id, title, body, author_label, created_at FROM announcements WHERE published = true ORDER BY created_at DESC LIMIT 6`,
       sql`SELECT id, name, title, image_url, bio FROM people WHERE section = 'team' AND visible = true ORDER BY sort_order, created_at`,
@@ -278,7 +279,8 @@ export async function getPublicSiteData(): Promise<PublicSiteData> {
       authorLabel: String(item.author_label ?? ""), createdAt: toIsoDate(item.created_at),
     }));
     const mapPeople = (rows: typeof teamRows) => rows.map((item) => ({
-      id: String(item.id), name: String(item.name), title: String(item.title),
+      id: String(item.id), name: String(item.name),
+      title: String(item.title).replaceAll("IT (Bilgi Teknolojileri)", "IT"),
       imageUrl: String(item.image_url ?? ""), bio: String(item.bio ?? ""),
     }));
     team = mapPeople(teamRows);
