@@ -28,7 +28,10 @@ export default function VizyonMisyonPage() {
             <span className="eyebrow">Vizyon</span>
             <h2 className="section-heading">Prestijli akademik forum olmak.</h2>
             <p>
-              Uluslararası akademik organizasyonların ciddiyeti ve kurumsal kimliği ile, gençlerin entelektüel gelişimine katkı sağlayan, prestijli bir ulusal forum olmayı hedefliyoruz.
+              ELİS Ulusal Forum olarak vizyonumuz; gençlerin akademik birikimlerini, eleştirel düşünme becerilerini ve entelektüel perspektiflerini geliştirebildikleri, farklı görüşlerin bilimsel ve yapıcı bir zeminde buluştuğu, ulusal ve uluslararası meselelerin çok yönlü değerlendirildiği öncü bir düşünce ve tartışma platformu olmaktır.
+            </p>
+            <p>
+              Gençlerin yalnızca bugünün meselelerini anlamalarını değil, geleceğin toplumsal, siyasal, ekonomik ve kültürel gelişmelerine yön verebilecek donanıma sahip bireyler olarak yetişmelerini hedefliyoruz.
             </p>
           </section>
 
@@ -36,7 +39,13 @@ export default function VizyonMisyonPage() {
             <span className="eyebrow">Misyon</span>
             <h2 className="section-heading">Akademik tartışma alanı yaratmak.</h2>
             <p>
-              Gençlerin fikirlerini akademik disiplin çerçevesinde ele alabileceği, araştırma yapabileceği ve diplomasi becerilerini geliştirebileceği üretken bir ortam kuruyoruz.
+              ELİS Ulusal Forum&apos;un misyonu; gençleri güncel ve tarihsel meseleler üzerine araştırmaya, sorgulamaya, tartışmaya ve çözüm üretmeye teşvik eden akademik bir ortam oluşturmaktır.
+            </p>
+            <p>
+              Bu doğrultuda farklı disiplinlerden gelen katılımcıları ortak bir düşünsel zeminde buluşturmayı, akademik tartışma kültürünü yaygınlaştırmayı, eleştirel düşünceyi güçlendirmeyi ve gençlerin toplumsal meselelere bilinçli bir perspektifle yaklaşmalarını sağlamayı amaçlıyoruz.
+            </p>
+            <p>
+              Farklı fikirlerin özgürce ifade edilebildiği, bilgiye ve bilimsel temellere dayanan, karşılıklı saygı ve uzlaşı kültürünü esas alan bir platform oluşturarak gençlerin fikirlerini somut çıktılara dönüştürmelerine imkân tanıyoruz.
             </p>
           </section>
 
