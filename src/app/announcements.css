@@ -6,8 +6,8 @@
 /* Home Page Two-Column Hero Layout */
 .home-hero-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.32fr) minmax(300px, 380px);
-  gap: clamp(28px, 4vw, 56px);
+  grid-template-columns: minmax(0, 1.18fr) minmax(350px, 440px);
+  gap: clamp(36px, 5vw, 76px);
   align-items: start;
   padding-top: clamp(24px, 4vw, 48px);
 }
@@ -20,25 +20,29 @@
 /* Home Right-Side Minimal Announcements Panel */
 .home-announcements-panel {
   border: 1px solid rgba(10, 10, 10, 0.16);
-  background: rgba(255, 255, 255, 0.84);
+  background: rgba(255, 255, 255, 0.86);
   backdrop-filter: blur(10px);
   border-radius: 6px;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  margin-top: 8px;
+  width: 100%;
+  max-width: 440px;
+  min-height: 360px;
+  justify-self: end;
+  margin-top: clamp(96px, 12vw, 156px);
 }
 
 .home-announcements-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 20px 14px;
+  padding: 18px 24px 16px;
   border-bottom: 1px solid rgba(10, 10, 10, 0.1);
 }
 
 .home-announcements-title {
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -47,7 +51,7 @@
 }
 
 .home-announcements-count {
-  font-size: 11px;
+  font-size: 11.5px;
   color: rgba(10, 10, 10, 0.5);
   font-variant-numeric: tabular-nums;
 }
@@ -55,13 +59,14 @@
 .home-announcements-list {
   display: flex;
   flex-direction: column;
+  flex: 1;
 }
 
 .home-announcement-item {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  padding: 14px 20px;
+  gap: 7px;
+  padding: 18px 24px;
   border-bottom: 1px solid rgba(10, 10, 10, 0.08);
   text-decoration: none;
   color: inherit;
@@ -80,15 +85,15 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
 }
 
 .home-announcement-item h3 {
-  font-size: 13.5px;
+  font-size: 14.5px;
   font-weight: 600;
   color: #0a0a0a;
   margin: 0;
-  line-height: 1.35;
+  line-height: 1.38;
 }
 
 .announcement-new-badge {
@@ -107,10 +112,10 @@
 }
 
 .home-announcement-excerpt {
-  font-size: 12px;
-  color: rgba(10, 10, 10, 0.62);
+  font-size: 13px;
+  color: rgba(10, 10, 10, 0.64);
   margin: 0;
-  line-height: 1.45;
+  line-height: 1.5;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -118,27 +123,31 @@
 }
 
 .home-announcement-date {
-  font-size: 10.5px;
+  font-size: 11px;
   color: rgba(10, 10, 10, 0.48);
   margin-top: 2px;
 }
 
 .home-announcements-empty {
-  padding: 28px 20px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
   text-align: center;
-  font-size: 12.5px;
+  font-size: 13.5px;
   color: rgba(10, 10, 10, 0.56);
   margin: 0;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 .home-announcements-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 20px;
+  padding: 15px 24px;
   border-top: 1px solid rgba(10, 10, 10, 0.1);
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -410,6 +419,9 @@
 
   .home-announcements-panel {
     margin-top: 0;
+    max-width: 100%;
+    min-height: auto;
+    justify-self: stretch;
   }
 }
 
