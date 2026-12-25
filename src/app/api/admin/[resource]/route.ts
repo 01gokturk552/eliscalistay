@@ -1,6 +1,10 @@
 import { metric, waitUntil } from "@vercel/functions";
 import { parseAnnouncementCategories } from "@/lib/announcements";
 import {
+  ensureApplicationControlsSchema,
+  getControlsFromSettingsRow,
+} from "@/lib/application-controls";
+import {
   getPanelAccess,
   hasDepartmentAccess,
   isSameOrigin,
@@ -154,8 +158,10 @@ export async function GET(request: Request, context: RouteContext) {
     }
 
     if (resource === "settings") {
-      const rows = await sql`SELECT event_date, event_duration_days, venue, instagram_url, contact_email, application_deadline, application_open, application_policy_url, application_capacity, participant_capacity, participation_fee, delegate_fee, delegation_fee, payment_deadline, included_services, payment_methods, refund_policy FROM event_settings WHERE id = 1`;
+      await ensureApplicationControlsSchema(sql);
+      const rows = await sql`SELECT event_date, event_duration_days, venue, instagram_url, contact_email, application_deadline, application_open, delegate_applications_open, delegate_applications_updated_at, delegation_applications_open, delegation_applications_updated_at, team_applications_open, team_applications_updated_at, application_policy_url, application_capacity, participant_capacity, participation_fee, delegate_fee, delegation_fee, payment_deadline, included_services, payment_methods, refund_policy FROM event_settings WHERE id = 1`;
       if (!rows[0]) return jsonError("Etkinlik ayarları bulunamadı.", 404);
+      const controls = getControlsFromSettingsRow(rows[0]);
       return Response.json({
         eventDate: String(rows[0].event_date),
         eventDurationDays: Number(rows[0].event_duration_days ?? 3),
@@ -164,6 +170,12 @@ export async function GET(request: Request, context: RouteContext) {
         contactEmail: String(rows[0].contact_email ?? ""),
         applicationDeadline: isoDate(rows[0].application_deadline),
         applicationOpen: Boolean(rows[0].application_open),
+        delegateApplicationsOpen: controls.delegate.open,
+        delegateApplicationsUpdatedAt: controls.delegate.updatedAt,
+        delegationApplicationsOpen: controls.delegation.open,
+        delegationApplicationsUpdatedAt: controls.delegation.updatedAt,
+        teamApplicationsOpen: controls.team.open,
+        teamApplicationsUpdatedAt: controls.team.updatedAt,
         applicationPolicyUrl: String(rows[0].application_policy_url),
         applicationCapacity: rows[0].application_capacity == null ? null : Number(rows[0].application_capacity),
         participantCapacity: rows[0].participant_capacity == null ? null : Number(rows[0].participant_capacity),

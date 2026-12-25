@@ -13,10 +13,30 @@ import {
   type ApplicationDepartmentId,
 } from "@/lib/content-types";
 import { OFFICIAL_EMAILS } from "@/lib/official-emails";
+import {
+  APPLICATION_CLOSED_MESSAGE,
+  isApplicationTypeOpen,
+} from "@/lib/application-controls";
 import "@/app/applications.css";
 
 export function BasvuruIndexPage() {
   const { site } = usePublicSiteData();
+  const teamOpen = isApplicationTypeOpen(site.settings, "team");
+  const delegateOpen = isApplicationTypeOpen(site.settings, "delegate");
+  const delegationOpen = isApplicationTypeOpen(site.settings, "delegation");
+
+  const statusBadgeStyle = (open: boolean) => ({
+    display: "inline-flex",
+    alignItems: "center",
+    padding: "2px 8px",
+    fontSize: 10.5,
+    fontWeight: 600,
+    letterSpacing: "0.06em",
+    textTransform: "uppercase" as const,
+    border: "1px solid #0a0a0a",
+    background: open ? "#0a0a0a" : "#ffffff",
+    color: open ? "#ffffff" : "#525252",
+  });
 
   return (
     <>
@@ -36,28 +56,37 @@ export function BasvuruIndexPage() {
 
           <div className="application-type-grid">
             <Link className="application-type-card" href="/basvuru/ekip">
-              <span className="application-number">01 · Ekip</span>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
+                <span className="application-number">01 · Ekip</span>
+                <span style={statusBadgeStyle(teamOpen)}>{teamOpen ? "Açık" : "Kapalı"}</span>
+              </div>
               <h3>Ekip Başvurusu</h3>
               <p>
                 Organizasyonu hayata geçiren ekibin bir parçası olmak için departmanınızı seçin ve başvurunuzu tamamlayın.
               </p>
-              <span className="card-link">Departman Seç →</span>
+              <span className="card-link">{teamOpen ? "Departman Seç →" : "Detayları Gör →"}</span>
             </Link>
             <Link className="application-type-card" href="/basvuru/delege">
-              <span className="application-number">02 · Delege</span>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
+                <span className="application-number">02 · Delege</span>
+                <span style={statusBadgeStyle(delegateOpen)}>{delegateOpen ? "Açık" : "Kapalı"}</span>
+              </div>
               <h3>Delege Başvurusu</h3>
               <p>
                 Forum delegesi olarak akademik komitelerde ve tartışmalarda yer almak için bireysel başvurunuzu tamamlayın.
               </p>
-              <span className="card-link">Başvur →</span>
+              <span className="card-link">{delegateOpen ? "Başvur →" : "Detayları Gör →"}</span>
             </Link>
             <Link className="application-type-card" href="/basvuru/delegasyon">
-              <span className="application-number">03 · Kurum</span>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
+                <span className="application-number">03 · Kurum</span>
+                <span style={statusBadgeStyle(delegationOpen)}>{delegationOpen ? "Açık" : "Kapalı"}</span>
+              </div>
               <h3>Delegasyon Başvurusu</h3>
               <p>
                 Okul veya kurumunuz adına 5–20 kişilik katılımcı listesiyle toplu başvuru yapın.
               </p>
-              <span className="card-link">Başvur →</span>
+              <span className="card-link">{delegationOpen ? "Başvur →" : "Detayları Gör →"}</span>
             </Link>
           </div>
 
@@ -74,6 +103,7 @@ export function BasvuruIndexPage() {
 
 export function BasvuruEkipPage() {
   const { site } = usePublicSiteData();
+  const teamOpen = isApplicationTypeOpen(site.settings, "team");
 
   return (
     <>
@@ -90,6 +120,22 @@ export function BasvuruEkipPage() {
               Sana en uygun departmanı seç. Her ekip için ayrı sorularla kendi sayfasından başvurunu tamamla.
             </p>
           </div>
+          {!teamOpen && (
+            <div
+              role="status"
+              style={{
+                padding: "16px 18px",
+                border: "1px solid #0a0a0a",
+                background: "#f7f7f7",
+                color: "#0a0a0a",
+                fontSize: 14,
+                lineHeight: 1.6,
+                marginBottom: 24,
+              }}
+            >
+              {APPLICATION_CLOSED_MESSAGE}
+            </div>
+          )}
           <div className="application-layout">
             <div className="application-intro">
               <span className="application-number">Bilgilendirme</span>

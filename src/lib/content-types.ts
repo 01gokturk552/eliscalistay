@@ -6,6 +6,12 @@ export type SiteSettings = {
   contactEmail: string;
   applicationDeadline: string;
   applicationOpen: boolean;
+  delegateApplicationsOpen: boolean;
+  delegateApplicationsUpdatedAt: string;
+  delegationApplicationsOpen: boolean;
+  delegationApplicationsUpdatedAt: string;
+  teamApplicationsOpen: boolean;
+  teamApplicationsUpdatedAt: string;
   applicationPolicyUrl: string;
   applicationCapacity: number | null;
   participantCapacity: number | null;
@@ -263,6 +269,12 @@ export const defaultSiteSettings: SiteSettings = {
   contactEmail: "",
   applicationDeadline: "",
   applicationOpen: true,
+  delegateApplicationsOpen: true,
+  delegateApplicationsUpdatedAt: "",
+  delegationApplicationsOpen: true,
+  delegationApplicationsUpdatedAt: "",
+  teamApplicationsOpen: true,
+  teamApplicationsUpdatedAt: "",
   applicationPolicyUrl: "",
   applicationCapacity: null,
   participantCapacity: null,

@@ -25,6 +25,7 @@ import { toIstanbulDateTimeInput } from "@/lib/istanbul-time";
 import { gossipCategoryLabels, type GossipCategory } from "@/lib/gossip-moderation";
 import { CommissionPresidentsEditor, TeamLeadersEditor } from "@/components/org-chart-admin";
 import AnnouncementsAdmin from "@/components/announcements-admin";
+import ApplicationControlsAdmin from "@/components/application-controls-admin";
 import { formatCommissionPresidentNames, parseCommissionPresidents, type CommissionPresident } from "@/lib/commission-presidents";
 
 type AnnouncementRecord = {
@@ -840,6 +841,9 @@ export default function AdminPanel({
         {/* TAB 2: BAŞVURULAR */}
         {activeTab === "applications" && (
           <div>
+            {canManageContent && (
+              <ApplicationControlsAdmin onUpdated={() => void loadPanel()} />
+            )}
             <div className="admin-subtabs">
               <button
                 type="button"
@@ -1424,10 +1428,11 @@ export default function AdminPanel({
                   <label>Ücrete Dahil Hizmetler<textarea name="includedServices" defaultValue={settings.includedServices} rows={2} /></label>
                   <label>Ödeme Yöntemleri<textarea name="paymentMethods" defaultValue={settings.paymentMethods} rows={2} /></label>
                   <label>İade Politikası<textarea name="refundPolicy" defaultValue={settings.refundPolicy} rows={2} /></label>
-                  <label className="checkbox-row">
-                    <input name="applicationOpen" type="checkbox" defaultChecked={settings.applicationOpen} />
-                    Başvurular açık olsun
-                  </label>
+                  <input name="applicationOpen" type="hidden" value={settings.applicationOpen ? "on" : ""} />
+                  <p style={{ margin: 0, fontSize: 12.5, color: "var(--muted)" }}>
+                    Delege, Delegasyon ve Ekip başvurularını bağımsız olarak açıp kapatmak için{" "}
+                    <strong>Başvurular → Başvuru Yönetimi</strong> bölümünü kullanın.
+                  </p>
                   <div>
                     <button type="submit" className="btn btn-primary" disabled={saving}>Ayarları Kaydet</button>
                   </div>

@@ -6,6 +6,10 @@ import {
 } from "@/lib/content-types";
 import { parseCommissionPresidents } from "@/lib/commission-presidents";
 import { parseAnnouncementCategories } from "@/lib/announcements";
+import {
+  ensureApplicationControlsSchema,
+  getControlsFromSettingsRow,
+} from "@/lib/application-controls";
 import { defaultSiteSettings, initialPublicSiteData, type PublicSiteData, type SiteSettings } from "@/lib/content-types";
 
 const isHttpsUrl = (value: string) => {
@@ -241,10 +245,12 @@ export async function getPublicSiteData(): Promise<PublicSiteData> {
 
   try {
     const sql = getSql();
+    await ensureApplicationControlsSchema(sql);
     const settingsRows =
-      await sql`SELECT event_date, event_duration_days, venue, instagram_url, contact_email, application_deadline, application_open, application_policy_url, application_capacity, participant_capacity, participation_fee, delegate_fee, delegation_fee, payment_deadline, included_services, payment_methods, refund_policy FROM event_settings WHERE id = 1`;
+      await sql`SELECT event_date, event_duration_days, venue, instagram_url, contact_email, application_deadline, application_open, delegate_applications_open, delegate_applications_updated_at, delegation_applications_open, delegation_applications_updated_at, team_applications_open, team_applications_updated_at, application_policy_url, application_capacity, participant_capacity, participation_fee, delegate_fee, delegation_fee, payment_deadline, included_services, payment_methods, refund_policy FROM event_settings WHERE id = 1`;
     const row = settingsRows[0];
     if (row) {
+      const controls = getControlsFromSettingsRow(row);
       settings = {
         eventDate: row.event_date ? String(row.event_date) : settings.eventDate,
         eventDurationDays: Number(row.event_duration_days ?? settings.eventDurationDays),
@@ -255,6 +261,12 @@ export async function getPublicSiteData(): Promise<PublicSiteData> {
         contactEmail: row.contact_email ? String(row.contact_email) : "",
         applicationDeadline: toIsoDate(row.application_deadline),
         applicationOpen: Boolean(row.application_open),
+        delegateApplicationsOpen: controls.delegate.open,
+        delegateApplicationsUpdatedAt: controls.delegate.updatedAt,
+        delegationApplicationsOpen: controls.delegation.open,
+        delegationApplicationsUpdatedAt: controls.delegation.updatedAt,
+        teamApplicationsOpen: controls.team.open,
+        teamApplicationsUpdatedAt: controls.team.updatedAt,
         applicationPolicyUrl: row.application_policy_url
           ? String(row.application_policy_url)
           : "",

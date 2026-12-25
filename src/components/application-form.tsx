@@ -8,6 +8,11 @@ import {
   type ApplicationDepartmentId,
   type PublicSiteData,
 } from "@/lib/content-types";
+import {
+  APPLICATION_CLOSED_MESSAGE,
+  getApplicationControlKey,
+  isApplicationTypeOpen,
+} from "@/lib/application-controls";
 
 type ApplicationForm = {
   fullName: string;
@@ -105,9 +110,11 @@ export function ApplicationForm({
   const [samplePhoto, setSamplePhoto] = useState<File | null>(null);
   const [delegationParticipants, setDelegationParticipants] = useState<DelegationParticipant[]>(() => initialDepartment === "DELEGASYON" ? Array.from({ length: 5 }, emptyDelegationParticipant) : []);
 
+  const controlKey = getApplicationControlKey(application.department);
+  const isTypeOpen = isApplicationTypeOpen(site.settings, controlKey);
   const canSubmitApplication =
     !siteError &&
-    site.settings.applicationOpen &&
+    isTypeOpen &&
     Boolean(site.settings.applicationPolicyUrl);
   const selectedDepartment = applicationDepartments[application.department];
   const isIndividualDelegate = application.department === "DELEGE";
@@ -157,6 +164,10 @@ export function ApplicationForm({
 
   async function submitApplication(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!isTypeOpen) {
+      setApplicationError(APPLICATION_CLOSED_MESSAGE);
+      return;
+    }
     if (application.motivation.trim().split(/\s+/).filter(Boolean).length < motivationMinimum) {
       setApplicationError(`Motivasyon yanıtı en az ${motivationMinimum} kelime olmalı.`);
       return;
@@ -214,6 +225,23 @@ export function ApplicationForm({
 
   return (
     <form className="team-application-form" onSubmit={submitApplication}>
+      {!isTypeOpen && (
+        <div
+          className="form-wide"
+          role="status"
+          style={{
+            padding: "16px 18px",
+            border: "1px solid #0a0a0a",
+            background: "#f7f7f7",
+            color: "#0a0a0a",
+            fontSize: 14,
+            lineHeight: 1.6,
+            marginBottom: 8,
+          }}
+        >
+          {APPLICATION_CLOSED_MESSAGE}
+        </div>
+      )}
       <label>
         {isDelegation ? "Delegasyon başkanının adı ve soyadı" : "Adınız, soyadınız?"}
         <input
@@ -377,9 +405,9 @@ export function ApplicationForm({
           eklendiğinde açılacaktır.
         </p>
       )}
-      {!site.settings.applicationOpen && (
+      {!isTypeOpen && (
         <p className="application-policy-note form-wide">
-          Ekip başvuruları şu anda açık değil.
+          {APPLICATION_CLOSED_MESSAGE}
         </p>
       )}
       {siteError && (

@@ -4,6 +4,12 @@ import { applicationInputSchema } from "@/lib/site-data";
 import { isSameOrigin } from "@/lib/admin-auth";
 import { createHash, randomBytes } from "node:crypto";
 import { applicationDepartments } from "@/lib/content-types";
+import {
+  APPLICATION_CLOSED_MESSAGE,
+  ensureApplicationControlsSchema,
+  getApplicationControlKey,
+  getControlsFromSettingsRow,
+} from "@/lib/application-controls";
 
 export async function POST(request: Request) {
   const startedAt = performance.now();
@@ -49,7 +55,8 @@ export async function POST(request: Request) {
         return Response.json({ error: "Komisyon tercihlerinden biri güncel listede bulunmuyor. Lütfen tercihlerinizi yenileyip tekrar gönderin." }, { status: 400 });
       }
     }
-    const settingsRows = await sql`SELECT application_open, application_deadline, application_policy_url, application_capacity, participant_capacity FROM event_settings WHERE id = 1`;
+    await ensureApplicationControlsSchema(sql);
+    const settingsRows = await sql`SELECT application_open, delegate_applications_open, delegation_applications_open, team_applications_open, application_deadline, application_policy_url, application_capacity, participant_capacity FROM event_settings WHERE id = 1`;
     const settings = settingsRows[0];
 
     if (!settings) {
@@ -57,9 +64,11 @@ export async function POST(request: Request) {
       return Response.json({ error: "Başvuru ayarları henüz yapılmamış." }, { status: 503 });
     }
 
-    if (!settings.application_open) {
+    const controls = getControlsFromSettingsRow(settings);
+    const controlKey = getApplicationControlKey(application.department);
+    if (!controls[controlKey].open) {
       outcome = "closed";
-      return Response.json({ error: "Ekip başvuruları şu anda açık değil." }, { status: 409 });
+      return Response.json({ error: APPLICATION_CLOSED_MESSAGE }, { status: 409 });
     }
 
     if (!settings.application_policy_url) {
@@ -75,7 +84,7 @@ export async function POST(request: Request) {
       new Date(String(settings.application_deadline)).getTime() <= Date.now()
     ) {
       outcome = "closed";
-      return Response.json({ error: "Ekip başvuru süresi sona erdi." }, { status: 409 });
+      return Response.json({ error: APPLICATION_CLOSED_MESSAGE }, { status: 409 });
     }
 
     const referencePhoto = application.departmentAnswers.samplePhoto ?? null;
