@@ -13,13 +13,13 @@ const subpages = [
     index: "01",
     href: "/hakkimizda/biz-kimiz",
     title: "Biz Kimiz?",
-    desc: "Forumun kuruluş anlayışı, katılımcı profili ve akademik yaklaşımı.",
+    desc: "Gençleri akademik düşünce, araştırma, müzakere ve fikir alışverişi etrafında bir araya getiren bağımsız bir platform.",
   },
   {
     index: "02",
     href: "/hakkimizda/amacimiz",
     title: "Ne Amaçlıyoruz?",
-    desc: "Gençlerin araştırma, müzakere ve diplomasi becerilerini geliştirme hedeflerimiz.",
+    desc: "Akademik tartışma kültürünü yaygınlaştırmak ve ulusal/uluslararası meselelerde bilinçli değerlendirmeleri teşvik etmek.",
   },
   {
     index: "03",
@@ -39,7 +39,7 @@ export default function HakkimizdaPage() {
             <span className="eyebrow">Hakkımızda</span>
             <h1>Akademik Tartışma Kültürü</h1>
             <p className="page-lead">
-              ELİS ULUSAL FORUM, gençleri akademik tartışma, araştırma, diplomasi, müzakere ve fikir üretimi etrafında bir araya getiren ulusal bir forumdur.
+              ELİS Ulusal Forum; gençleri akademik düşünce, araştırma, müzakere ve fikir alışverişi etrafında bir araya getiren bağımsız bir düşünce ve tartışma platformudur.
             </p>
           </header>
 

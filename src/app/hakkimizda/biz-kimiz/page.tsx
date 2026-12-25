@@ -26,10 +26,13 @@ export default function BizKimizPage() {
 
           <section className="section-block">
             <p>
-              ELİS ULUSAL FORUM, gençlerin akademik tartışma, araştırma, diplomasi ve müzakere becerilerini geliştirdiği ulusal bir forumdur. Prestijli üniversite konferanslarının ciddiyeti ve kurumsal kimliği ile düzenlenir.
+              ELİS Ulusal Forum; gençleri akademik düşünce, araştırma, müzakere ve fikir alışverişi etrafında bir araya getiren, farklı disiplinlerden ve perspektiflerden katılımcıların ortak bir zeminde buluşmasını sağlayan bağımsız bir düşünce ve tartışma platformudur.
             </p>
             <p>
-              Akademik tartışma ve diplomasiye ilgi duyan gençlere yöneliktir. Katılımcılar, komiteler aracılığıyla akademik düşünme becerilerini geliştirir ve uluslararası ilişkiler alanında deneyim kazanır.
+              Ulusal ve uluslararası gündemi akademik bir bakış açısıyla ele alan ELİS, gençlerin yalnızca dinleyici değil, araştıran, sorgulayan, tartışan ve fikir üreten bireyler olarak sürece aktif katılım göstermelerini esas alır.
+            </p>
+            <p>
+              Farklı görüşlerin karşılıklı saygı çerçevesinde ifade edildiği, bilgiye dayalı tartışmaların teşvik edildiği ve akademik yaklaşımın ön planda tutulduğu bir ortam oluşturmayı hedefler.
             </p>
           </section>
 

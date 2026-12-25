@@ -26,11 +26,9 @@ export default function AmacimizPage() {
 
           <section className="section-block">
             <p>
-              Gençlerin fikirlerini akademik disiplin çerçevesinde ele alabileceği, araştırma yapabileceği ve diplomasi becerilerini geliştirebileceği üretken bir ortam kuruyoruz. Uluslararası ilişkiler ve akademik geleneği gençlerle buluşturuyoruz.
+              ELİS Ulusal Forum olarak temel amacımız; gençlerin düşünsel gelişimlerine katkı sağlamak, akademik tartışma kültürünü yaygınlaştırmak ve onları ulusal ve uluslararası meseleler üzerine bilinçli değerlendirmeler yapmaya teşvik etmektir.
             </p>
-            <p>
-              Katılımcıların, komiteler aracılığıyla akademik düşünme becerilerini geliştirmesini ve uluslararası ilişkiler alanında deneyim kazanmasını sağlıyoruz.
-            </p>
+            <p>Bu doğrultuda;</p>
           </section>
 
           <div className="clean-list">
@@ -38,8 +36,7 @@ export default function AmacimizPage() {
               <div className="clean-row-meta">
                 <span className="row-index">01</span>
                 <div>
-                  <h2 className="clean-row-title">Akademik Derinlik</h2>
-                  <p className="clean-row-sub">Her komisyon kendi çalışma başlıklarında güncel ve tarihsel perspektifler sunar.</p>
+                  <p className="clean-row-sub">Gençlerin araştırma, analiz ve eleştirel düşünme becerilerini geliştirmeyi,</p>
                 </div>
               </div>
             </div>
@@ -47,8 +44,7 @@ export default function AmacimizPage() {
               <div className="clean-row-meta">
                 <span className="row-index">02</span>
                 <div>
-                  <h2 className="clean-row-title">Diplomasi ve Müzakere</h2>
-                  <p className="clean-row-sub">Katılımcılar karşıt görüşleri dinlemeyi, uzlaşı aramayı ve ortak metin üretmeyi deneyimler.</p>
+                  <p className="clean-row-sub">Avrupa ve dünya gündemindeki siyasi, ekonomik, hukuki ve toplumsal gelişmeleri akademik çerçevede ele almayı,</p>
                 </div>
               </div>
             </div>
@@ -56,12 +52,41 @@ export default function AmacimizPage() {
               <div className="clean-row-meta">
                 <span className="row-index">03</span>
                 <div>
-                  <h2 className="clean-row-title">Gençlerin Ağı</h2>
-                  <p className="clean-row-sub">Farklı okullardan ve şehirlerden gençleri tek bir entelektüel çatıda buluşturur.</p>
+                  <p className="clean-row-sub">Farklı düşünce ve bakış açıları arasında yapıcı bir diyalog ortamı oluşturmayı,</p>
+                </div>
+              </div>
+            </div>
+            <div className="clean-row">
+              <div className="clean-row-meta">
+                <span className="row-index">04</span>
+                <div>
+                  <p className="clean-row-sub">Müzakere, temsil, savunma ve diplomasi becerilerini güçlendirmeyi,</p>
+                </div>
+              </div>
+            </div>
+            <div className="clean-row">
+              <div className="clean-row-meta">
+                <span className="row-index">05</span>
+                <div>
+                  <p className="clean-row-sub">Gençlerin güncel sorunlara yönelik çözüm önerileri geliştirmelerine imkân sağlamayı,</p>
+                </div>
+              </div>
+            </div>
+            <div className="clean-row">
+              <div className="clean-row-meta">
+                <span className="row-index">06</span>
+                <div>
+                  <p className="clean-row-sub">Akademik bilgi ile gençlerin düşünsel üretimini bir araya getirmeyi amaçlıyoruz.</p>
                 </div>
               </div>
             </div>
           </div>
+
+          <section className="section-block">
+            <p>
+              ELİS Ulusal Forum, gençlerin yalnızca dünyayı takip ettiği değil, dünyayı anlamlandırdığı, sorguladığı ve geleceğe dair fikirler geliştirdiği bir platform olmayı hedefler.
+            </p>
+          </section>
 
           <section className="section-block" style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
             <Link href="/hakkimizda/biz-kimiz" className="btn btn-secondary">← Biz Kimiz?</Link>
