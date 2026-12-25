@@ -12,6 +12,7 @@ import {
   applicationDepartments,
   type ApplicationDepartmentId,
 } from "@/lib/content-types";
+import { OFFICIAL_EMAILS } from "@/lib/official-emails";
 import "@/app/applications.css";
 
 export function BasvuruIndexPage() {
@@ -105,6 +106,12 @@ export function BasvuruEkipPage() {
                   <span>Şartlar</span>
                   <strong>Tüm zorunlu (*) alanlar eksiksiz doldurulmalıdır.</strong>
                 </div>
+                <div className="apply-meta-row">
+                  <span>İnsan Kaynakları</span>
+                  <a href={`mailto:${OFFICIAL_EMAILS.hr.address}`} style={{ color: "var(--ink)", textDecoration: "underline", textUnderlineOffset: 3, wordBreak: "break-word" }}>
+                    {OFFICIAL_EMAILS.hr.address}
+                  </a>
+                </div>
               </div>
               <p className="application-private-note">
                 <Link href="/basvuru">← Başvurulara Dön</Link>
@@ -152,6 +159,18 @@ export function BasvuruDelegePage() {
                 <div className="apply-meta-row">
                   <span>Motivasyon</span>
                   <strong>En az 100 kelime</strong>
+                </div>
+                <div className="apply-meta-row">
+                  <span>Etkinlik Yönetimi</span>
+                  <a href={`mailto:${OFFICIAL_EMAILS.event.address}`} style={{ color: "var(--ink)", textDecoration: "underline", textUnderlineOffset: 3, wordBreak: "break-word" }}>
+                    {OFFICIAL_EMAILS.event.address}
+                  </a>
+                </div>
+                <div className="apply-meta-row">
+                  <span>Ödeme / Finans</span>
+                  <a href={`mailto:${OFFICIAL_EMAILS.finance.address}`} style={{ color: "var(--ink)", textDecoration: "underline", textUnderlineOffset: 3, wordBreak: "break-word" }}>
+                    {OFFICIAL_EMAILS.finance.address}
+                  </a>
                 </div>
               </div>
               <p className="application-private-note">
@@ -207,6 +226,18 @@ export function BasvuruDelegasyonPage() {
                   <span>Motivasyon</span>
                   <strong>En az 50 kelime</strong>
                 </div>
+                <div className="apply-meta-row">
+                  <span>Etkinlik Yönetimi</span>
+                  <a href={`mailto:${OFFICIAL_EMAILS.event.address}`} style={{ color: "var(--ink)", textDecoration: "underline", textUnderlineOffset: 3, wordBreak: "break-word" }}>
+                    {OFFICIAL_EMAILS.event.address}
+                  </a>
+                </div>
+                <div className="apply-meta-row">
+                  <span>Ödeme / Finans</span>
+                  <a href={`mailto:${OFFICIAL_EMAILS.finance.address}`} style={{ color: "var(--ink)", textDecoration: "underline", textUnderlineOffset: 3, wordBreak: "break-word" }}>
+                    {OFFICIAL_EMAILS.finance.address}
+                  </a>
+                </div>
               </div>
               <p className="application-private-note">
                 <Link href="/basvuru">← Başvurulara Dön</Link>
@@ -259,6 +290,12 @@ export function BasvuruDepartmentPage({
                 <div className="apply-meta-row">
                   <span>Motivasyon</span>
                   <strong>En az 50 kelime</strong>
+                </div>
+                <div className="apply-meta-row">
+                  <span>İnsan Kaynakları</span>
+                  <a href={`mailto:${OFFICIAL_EMAILS.hr.address}`} style={{ color: "var(--ink)", textDecoration: "underline", textUnderlineOffset: 3, wordBreak: "break-word" }}>
+                    {OFFICIAL_EMAILS.hr.address}
+                  </a>
                 </div>
               </div>
               <p className="application-private-note">

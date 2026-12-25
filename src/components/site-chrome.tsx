@@ -312,7 +312,7 @@ export function SiteHeader() {
 export function SiteFooter() {
   const { site } = usePublicSiteData();
   const instagramUrl = site.settings.instagramUrl || "https://www.instagram.com/eliscalistay/";
-  const contactEmail = site.settings.contactEmail;
+  const contactEmail = "elisulusalforumgeneliletişim@gmail.com";
 
   return (
     <footer className="site-footer">
@@ -332,11 +332,9 @@ export function SiteFooter() {
               {icons.instagram}
               <span>@eliscalistay</span>
             </a>
-            {contactEmail && (
-              <a href={`mailto:${contactEmail}`} className="footer-social-link">
-                <span>{contactEmail}</span>
-              </a>
-            )}
+            <a href={`mailto:${contactEmail}`} className="footer-social-link">
+              <span>{contactEmail}</span>
+            </a>
           </div>
         </div>
 
