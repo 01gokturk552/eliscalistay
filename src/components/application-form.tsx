@@ -92,6 +92,20 @@ export function DepartmentPicker() {
   );
 }
 
+export function ApplicationCheckingCard() {
+  return (
+    <section
+      className="application-closed-card"
+      role="status"
+      aria-live="polite"
+      aria-busy="true"
+    >
+      <span className="application-closed-badge">Kontrol Ediliyor</span>
+      <p>Başvuru durumu kontrol ediliyor…</p>
+    </section>
+  );
+}
+
 export function ApplicationClosedCard({ eventName }: { eventName?: string }) {
   return (
     <section className="application-closed-card" role="status" aria-live="polite">

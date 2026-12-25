@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import {
+  ApplicationCheckingCard,
   ApplicationClosedCard,
   ApplicationForm,
   DepartmentPicker,
@@ -21,10 +22,10 @@ import {
 import "@/app/applications.css";
 
 export function BasvuruIndexPage() {
-  const { site } = usePublicSiteData();
-  const teamOpen = isApplicationTypeOpen(site.settings, "team");
-  const delegateOpen = isApplicationTypeOpen(site.settings, "delegate");
-  const delegationOpen = isApplicationTypeOpen(site.settings, "delegation");
+  const { site, siteLoading } = usePublicSiteData();
+  const teamOpen = !siteLoading && isApplicationTypeOpen(site.settings, "team");
+  const delegateOpen = !siteLoading && isApplicationTypeOpen(site.settings, "delegate");
+  const delegationOpen = !siteLoading && isApplicationTypeOpen(site.settings, "delegation");
 
   const statusBadgeStyle = (open: boolean) => ({
     display: "inline-flex",
@@ -38,6 +39,8 @@ export function BasvuruIndexPage() {
     background: open ? "#0a0a0a" : "#ffffff",
     color: open ? "#ffffff" : "#525252",
   });
+
+  const badgeLabel = (open: boolean) => (siteLoading ? "Kontrol Ediliyor" : open ? "Açık" : "Kapalı");
 
   return (
     <>
@@ -59,7 +62,7 @@ export function BasvuruIndexPage() {
             <Link className="application-type-card" href="/basvuru/ekip">
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
                 <span className="application-number">01 · Ekip</span>
-                <span style={statusBadgeStyle(teamOpen)}>{teamOpen ? "Açık" : "Kapalı"}</span>
+                <span style={statusBadgeStyle(teamOpen)}>{badgeLabel(teamOpen)}</span>
               </div>
               <h3>Ekip Başvurusu</h3>
               <p>
@@ -70,7 +73,7 @@ export function BasvuruIndexPage() {
             <Link className="application-type-card" href="/basvuru/delege">
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
                 <span className="application-number">02 · Delege</span>
-                <span style={statusBadgeStyle(delegateOpen)}>{delegateOpen ? "Açık" : "Kapalı"}</span>
+                <span style={statusBadgeStyle(delegateOpen)}>{badgeLabel(delegateOpen)}</span>
               </div>
               <h3>Delege Başvurusu</h3>
               <p>
@@ -81,7 +84,7 @@ export function BasvuruIndexPage() {
             <Link className="application-type-card" href="/basvuru/delegasyon">
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
                 <span className="application-number">03 · Kurum</span>
-                <span style={statusBadgeStyle(delegationOpen)}>{delegationOpen ? "Açık" : "Kapalı"}</span>
+                <span style={statusBadgeStyle(delegationOpen)}>{badgeLabel(delegationOpen)}</span>
               </div>
               <h3>Delegasyon Başvurusu</h3>
               <p>
@@ -103,7 +106,7 @@ export function BasvuruIndexPage() {
 }
 
 export function BasvuruEkipPage() {
-  const { site } = usePublicSiteData();
+  const { site, siteLoading } = usePublicSiteData();
   const teamOpen = isApplicationTypeOpen(site.settings, "team");
 
   return (
@@ -121,7 +124,9 @@ export function BasvuruEkipPage() {
               Sana en uygun departmanı seç. Her ekip için ayrı sorularla kendi sayfasından başvurunu tamamla.
             </p>
           </div>
-          {!teamOpen ? (
+          {siteLoading ? (
+            <ApplicationCheckingCard />
+          ) : !teamOpen ? (
             <ApplicationClosedCard />
           ) : (
             <div className="application-layout">
@@ -162,7 +167,7 @@ export function BasvuruEkipPage() {
 }
 
 export function BasvuruDelegePage() {
-  const { site, siteError } = usePublicSiteData();
+  const { site, siteError, siteLoading } = usePublicSiteData();
   const departmentInfo = applicationDepartments.DELEGE;
   const delegateOpen = isApplicationTypeOpen(site.settings, "delegate");
 
@@ -179,7 +184,9 @@ export function BasvuruDelegePage() {
             <h2 id="apply-title">{departmentInfo.name}</h2>
             <p className="page-heading-copy">{departmentInfo.description}</p>
           </div>
-          {!delegateOpen ? (
+          {siteLoading ? (
+            <ApplicationCheckingCard />
+          ) : !delegateOpen ? (
             <ApplicationClosedCard />
           ) : (
             <div className="application-layout">
@@ -231,7 +238,7 @@ export function BasvuruDelegePage() {
 }
 
 export function BasvuruDelegasyonPage() {
-  const { site, siteError } = usePublicSiteData();
+  const { site, siteError, siteLoading } = usePublicSiteData();
   const departmentInfo = applicationDepartments.DELEGASYON;
   const delegationOpen = isApplicationTypeOpen(site.settings, "delegation");
 
@@ -250,7 +257,9 @@ export function BasvuruDelegasyonPage() {
               {departmentInfo.description} Ödeme onayından sonra listedeki her kişi için ayrı QR kodu oluşturulur.
             </p>
           </div>
-          {!delegationOpen ? (
+          {siteLoading ? (
+            <ApplicationCheckingCard />
+          ) : !delegationOpen ? (
             <ApplicationClosedCard />
           ) : (
             <div className="application-layout">
@@ -306,7 +315,7 @@ export function BasvuruDepartmentPage({
 }: {
   department: ApplicationDepartmentId;
 }) {
-  const { site, siteError } = usePublicSiteData();
+  const { site, siteError, siteLoading } = usePublicSiteData();
   const departmentInfo = applicationDepartments[department];
   const isTypeOpen = isApplicationTypeOpen(
     site.settings,
@@ -326,7 +335,9 @@ export function BasvuruDepartmentPage({
             <h2 id="apply-title">{departmentInfo.name}</h2>
             <p className="page-heading-copy">{departmentInfo.description}</p>
           </div>
-          {!isTypeOpen ? (
+          {siteLoading ? (
+            <ApplicationCheckingCard />
+          ) : !isTypeOpen ? (
             <ApplicationClosedCard />
           ) : (
             <div className="application-layout">
