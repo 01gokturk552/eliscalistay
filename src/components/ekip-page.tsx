@@ -67,6 +67,12 @@ export default function EkipPage() {
   // Any remaining team members not placed in Tier 1 or Tier 2
   const otherMembers = site.team.filter((p) => !usedIds.has(p.id));
 
+  // Separate Akademi Presidents (placed directly above Akademik Kadro)
+  // from other department/team leaders (placed under Ekip Başkanlarımız)
+  const akademiMatcher = /akademi|akademik/i;
+  const akademiPresidents = otherMembers.filter((p) => akademiMatcher.test(p.title));
+  const departmentLeaders = otherMembers.filter((p) => !akademiMatcher.test(p.title));
+
   // Bottom Tier: Commissions & their 1–3 presidents
   const commissionsWithData = site.commissions.map((commission) => ({
     ...commission,
@@ -144,13 +150,13 @@ export default function EkipPage() {
               </div>
             </div>
 
-            {otherMembers.length > 0 && (
+            {departmentLeaders.length > 0 && (
               <>
                 <div className="org-stem" aria-hidden="true" />
                 <div className="org-tier-bar-wrap">
                   <div className="org-horizontal-bar org-bar-leaders" aria-hidden="true" />
                   <div className="org-leaders-grid">
-                    {otherMembers.map((person) => (
+                    {departmentLeaders.map((person) => (
                       <div key={person.id} className="org-leader-col">
                         <div className="org-branch-stem" aria-hidden="true" />
                         <OrgPersonBox
@@ -167,15 +173,57 @@ export default function EkipPage() {
 
             <div className="org-stem org-stem-lg" aria-hidden="true" />
 
-            {/* ALT KADEME (AYRI KADEME): Akademik Kadro */}
-            <div className="org-tier org-tier-header org-tier-secondary">
-              <div className="org-section-banner org-section-banner-secondary">
-                <span>Komisyon Başkanları</span>
-                <h2>Akademik Kadro</h2>
+            {/* ALT KADEME: Akademi Başkanları → Akademik Kadro */}
+            <div className="org-akademi-group" aria-label="Akademi Başkanları ve Akademik Kadro">
+              <div className="org-tier org-tier-header org-tier-akademi">
+                <div className="org-section-banner org-section-banner-akademi">
+                  <span>Akademik Yönetim</span>
+                  <h2>Akademi Başkanları</h2>
+                </div>
               </div>
-            </div>
 
-            <div className="org-stem" aria-hidden="true" />
+              <div className="org-stem" aria-hidden="true" />
+
+              {akademiPresidents.length > 0 ? (
+                <div className="org-tier-bar-wrap">
+                  {akademiPresidents.length > 1 && (
+                    <div className="org-horizontal-bar org-bar-akademi" aria-hidden="true" />
+                  )}
+                  <div className={`org-akademi-leaders-grid count-${Math.min(akademiPresidents.length, 3)}`}>
+                    {akademiPresidents.map((person) => (
+                      <div key={person.id} className="org-leader-col">
+                        {akademiPresidents.length > 1 && (
+                          <div className="org-branch-stem" aria-hidden="true" />
+                        )}
+                        <OrgPersonBox
+                          label={person.title}
+                          person={person}
+                          variant="mid"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <div className="org-akademi-leaders-grid count-1">
+                  <div className="org-leader-col">
+                    <OrgPersonBox label="Akademi Başkanı" person={null} variant="mid" />
+                  </div>
+                </div>
+              )}
+
+              <div className="org-stem" aria-hidden="true" />
+
+              {/* Akademik Kadro (Akademi Başkanlarına doğrudan bağlı) */}
+              <div className="org-tier org-tier-header org-tier-secondary">
+                <div className="org-section-banner org-section-banner-secondary">
+                  <span>Komisyon Başkanları</span>
+                  <h2>Akademik Kadro</h2>
+                </div>
+              </div>
+
+              <div className="org-stem" aria-hidden="true" />
+            </div>
 
             <div className="org-tier-bar-wrap">
               <div className="org-horizontal-bar org-bar-commissions" aria-hidden="true" />
