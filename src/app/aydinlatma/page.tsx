@@ -47,50 +47,7 @@ export default function AydinlatmaPage() {
           </div>
 
           <div className="content-block">
-            <h2>01 – Veri Sorumlusu</h2>
-            <p>
-              6698 sayılı KVKK uyarınca kişisel verileriniz, aşağıda bilgileri
-              yer alan veri sorumlusu tarafından işlenmektedir. ELİS Ulusal
-              Forum&rsquo;un hukuki kimliğine (dernek, vakıf, eğitim kurumu veya
-              gerçek kişi organizatör) ilişkin bilgiler doğrulanarak
-              yayımlanmadan önce tamamlanmalıdır:
-            </p>
-            <p>
-              <strong>Veri Sorumlusu (Gerçek / Tüzel Kişi Adı):</strong>{" "}
-              [Doldurulacak: Resmi unvan veya sorumlu gerçek kişi adı]
-              <br />
-              <strong>Açık Adres:</strong> [Doldurulacak: Doğrulanmış yazışma
-              adresi]
-              <br />
-              <strong>MERSİS / Vergi / Dernek Kütük No (varsa):</strong>{" "}
-              [Doldurulacak: Varsa kayıt numarası]
-              <br />
-              <strong>İnternet Sitesi:</strong>{" "}
-              <a
-                href="https://eliscalistay.vercel.app"
-                target="_blank"
-                rel="noreferrer"
-              >
-                https://eliscalistay.vercel.app
-              </a>
-              <br />
-              <strong>Resmi Instagram:</strong>{" "}
-              <a
-                href="https://www.instagram.com/eliscalistay/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                @eliscalistay
-              </a>
-              <br />
-              <strong>KVKK ve İletişim E-postası:</strong>{" "}
-              [Doğrulanacak: Mevcut sitede yer alan iletişim adresi{" "}
-              <a href="mailto:eliscalistay@gmail.com">eliscalistay@gmail.com</a>]
-            </p>
-          </div>
-
-          <div className="content-block">
-            <h2>02 – İşlenen Kişisel Veriler</h2>
+            <h2>01 – İşlenen Kişisel Veriler</h2>
             <p>
               ELİS Ulusal Forum internet sitesi ve etkinlik süreçlerinde
               yalnızca başvuru, katılım veya etkileşim türünüze bağlı olarak
@@ -191,7 +148,7 @@ export default function AydinlatmaPage() {
           </div>
 
           <div className="content-block">
-            <h2>03 – Kişisel Verilerin İşlenme Amaçları</h2>
+            <h2>02 – Kişisel Verilerin İşlenme Amaçları</h2>
             <p>Toplanan kişisel verileriniz aşağıdaki amaçlarla işlenmektedir:</p>
             <ul>
               <li>Delege başvurularının alınması, incelenmesi ve değerlendirilmesi,</li>
@@ -230,7 +187,7 @@ export default function AydinlatmaPage() {
           </div>
 
           <div className="content-block">
-            <h2>04 – Kişisel Verilerin Aktarılması</h2>
+            <h2>03 – Kişisel Verilerin Aktarılması</h2>
             <p>
               Kişisel verileriniz, yalnızca yukarıda belirtilen amaçların
               gerçekleştirilmesi için gerekli olan asgari kapsamda, erişim
@@ -272,7 +229,7 @@ export default function AydinlatmaPage() {
           </div>
 
           <div className="content-block">
-            <h2>05 – Kişisel Verilerin Toplanma Yöntemi ve Hukuki Sebepleri</h2>
+            <h2>04 – Kişisel Verilerin Toplanma Yöntemi ve Hukuki Sebepleri</h2>
             <p>
               Kişisel verileriniz; internet sitemizdeki çevrim içi delege,
               delegasyon ve ekip başvuru formları, geri bildirim formu,{" "}
@@ -339,7 +296,7 @@ export default function AydinlatmaPage() {
           </div>
 
           <div className="content-block">
-            <h2>06 – Kişisel Verilerin Saklanması ve İmhası</h2>
+            <h2>05 – Kişisel Verilerin Saklanması ve İmhası</h2>
             <p>
               Kişisel verileriniz, ilgili mevzuatta öngörülen veya işleme
               amacının gerektirdiği makul süre boyunca muhafaza edilir. Saklama
@@ -385,7 +342,7 @@ export default function AydinlatmaPage() {
           </div>
 
           <div className="content-block">
-            <h2>07 – İlgili Kişinin Hakları</h2>
+            <h2>06 – İlgili Kişinin Hakları</h2>
             <p>
               6698 sayılı KVKK&rsquo;nın 11. maddesi uyarınca kişisel verisi
               işlenen ilgili kişi olarak aşağıdaki haklara sahipsiniz:
@@ -428,26 +385,42 @@ export default function AydinlatmaPage() {
           </div>
 
           <div className="content-block">
-            <h2>08 – Başvuru ve İletişim</h2>
+            <h2>07 – İletişim ve KVKK Başvuruları</h2>
             <p>
               KVKK&rsquo;nın 11. maddesi kapsamındaki taleplerinizi,{" "}
               <em>
                 Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ
               </em>{" "}
               uyarınca kimliğinizi doğrulayıcı bilgiler ve açık talebinizle
-              birlikte aşağıdaki doğrulanmış kanallar üzerinden iletebilirsiniz.
+              birlikte aşağıdaki iletişim kanalları üzerinden iletebilirsiniz.
               Başvurular, talebin niteliğine göre en kısa sürede ve en geç{" "}
               <strong>30 gün</strong> içinde sonuçlandırılır.
             </p>
             <p>
+              <strong>Veri Sorumlusu (Doğrulanmış Hukuki Kimlik):</strong>{" "}
+              [Doldurulacak: Resmi tüzel kişi unvanı veya sorumlu gerçek kişi
+              adı — doğrulanmadan yayımlanmamalıdır]
+              <br />
               <strong>KVKK Başvuru E-posta Adresi:</strong> [Doğrulanacak:{" "}
               <a href="mailto:eliscalistay@gmail.com">eliscalistay@gmail.com</a>]
               <br />
-              <strong>Yazılı Başvuru Adresi:</strong> [Doldurulacak: Doğrulanmış
-              fiziki yazışma adresi]
+              <strong>İnternet Sitesi:</strong>{" "}
+              <a
+                href="https://eliscalistay.vercel.app"
+                target="_blank"
+                rel="noreferrer"
+              >
+                https://eliscalistay.vercel.app
+              </a>
               <br />
-              <strong>KEP Adresi (varsa):</strong> [Doldurulacak: Varsa kayıtlı
-              elektronik posta adresi]
+              <strong>Resmi Instagram:</strong>{" "}
+              <a
+                href="https://www.instagram.com/eliscalistay/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                @eliscalistay
+              </a>
               <br />
               <strong>İletişim Sayfası:</strong>{" "}
               <Link href="/iletisim">/iletisim</Link>
