@@ -4,7 +4,13 @@ import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { usePublicSiteData } from "@/components/use-public-site";
 import ContactForm from "@/components/contact-form";
-import { OFFICIAL_EMAILS, OFFICIAL_EMAIL_LIST } from "@/lib/official-emails";
+import { OFFICIAL_EMAIL_LIST } from "@/lib/official-emails";
+
+const unitShortDescriptions: Record<string, string> = {
+  "Etkinlik Yönetimi": "Etkinlik, program, delege, delegasyon ve organizasyonla ilgili sorular.",
+  "İnsan Kaynakları": "Ekip başvuruları, kabul ve ret bildirimleri, mülakatlar ve ekip süreçleri.",
+  "Finans Ekibi": "Sponsorluk, iş birlikleri, ödeme ve finansal konular.",
+};
 
 export default function IletisimPage() {
   const { site } = usePublicSiteData();
@@ -41,65 +47,48 @@ export default function IletisimPage() {
                 </div>
               </div>
 
-              <div className="leader-box" style={{ marginTop: 20 }}>
-                <span className="eyebrow" style={{ marginBottom: 8 }}>Resmî İletişim Birimleri</span>
-                <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-                  {OFFICIAL_EMAIL_LIST.map((item) => (
-                    <div
-                      key={item.address}
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "1fr",
+                  gap: 12,
+                  marginTop: 20,
+                }}
+                aria-label="Resmî kurumsal iletişim birimleri"
+              >
+                {OFFICIAL_EMAIL_LIST.map((item) => (
+                  <article
+                    key={item.address}
+                    className="leader-box"
+                    style={{
+                      marginTop: 0,
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: 8,
+                    }}
+                  >
+                    <span className="eyebrow" style={{ marginBottom: 0 }}>
+                      {item.unit.toLocaleUpperCase("tr-TR")}
+                    </span>
+                    <p style={{ margin: 0, fontSize: 13 }}>
+                      {unitShortDescriptions[item.unit] ?? item.description}
+                    </p>
+                    <a
+                      href={`mailto:${item.address}`}
+                      className="btn btn-secondary btn-sm"
                       style={{
-                        paddingTop: 12,
-                        borderTop: "1px solid var(--border)",
-                        display: "flex",
-                        flexDirection: "column",
-                        gap: 4,
+                        alignSelf: "flex-start",
+                        wordBreak: "break-word",
+                        textAlign: "left",
                       }}
                     >
-                      <h3 style={{ margin: 0, fontSize: 15 }}>{item.unit}</h3>
-                      <p style={{ margin: 0, fontSize: 12.5 }}>{item.description}</p>
-                      <a
-                        href={`mailto:${item.address}`}
-                        style={{
-                          fontSize: 13,
-                          fontWeight: 600,
-                          color: "var(--ink)",
-                          textDecoration: "underline",
-                          textUnderlineOffset: 3,
-                          wordBreak: "break-word",
-                        }}
-                      >
-                        {item.address}
-                      </a>
-                    </div>
-                  ))}
-                </div>
+                      {item.address}
+                    </a>
+                  </article>
+                ))}
               </div>
 
-              <div className="leader-box" style={{ marginTop: 20 }}>
-                <span className="eyebrow" style={{ marginBottom: 4 }}>Organizasyon Başkanı / Genel Koordinatör</span>
-                <h3>Yiğit Efe SEVİR</h3>
-                <p>
-                  Genel etkinlik soruları için Etkinlik Yönetimi, sponsorluk ve ödeme süreçleri için Finans Ekibi e-posta adresleri üzerinden ulaşabilirsiniz.
-                </p>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-                  <a href={`mailto:${OFFICIAL_EMAILS.event.address}`} className="btn btn-primary btn-sm">
-                    Etkinlik Yönetimine Yaz
-                  </a>
-                  <a href={`mailto:${OFFICIAL_EMAILS.finance.address}`} className="btn btn-secondary btn-sm">
-                    Finans Ekibine Yaz
-                  </a>
-                  <a
-                    href={site.settings.instagramUrl || "https://www.instagram.com/eliscalistay/"}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="btn btn-secondary btn-sm"
-                  >
-                    Instagram ↗
-                  </a>
-                </div>
-              </div>
-
-              <div style={{ marginTop: 28, display: "flex", flexWrap: "wrap", gap: 10 }}>
+              <div style={{ marginTop: 24, display: "flex", flexWrap: "wrap", gap: 10 }}>
                 <Link href="/basvuru/delege" className="btn btn-secondary btn-sm">Delege Başvurusu</Link>
                 <Link href="/basvuru/ekip" className="btn btn-secondary btn-sm">Ekip Başvurusu</Link>
                 <Link href="/sss" className="btn btn-ghost btn-sm">Sıkça Sorulan Sorular →</Link>
