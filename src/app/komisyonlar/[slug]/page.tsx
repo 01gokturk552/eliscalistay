@@ -101,7 +101,7 @@ export default async function CommissionPage({
               <p>{commission.description}</p>
             </div>
             <span className="commission-detail-roman" aria-hidden="true">
-              {cover.roman}
+              {commission.sortOrder > 0 ? commission.sortOrder : ""}
             </span>
           </div>
 

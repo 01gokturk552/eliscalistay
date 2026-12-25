@@ -65,6 +65,11 @@ export default async function KomisyonlarPage() {
           <div className="commission-cover-grid">
             {commissions.map((commission, index) => {
               const cover = getCommissionCover(commission.slug);
+              const numberLabel = `${index + 1}. Komisyon`;
+              const isCenteredLast =
+                commissions.length > 1 &&
+                commissions.length % 3 === 1 &&
+                index === commissions.length - 1;
               const presidents = parseCommissionPresidents(
                 commission.presidents,
                 commission.presidentName,
@@ -73,7 +78,7 @@ export default async function KomisyonlarPage() {
                 <Link
                   key={commission.slug}
                   href={`/komisyonlar/${commission.slug}`}
-                  className="commission-cover"
+                  className={`commission-cover${isCenteredLast ? " commission-cover-centered" : ""}`}
                 >
                   <div
                     className="commission-cover-art"
@@ -86,12 +91,12 @@ export default async function KomisyonlarPage() {
                       className="commission-cover-bar"
                       style={{ backgroundColor: cover.accent }}
                     />
-                    <span className="commission-cover-roman">{cover.roman}</span>
+                    <span className="commission-cover-roman">{index + 1}</span>
                     <span className="commission-cover-kicker">{cover.kicker}</span>
                   </div>
                   <div className="commission-cover-body">
                     <div className="commission-cover-meta">
-                      <span className="row-index">{String(index + 1).padStart(2, "0")}</span>
+                      <span className="row-index">{numberLabel}</span>
                       {commission.topics?.length ? (
                         <span className="commission-cover-count">
                           {commission.topics.length} başlık

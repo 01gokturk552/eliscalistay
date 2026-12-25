@@ -499,16 +499,23 @@ main:not(.admin-main):not(.admin-signin-page):not(.admin-access-page) {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1px;
-  background: var(--mono-line);
-  border: 1px solid var(--mono-line);
+  background: transparent;
+  border: none;
 }
 
 .commission-cover {
   display: flex;
   flex-direction: column;
   background: var(--mono-white);
+  outline: 1px solid var(--mono-line);
   transition: background 200ms ease;
   overflow: hidden;
+}
+
+@media (min-width: 961px) {
+  .commission-cover-centered {
+    grid-column: 2;
+  }
 }
 
 .commission-cover:hover {
