@@ -6,6 +6,7 @@ import "./globals.css";
 import "./site.css";
 import "./polish.css";
 import "./org-chart.css";
+import "./announcements.css";
 
 export const metadata: Metadata = {
   title: { default: "ELİS ULUSAL FORUM 2027 | Europe", template: "%s | ELİS ULUSAL FORUM" },

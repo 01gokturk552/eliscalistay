@@ -105,6 +105,17 @@ const icons = {
 const primaryNav: NavItem[] = [
   { href: "/", label: "Ana Sayfa", shortLabel: "Ana", icon: icons.home },
   { href: "/hakkimizda", label: "Hakkımızda", shortLabel: "Hakkında", icon: icons.about },
+  {
+    href: "/duyurular",
+    label: "Duyurular",
+    shortLabel: "Duyuru",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+        <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+      </svg>
+    ),
+  },
   { href: "/program", label: "Program", shortLabel: "Program", icon: icons.program },
   { href: "/komisyonlar", label: "Komisyonlar", shortLabel: "Komite", icon: icons.commissions },
   { href: "/ekip", label: "Ekibimiz", shortLabel: "Ekip", icon: icons.team },

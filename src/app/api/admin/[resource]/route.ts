@@ -1,4 +1,5 @@
 import { metric, waitUntil } from "@vercel/functions";
+import { parseAnnouncementCategories } from "@/lib/announcements";
 import {
   getPanelAccess,
   hasDepartmentAccess,
@@ -182,13 +183,17 @@ export async function GET(request: Request, context: RouteContext) {
     }
 
     if (resource === "announcements") {
-      const rows = await sql`SELECT id, title, body, published, author_label, created_at FROM announcements ORDER BY created_at DESC`;
+      await sql`ALTER TABLE announcements ADD COLUMN IF NOT EXISTS summary text NOT NULL DEFAULT '', ADD COLUMN IF NOT EXISTS categories jsonb NOT NULL DEFAULT '["genel"]'::jsonb, ADD COLUMN IF NOT EXISTS published_at timestamptz NOT NULL DEFAULT now()`.catch(() => {});
+      const rows = await sql`SELECT id, title, summary, body, categories, published, published_at, author_label, created_at FROM announcements ORDER BY COALESCE(published_at, created_at) DESC, created_at DESC`;
       return Response.json(
         rows.map((row) => ({
           id: String(row.id),
           title: String(row.title),
+          summary: String(row.summary ?? ""),
           body: String(row.body),
+          categories: parseAnnouncementCategories(row.categories),
           published: Boolean(row.published),
+          publishedAt: isoDate(row.published_at ?? row.created_at),
           authorLabel: row.author_label ? String(row.author_label) : "",
           createdAt: isoDate(row.created_at),
         })),
@@ -413,11 +418,17 @@ export async function POST(request: Request, context: RouteContext) {
     }
 
     if (resource === "announcements") {
+      await sql`ALTER TABLE announcements ADD COLUMN IF NOT EXISTS summary text NOT NULL DEFAULT '', ADD COLUMN IF NOT EXISTS categories jsonb NOT NULL DEFAULT '["genel"]'::jsonb, ADD COLUMN IF NOT EXISTS published_at timestamptz NOT NULL DEFAULT now()`.catch(() => {});
       const parsed = announcementInputSchema.safeParse(body);
       if (!parsed.success) return jsonError("Duyuru bilgileri geçersiz.", 400);
-      const { title, body: text, published } = parsed.data;
+      const { title, summary = "", body: text, categories, publishedAt, published } = parsed.data;
+      const safeCategories = parseAnnouncementCategories(categories);
+      const resolvedPublishedAt =
+        publishedAt && !Number.isNaN(new Date(publishedAt).getTime())
+          ? new Date(publishedAt).toISOString()
+          : new Date().toISOString();
       const authorLabel = announcementAuthorLabel(access);
-      const rows = await sql`INSERT INTO announcements (title, body, published, author_label) VALUES (${title}, ${text}, ${published}, ${authorLabel}) RETURNING id`;
+      const rows = await sql`INSERT INTO announcements (title, summary, body, categories, published, published_at, author_label) VALUES (${title}, ${summary}, ${text}, ${JSON.stringify(safeCategories)}::jsonb, ${published}, ${resolvedPublishedAt}::timestamptz, ${authorLabel}) RETURNING id`;
       await logActivity({
         action: published ? "Duyuru yayınlandı" : "Duyuru taslağı",
         description: title,

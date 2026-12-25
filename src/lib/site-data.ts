@@ -5,6 +5,7 @@ import {
   applicationDepartments,
 } from "@/lib/content-types";
 import { parseCommissionPresidents } from "@/lib/commission-presidents";
+import { parseAnnouncementCategories } from "@/lib/announcements";
 import { defaultSiteSettings, initialPublicSiteData, type PublicSiteData, type SiteSettings } from "@/lib/content-types";
 
 const isHttpsUrl = (value: string) => {
@@ -57,7 +58,10 @@ export const settingsInputSchema = z.object({
 
 export const announcementInputSchema = z.object({
   title: z.string().trim().min(3).max(140),
-  body: z.string().trim().min(3).max(3000),
+  summary: z.string().trim().max(400).optional().default(""),
+  body: z.string().trim().min(3).max(4000),
+  categories: z.array(z.string().trim().min(2).max(40)).min(1).max(20).optional().default(["genel"]),
+  publishedAt: z.string().trim().max(60).optional().default(""),
   published: z.boolean(),
 });
 
@@ -266,17 +270,24 @@ export async function getPublicSiteData(): Promise<PublicSiteData> {
       };
     }
     await sql`ALTER TABLE commissions ADD COLUMN IF NOT EXISTS presidents JSONB NOT NULL DEFAULT '[]'::jsonb`.catch(() => {});
+    await sql`ALTER TABLE announcements ADD COLUMN IF NOT EXISTS summary text NOT NULL DEFAULT '', ADD COLUMN IF NOT EXISTS categories jsonb NOT NULL DEFAULT '["genel"]'::jsonb, ADD COLUMN IF NOT EXISTS published_at timestamptz NOT NULL DEFAULT now()`.catch(() => {});
     await sql`UPDATE people SET title = REPLACE(title, 'IT (Bilgi Teknolojileri)', 'IT') WHERE title LIKE '%IT (Bilgi Teknolojileri)%'`.catch(() => {});
     const [announcementRows, teamRows, speakerRows, sponsorRows, commissionRows] = await Promise.all([
-      sql`SELECT id, title, body, author_label, created_at FROM announcements WHERE published = true ORDER BY created_at DESC LIMIT 6`,
+      sql`SELECT id, title, summary, body, categories, published_at, author_label, created_at FROM announcements WHERE published = true ORDER BY COALESCE(published_at, created_at) DESC, created_at DESC LIMIT 50`,
       sql`SELECT id, name, title, image_url, bio FROM people WHERE section = 'team' AND visible = true ORDER BY sort_order, created_at`,
       sql`SELECT id, name, title, image_url, bio FROM people WHERE section = 'speaker' AND visible = true ORDER BY sort_order, created_at`,
       sql`SELECT id, name, logo_url, website_url FROM sponsors WHERE visible = true ORDER BY sort_order, created_at`,
       sql`SELECT id, slug, name, description, president_name, presidents, topics, sort_order, visible, created_at, updated_at FROM commissions WHERE visible = true ORDER BY sort_order, created_at`,
     ]);
     announcements = announcementRows.map((item) => ({
-      id: String(item.id), title: String(item.title), body: String(item.body),
-      authorLabel: String(item.author_label ?? ""), createdAt: toIsoDate(item.created_at),
+      id: String(item.id),
+      title: String(item.title),
+      summary: String(item.summary ?? ""),
+      body: String(item.body),
+      categories: parseAnnouncementCategories(item.categories),
+      publishedAt: toIsoDate(item.published_at ?? item.created_at),
+      authorLabel: String(item.author_label ?? ""),
+      createdAt: toIsoDate(item.created_at),
     }));
     const mapPeople = (rows: typeof teamRows) => rows.map((item) => ({
       id: String(item.id), name: String(item.name),

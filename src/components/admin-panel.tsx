@@ -24,13 +24,17 @@ import {
 import { toIstanbulDateTimeInput } from "@/lib/istanbul-time";
 import { gossipCategoryLabels, type GossipCategory } from "@/lib/gossip-moderation";
 import { CommissionPresidentsEditor, TeamLeadersEditor } from "@/components/org-chart-admin";
+import AnnouncementsAdmin from "@/components/announcements-admin";
 import { formatCommissionPresidentNames, parseCommissionPresidents, type CommissionPresident } from "@/lib/commission-presidents";
 
 type AnnouncementRecord = {
   id: string;
   title: string;
+  summary?: string;
   body: string;
+  categories?: string[];
   published: boolean;
+  publishedAt?: string;
   authorLabel: string;
   createdAt: string;
 };
@@ -122,6 +126,7 @@ type ApplicationData = { total: number; items: ApplicationRecord[] };
 type AdminTab =
   | "overview"
   | "applications"
+  | "announcements"
   | "feedback"
   | "gossip"
   | "commissions"
@@ -616,6 +621,7 @@ export default function AdminPanel({
   const tabs: { id: AdminTab; label: string; badge?: number; show: boolean }[] = [
     { id: "overview", label: "Genel Bakış", show: true },
     { id: "applications", label: "Başvurular", badge: applications.items.length, show: true },
+    { id: "announcements", label: "Duyuru Yönetimi", badge: announcements.length, show: canManageContent || canPostAnnouncements },
     { id: "feedback", label: "Feedback", badge: feedback.length, show: canManageContent },
     { id: "gossip", label: "AnaGossipKutusu", badge: pendingGossipCount || undefined, show: canManageContent },
     { id: "commissions", label: "Komisyonlar", show: canManageContent },
@@ -648,6 +654,7 @@ export default function AdminPanel({
   const tabTitles: Record<AdminTab, { title: string; desc: string }> = {
     overview: { title: "Genel Bakış", desc: "Organizasyon özeti ve son hareketler." },
     applications: { title: "Başvurular", desc: "Ekip, delege ve okul delegasyonu başvurularını yönetin." },
+    announcements: { title: "Duyuru Yönetimi", desc: "Çoklu kategori desteğiyle duyuru oluşturun, düzenleyin ve yayımlayın." },
     feedback: { title: "Feedback", desc: "Katılımcı puanlamaları, öneri ve şikâyetler." },
     gossip: { title: "AnaGossipKutusu", desc: "Anonim gönderileri onaylayın, reddedin veya silin." },
     commissions: { title: "Komisyonlar", desc: "Komisyon içeriklerini, 1–3 başkanı ve başlıkları düzenleyin." },
@@ -1211,6 +1218,10 @@ export default function AdminPanel({
         )}
 
         {/* TAB 5B: EKİP BAŞKANLARINI DÜZENLE */}
+        {activeTab === "announcements" && (canManageContent || canPostAnnouncements) && (
+          <AnnouncementsAdmin announcements={announcements} onReload={loadPanel} />
+        )}
+
         {activeTab === "leaders" && canManageContent && (
           <TeamLeadersEditor team={team} saving={saving} requestJson={requestJson} runAction={runAction} onError={setError} />
         )}
@@ -1320,56 +1331,7 @@ export default function AdminPanel({
             </div>
 
             {contentSubtab === "announcements" && (
-              <>
-                <div className="admin-panel-box">
-                  <h2>Yeni Duyuru</h2>
-                  <form onSubmit={saveAnnouncement} className="admin-form">
-                    <label>Başlık<input name="title" required /></label>
-                    <label>İçerik<textarea name="body" rows={3} required /></label>
-                    <label className="checkbox-row">
-                      <input name="published" type="checkbox" defaultChecked />
-                      Yayında
-                    </label>
-                    <div>
-                      <button type="submit" className="btn btn-primary btn-sm" disabled={saving}>
-                        Duyuru Oluştur
-                      </button>
-                    </div>
-                  </form>
-                </div>
-                <div className="admin-panel-box">
-                  <h2>Mevcut Duyurular</h2>
-                  <div className="admin-list">
-                    {announcements.map((item) => (
-                      <div key={item.id} className="admin-record">
-                        <div className="admin-record-header">
-                          <div>
-                            <p className="admin-record-title">{item.title}</p>
-                            <p className="admin-record-meta">{item.published ? "Yayında" : "Taslak"} · {formatDate(item.createdAt)}</p>
-                          </div>
-                          <div className="admin-record-actions">
-                            <button
-                              type="button"
-                              className="btn btn-secondary btn-sm"
-                              onClick={() => void updateAnnouncement(item, { published: !item.published })}
-                            >
-                              {item.published ? "Gizle" : "Yayınla"}
-                            </button>
-                            <button
-                              type="button"
-                              className="btn btn-danger btn-sm"
-                              onClick={() => void deleteRecord("announcements", item.id)}
-                            >
-                              Sil
-                            </button>
-                          </div>
-                        </div>
-                        <p style={{ fontSize: 13, margin: 0 }}>{item.body}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </>
+              <AnnouncementsAdmin announcements={announcements} onReload={loadPanel} />
             )}
 
             {contentSubtab === "sponsors" && canManageContent && (

@@ -1,4 +1,5 @@
 import { metric } from "@vercel/functions";
+import { parseAnnouncementCategories } from "@/lib/announcements";
 import {
   getPanelAccess,
   hasDepartmentAccess,
@@ -131,14 +132,24 @@ export async function PATCH(request: Request, context: RouteContext) {
       if (!access.canPostAnnouncements) {
         return jsonError("Bu işlem için yetkiniz yok.", 403);
       }
+      await sql`ALTER TABLE announcements ADD COLUMN IF NOT EXISTS summary text NOT NULL DEFAULT '', ADD COLUMN IF NOT EXISTS categories jsonb NOT NULL DEFAULT '["genel"]'::jsonb, ADD COLUMN IF NOT EXISTS published_at timestamptz NOT NULL DEFAULT now()`.catch(() => {});
       const parsed = announcementInputSchema.partial().safeParse(body);
       if (!parsed.success || Object.keys(parsed.data).length === 0) {
         return jsonError("Duyuru bilgileri geçersiz.", 400);
       }
       const title = parsed.data.title;
+      const summary = parsed.data.summary;
       const text = parsed.data.body;
+      const categories =
+        parsed.data.categories !== undefined
+          ? JSON.stringify(parseAnnouncementCategories(parsed.data.categories))
+          : null;
       const published = parsed.data.published;
-      const rows = await sql`UPDATE announcements SET title = COALESCE(${title ?? null}, title), body = COALESCE(${text ?? null}, body), published = COALESCE(${published ?? null}, published), updated_at = now() WHERE id = ${id} RETURNING id`;
+      const publishedAt =
+        parsed.data.publishedAt && !Number.isNaN(new Date(parsed.data.publishedAt).getTime())
+          ? new Date(parsed.data.publishedAt).toISOString()
+          : null;
+      const rows = await sql`UPDATE announcements SET title = COALESCE(${title ?? null}, title), summary = COALESCE(${summary ?? null}, summary), body = COALESCE(${text ?? null}, body), categories = COALESCE(${categories}::jsonb, categories), published = COALESCE(${published ?? null}, published), published_at = COALESCE(${publishedAt}::timestamptz, published_at), updated_at = now() WHERE id = ${id} RETURNING id`;
       if (!rows.length) return jsonError("Duyuru bulunamadı.", 404);
       await logActivity({
         action: "Duyuru güncellendi",

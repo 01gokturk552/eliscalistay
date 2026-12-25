@@ -21,7 +21,10 @@ export type SiteSettings = {
 export type Announcement = {
   id: string;
   title: string;
+  summary: string;
   body: string;
+  categories: string[];
+  publishedAt: string;
   authorLabel: string;
   createdAt: string;
 };
