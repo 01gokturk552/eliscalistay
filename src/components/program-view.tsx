@@ -24,8 +24,7 @@ const categoryLabels: Record<string, string> = {
 };
 
 export default function ProgramView({ schedule }: { schedule: ProgramEntry[] }) {
-  const hasDay3 = schedule.some((item) => item.day === 3);
-  const days = hasDay3 ? [1, 2, 3] : [1, 2];
+  const days = [1, 2, 3];
   const [activeDay, setActiveDay] = useState<number>(1);
   const entries = schedule.filter((item) => item.day === activeDay);
 
@@ -39,8 +38,9 @@ export default function ProgramView({ schedule }: { schedule: ProgramEntry[] }) 
               type="button"
               className={`tab-link ${activeDay === day ? "active" : ""}`}
               onClick={() => setActiveDay(day)}
+              aria-pressed={activeDay === day}
             >
-              Gün {day}
+              {day}. Gün
             </button>
           ))}
         </div>
@@ -67,7 +67,7 @@ export default function ProgramView({ schedule }: { schedule: ProgramEntry[] }) 
         </div>
       ) : (
         <div className="empty-state" style={{ marginTop: 24 }}>
-          <h3>Gün {activeDay} programı henüz açıklanmadı</h3>
+          <h3>{activeDay}. Gün programı henüz açıklanmadı</h3>
           <p>Oturum saatleri ve detaylar kesinleştikçe bu alanda yayımlanacaktır.</p>
         </div>
       )}
