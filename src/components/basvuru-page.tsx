@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import {
+  ApplicationClosedCard,
   ApplicationForm,
   DepartmentPicker,
   formatDeadline,
@@ -14,7 +15,7 @@ import {
 } from "@/lib/content-types";
 import { OFFICIAL_EMAILS } from "@/lib/official-emails";
 import {
-  APPLICATION_CLOSED_MESSAGE,
+  getApplicationControlKey,
   isApplicationTypeOpen,
 } from "@/lib/application-controls";
 import "@/app/applications.css";
@@ -120,51 +121,39 @@ export function BasvuruEkipPage() {
               Sana en uygun departmanı seç. Her ekip için ayrı sorularla kendi sayfasından başvurunu tamamla.
             </p>
           </div>
-          {!teamOpen && (
-            <div
-              role="status"
-              style={{
-                padding: "16px 18px",
-                border: "1px solid #0a0a0a",
-                background: "#f7f7f7",
-                color: "#0a0a0a",
-                fontSize: 14,
-                lineHeight: 1.6,
-                marginBottom: 24,
-              }}
-            >
-              {APPLICATION_CLOSED_MESSAGE}
+          {!teamOpen ? (
+            <ApplicationClosedCard />
+          ) : (
+            <div className="application-layout">
+              <div className="application-intro">
+                <span className="application-number">Bilgilendirme</span>
+                <h3>Departmanını Seç</h3>
+                <p>
+                  Formu yapay zekâ kullanmadan doldurmalısın; aksi hâlde başvurun geçersiz sayılır.
+                </p>
+                <div className="apply-meta-list">
+                  <div className="apply-meta-row">
+                    <span>Son Başvuru</span>
+                    <strong>{formatDeadline(site.settings.applicationDeadline)}</strong>
+                  </div>
+                  <div className="apply-meta-row">
+                    <span>Şartlar</span>
+                    <strong>Tüm zorunlu (*) alanlar eksiksiz doldurulmalıdır.</strong>
+                  </div>
+                  <div className="apply-meta-row">
+                    <span>İnsan Kaynakları</span>
+                    <a href={`mailto:${OFFICIAL_EMAILS.hr.address}`} style={{ color: "var(--ink)", textDecoration: "underline", textUnderlineOffset: 3, wordBreak: "break-word" }}>
+                      {OFFICIAL_EMAILS.hr.address}
+                    </a>
+                  </div>
+                </div>
+                <p className="application-private-note">
+                  <Link href="/basvuru">← Başvurulara Dön</Link>
+                </p>
+              </div>
+              <DepartmentPicker />
             </div>
           )}
-          <div className="application-layout">
-            <div className="application-intro">
-              <span className="application-number">Bilgilendirme</span>
-              <h3>Departmanını Seç</h3>
-              <p>
-                Formu yapay zekâ kullanmadan doldurmalısın; aksi hâlde başvurun geçersiz sayılır.
-              </p>
-              <div className="apply-meta-list">
-                <div className="apply-meta-row">
-                  <span>Son Başvuru</span>
-                  <strong>{formatDeadline(site.settings.applicationDeadline)}</strong>
-                </div>
-                <div className="apply-meta-row">
-                  <span>Şartlar</span>
-                  <strong>Tüm zorunlu (*) alanlar eksiksiz doldurulmalıdır.</strong>
-                </div>
-                <div className="apply-meta-row">
-                  <span>İnsan Kaynakları</span>
-                  <a href={`mailto:${OFFICIAL_EMAILS.hr.address}`} style={{ color: "var(--ink)", textDecoration: "underline", textUnderlineOffset: 3, wordBreak: "break-word" }}>
-                    {OFFICIAL_EMAILS.hr.address}
-                  </a>
-                </div>
-              </div>
-              <p className="application-private-note">
-                <Link href="/basvuru">← Başvurulara Dön</Link>
-              </p>
-            </div>
-            <DepartmentPicker />
-          </div>
         </div>
       </main>
       <SiteFooter />
@@ -175,6 +164,7 @@ export function BasvuruEkipPage() {
 export function BasvuruDelegePage() {
   const { site, siteError } = usePublicSiteData();
   const departmentInfo = applicationDepartments.DELEGE;
+  const delegateOpen = isApplicationTypeOpen(site.settings, "delegate");
 
   return (
     <>
@@ -189,46 +179,50 @@ export function BasvuruDelegePage() {
             <h2 id="apply-title">{departmentInfo.name}</h2>
             <p className="page-heading-copy">{departmentInfo.description}</p>
           </div>
-          <div className="application-layout">
-            <div className="application-intro">
-              <span className="application-number">Bireysel Katılım</span>
-              <h3>Delege Bilgileri</h3>
-              <div className="apply-meta-list">
-                <div className="apply-meta-row">
-                  <span>Katılım Ücreti</span>
-                  <strong>{site.settings.delegateFee} TL</strong>
+          {!delegateOpen ? (
+            <ApplicationClosedCard />
+          ) : (
+            <div className="application-layout">
+              <div className="application-intro">
+                <span className="application-number">Bireysel Katılım</span>
+                <h3>Delege Bilgileri</h3>
+                <div className="apply-meta-list">
+                  <div className="apply-meta-row">
+                    <span>Katılım Ücreti</span>
+                    <strong>{site.settings.delegateFee} TL</strong>
+                  </div>
+                  <div className="apply-meta-row">
+                    <span>Son Başvuru</span>
+                    <strong>{formatDeadline(site.settings.applicationDeadline)}</strong>
+                  </div>
+                  <div className="apply-meta-row">
+                    <span>Motivasyon</span>
+                    <strong>En az 100 kelime</strong>
+                  </div>
+                  <div className="apply-meta-row">
+                    <span>Etkinlik Yönetimi</span>
+                    <a href={`mailto:${OFFICIAL_EMAILS.event.address}`} style={{ color: "var(--ink)", textDecoration: "underline", textUnderlineOffset: 3, wordBreak: "break-word" }}>
+                      {OFFICIAL_EMAILS.event.address}
+                    </a>
+                  </div>
+                  <div className="apply-meta-row">
+                    <span>Ödeme / Finans</span>
+                    <a href={`mailto:${OFFICIAL_EMAILS.finance.address}`} style={{ color: "var(--ink)", textDecoration: "underline", textUnderlineOffset: 3, wordBreak: "break-word" }}>
+                      {OFFICIAL_EMAILS.finance.address}
+                    </a>
+                  </div>
                 </div>
-                <div className="apply-meta-row">
-                  <span>Son Başvuru</span>
-                  <strong>{formatDeadline(site.settings.applicationDeadline)}</strong>
-                </div>
-                <div className="apply-meta-row">
-                  <span>Motivasyon</span>
-                  <strong>En az 100 kelime</strong>
-                </div>
-                <div className="apply-meta-row">
-                  <span>Etkinlik Yönetimi</span>
-                  <a href={`mailto:${OFFICIAL_EMAILS.event.address}`} style={{ color: "var(--ink)", textDecoration: "underline", textUnderlineOffset: 3, wordBreak: "break-word" }}>
-                    {OFFICIAL_EMAILS.event.address}
-                  </a>
-                </div>
-                <div className="apply-meta-row">
-                  <span>Ödeme / Finans</span>
-                  <a href={`mailto:${OFFICIAL_EMAILS.finance.address}`} style={{ color: "var(--ink)", textDecoration: "underline", textUnderlineOffset: 3, wordBreak: "break-word" }}>
-                    {OFFICIAL_EMAILS.finance.address}
-                  </a>
-                </div>
+                <p className="application-private-note">
+                  <Link href="/basvuru">← Başvurulara Dön</Link>
+                </p>
               </div>
-              <p className="application-private-note">
-                <Link href="/basvuru">← Başvurulara Dön</Link>
-              </p>
+              <ApplicationForm
+                site={site}
+                siteError={siteError}
+                department="DELEGE"
+              />
             </div>
-            <ApplicationForm
-              site={site}
-              siteError={siteError}
-              department="DELEGE"
-            />
-          </div>
+          )}
         </div>
       </main>
       <SiteFooter />
@@ -239,6 +233,7 @@ export function BasvuruDelegePage() {
 export function BasvuruDelegasyonPage() {
   const { site, siteError } = usePublicSiteData();
   const departmentInfo = applicationDepartments.DELEGASYON;
+  const delegationOpen = isApplicationTypeOpen(site.settings, "delegation");
 
   return (
     <>
@@ -255,46 +250,50 @@ export function BasvuruDelegasyonPage() {
               {departmentInfo.description} Ödeme onayından sonra listedeki her kişi için ayrı QR kodu oluşturulur.
             </p>
           </div>
-          <div className="application-layout">
-            <div className="application-intro">
-              <span className="application-number">Okul / Kurum</span>
-              <h3>Toplu Başvuru</h3>
-              <div className="apply-meta-list">
-                <div className="apply-meta-row">
-                  <span>Toplam Ücret</span>
-                  <strong>{site.settings.delegationFee} TL</strong>
+          {!delegationOpen ? (
+            <ApplicationClosedCard />
+          ) : (
+            <div className="application-layout">
+              <div className="application-intro">
+                <span className="application-number">Okul / Kurum</span>
+                <h3>Toplu Başvuru</h3>
+                <div className="apply-meta-list">
+                  <div className="apply-meta-row">
+                    <span>Toplam Ücret</span>
+                    <strong>{site.settings.delegationFee} TL</strong>
+                  </div>
+                  <div className="apply-meta-row">
+                    <span>Katılımcı Sayısı</span>
+                    <strong>5 – 20 kişi arası</strong>
+                  </div>
+                  <div className="apply-meta-row">
+                    <span>Motivasyon</span>
+                    <strong>En az 50 kelime</strong>
+                  </div>
+                  <div className="apply-meta-row">
+                    <span>Etkinlik Yönetimi</span>
+                    <a href={`mailto:${OFFICIAL_EMAILS.event.address}`} style={{ color: "var(--ink)", textDecoration: "underline", textUnderlineOffset: 3, wordBreak: "break-word" }}>
+                      {OFFICIAL_EMAILS.event.address}
+                    </a>
+                  </div>
+                  <div className="apply-meta-row">
+                    <span>Ödeme / Finans</span>
+                    <a href={`mailto:${OFFICIAL_EMAILS.finance.address}`} style={{ color: "var(--ink)", textDecoration: "underline", textUnderlineOffset: 3, wordBreak: "break-word" }}>
+                      {OFFICIAL_EMAILS.finance.address}
+                    </a>
+                  </div>
                 </div>
-                <div className="apply-meta-row">
-                  <span>Katılımcı Sayısı</span>
-                  <strong>5 – 20 kişi arası</strong>
-                </div>
-                <div className="apply-meta-row">
-                  <span>Motivasyon</span>
-                  <strong>En az 50 kelime</strong>
-                </div>
-                <div className="apply-meta-row">
-                  <span>Etkinlik Yönetimi</span>
-                  <a href={`mailto:${OFFICIAL_EMAILS.event.address}`} style={{ color: "var(--ink)", textDecoration: "underline", textUnderlineOffset: 3, wordBreak: "break-word" }}>
-                    {OFFICIAL_EMAILS.event.address}
-                  </a>
-                </div>
-                <div className="apply-meta-row">
-                  <span>Ödeme / Finans</span>
-                  <a href={`mailto:${OFFICIAL_EMAILS.finance.address}`} style={{ color: "var(--ink)", textDecoration: "underline", textUnderlineOffset: 3, wordBreak: "break-word" }}>
-                    {OFFICIAL_EMAILS.finance.address}
-                  </a>
-                </div>
+                <p className="application-private-note">
+                  <Link href="/basvuru">← Başvurulara Dön</Link>
+                </p>
               </div>
-              <p className="application-private-note">
-                <Link href="/basvuru">← Başvurulara Dön</Link>
-              </p>
+              <ApplicationForm
+                site={site}
+                siteError={siteError}
+                department="DELEGASYON"
+              />
             </div>
-            <ApplicationForm
-              site={site}
-              siteError={siteError}
-              department="DELEGASYON"
-            />
-          </div>
+          )}
         </div>
       </main>
       <SiteFooter />
@@ -309,6 +308,10 @@ export function BasvuruDepartmentPage({
 }) {
   const { site, siteError } = usePublicSiteData();
   const departmentInfo = applicationDepartments[department];
+  const isTypeOpen = isApplicationTypeOpen(
+    site.settings,
+    getApplicationControlKey(department),
+  );
 
   return (
     <>
@@ -323,37 +326,41 @@ export function BasvuruDepartmentPage({
             <h2 id="apply-title">{departmentInfo.name}</h2>
             <p className="page-heading-copy">{departmentInfo.description}</p>
           </div>
-          <div className="application-layout">
-            <div className="application-intro">
-              <span className="application-number">Departman</span>
-              <h3>{departmentInfo.name}</h3>
-              <p>{departmentInfo.description}</p>
-              <div className="apply-meta-list">
-                <div className="apply-meta-row">
-                  <span>Son Başvuru</span>
-                  <strong>{formatDeadline(site.settings.applicationDeadline)}</strong>
+          {!isTypeOpen ? (
+            <ApplicationClosedCard />
+          ) : (
+            <div className="application-layout">
+              <div className="application-intro">
+                <span className="application-number">Departman</span>
+                <h3>{departmentInfo.name}</h3>
+                <p>{departmentInfo.description}</p>
+                <div className="apply-meta-list">
+                  <div className="apply-meta-row">
+                    <span>Son Başvuru</span>
+                    <strong>{formatDeadline(site.settings.applicationDeadline)}</strong>
+                  </div>
+                  <div className="apply-meta-row">
+                    <span>Motivasyon</span>
+                    <strong>En az 50 kelime</strong>
+                  </div>
+                  <div className="apply-meta-row">
+                    <span>İnsan Kaynakları</span>
+                    <a href={`mailto:${OFFICIAL_EMAILS.hr.address}`} style={{ color: "var(--ink)", textDecoration: "underline", textUnderlineOffset: 3, wordBreak: "break-word" }}>
+                      {OFFICIAL_EMAILS.hr.address}
+                    </a>
+                  </div>
                 </div>
-                <div className="apply-meta-row">
-                  <span>Motivasyon</span>
-                  <strong>En az 50 kelime</strong>
-                </div>
-                <div className="apply-meta-row">
-                  <span>İnsan Kaynakları</span>
-                  <a href={`mailto:${OFFICIAL_EMAILS.hr.address}`} style={{ color: "var(--ink)", textDecoration: "underline", textUnderlineOffset: 3, wordBreak: "break-word" }}>
-                    {OFFICIAL_EMAILS.hr.address}
-                  </a>
-                </div>
+                <p className="application-private-note">
+                  <Link href="/basvuru/ekip">← Departman Seçimine Dön</Link>
+                </p>
               </div>
-              <p className="application-private-note">
-                <Link href="/basvuru/ekip">← Departman Seçimine Dön</Link>
-              </p>
+              <ApplicationForm
+                site={site}
+                siteError={siteError}
+                department={department}
+              />
             </div>
-            <ApplicationForm
-              site={site}
-              siteError={siteError}
-              department={department}
-            />
-          </div>
+          )}
         </div>
       </main>
       <SiteFooter />

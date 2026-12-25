@@ -256,61 +256,205 @@
 .apply-page .team-application-form {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px 18px;
+  gap: 20px 20px;
   width: 100%;
   min-width: 0;
   background: #ffffff;
-  border-top: 1px solid #0a0a0a;
-  padding-top: 24px;
+  border: 1px solid #e5e5e5;
+  border-top: 2px solid #0a0a0a;
+  border-radius: 2px;
+  padding: 28px;
+  box-sizing: border-box;
+}
+
+.apply-page .team-application-form *,
+.apply-page .team-application-form *::before,
+.apply-page .team-application-form *::after {
+  box-sizing: border-box;
 }
 
 .apply-page .team-application-form > label {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  justify-content: flex-start;
+  gap: 8px;
   font-size: 13px;
   font-weight: 500;
+  line-height: 1.45;
   color: #171717;
   min-width: 0;
+}
+
+.apply-page .field-label-text {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.apply-page .field-required {
+  color: #0a0a0a;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.apply-page .field-error {
+  font-size: 12px;
+  font-weight: 500;
+  color: #0a0a0a;
+  line-height: 1.4;
+  margin-top: 2px;
 }
 
 .apply-page .team-application-form .form-wide {
   grid-column: 1 / -1;
 }
 
-.apply-page .team-application-form input,
+.apply-page .team-application-form input:not([type="checkbox"]),
 .apply-page .team-application-form select,
 .apply-page .team-application-form textarea {
+  display: block;
   width: 100%;
   max-width: 100%;
   min-width: 0;
-  padding: 11px 13px;
+  margin: 0;
+  padding: 11px 14px;
+  font-family: inherit;
   font-size: 14px;
-  line-height: 1.5;
+  line-height: 1.45;
   color: #0a0a0a;
-  background: #ffffff;
+  background-color: #ffffff;
   border: 1px solid #d4d4d4;
   border-radius: 4px;
-  transition: border-color 160ms ease, background 160ms ease;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.apply-page .team-application-form input:not([type="checkbox"]),
+.apply-page .team-application-form select {
+  height: 44px;
+  min-height: 44px;
+}
+
+.apply-page .team-application-form select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 38px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230a0a0a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 12px 12px;
+  cursor: pointer;
 }
 
 .apply-page .team-application-form input[type="file"] {
-  padding: 9px 11px;
-  background: #fafafa;
+  height: auto;
+  min-height: 44px;
+  padding: 9px 12px;
+  background-color: #fafafa;
   font-size: 13px;
+  cursor: pointer;
 }
 
 .apply-page .team-application-form textarea {
   resize: vertical;
-  min-height: 112px;
+  min-height: 120px;
 }
 
-.apply-page .team-application-form input:focus,
+.apply-page .team-application-form input:not([type="checkbox"]):focus,
 .apply-page .team-application-form select:focus,
 .apply-page .team-application-form textarea:focus {
   outline: none;
   border-color: #0a0a0a;
+  background-color: #fafafa;
+}
+
+.apply-page .team-application-form input::placeholder,
+.apply-page .team-application-form textarea::placeholder {
+  color: #8a8a8a;
+}
+
+/* Closed Application Notice Card */
+.apply-page .application-closed-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 48px 32px;
+  background: #ffffff;
+  border: 1px solid #d4d4d4;
+  border-top: 2px solid #0a0a0a;
+  border-radius: 2px;
+  box-sizing: border-box;
+}
+
+.apply-page .application-closed-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid #0a0a0a;
+  color: #0a0a0a;
   background: #fafafa;
+}
+
+.apply-page .application-closed-card h3 {
+  font-family: var(--serif-font, Georgia, serif);
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: #0a0a0a;
+  margin: 0;
+}
+
+.apply-page .application-closed-card p {
+  max-width: 520px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: #404040;
+  margin: 0;
+}
+
+.apply-page .application-closed-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.apply-page .application-closed-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 20px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0a0a0a;
+  background: #ffffff;
+  border: 1px solid #0a0a0a;
+  border-radius: 2px;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.apply-page .application-closed-link.primary {
+  background: #0a0a0a;
+  color: #ffffff;
+}
+
+.apply-page .application-closed-link:hover {
+  background: #262626;
+  border-color: #262626;
+  color: #ffffff;
 }
 
 /* Strictly Hide Honeypot Field */
@@ -388,9 +532,9 @@
 .apply-page .delegation-member-card {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px 16px;
+  gap: 16px 18px;
   margin: 0;
-  padding: 18px 18px 20px;
+  padding: 20px;
   border: 1px solid #e5e5e5;
   border-radius: 4px;
   background: #fafafa;
@@ -398,18 +542,18 @@
 }
 
 .apply-page .delegation-member-card legend {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #0a0a0a;
-  padding: 0 6px;
+  padding: 0 8px;
 }
 
 .apply-page .delegation-member-card label {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 6px;
   font-size: 12.5px;
   font-weight: 500;
   color: #262626;
@@ -502,14 +646,21 @@
 
 /* Submit Button */
 .apply-page .team-application-form button[type="submit"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   width: 100%;
   min-height: 48px;
+  padding: 0 24px;
   font-size: 14px;
   font-weight: 600;
+  letter-spacing: 0.01em;
   background: #0a0a0a;
   color: #ffffff;
   border: 1px solid #0a0a0a;
   border-radius: 4px;
+  cursor: pointer;
   transition: background 160ms ease, transform 160ms ease;
 }
 
@@ -547,12 +698,17 @@
   .apply-page .section-wrap {
     padding: 28px 16px 56px;
   }
-  .apply-page .team-application-form,
-  .apply-page .delegation-member-card {
+  .apply-page .team-application-form {
     grid-template-columns: 1fr;
     gap: 16px;
+    padding: 20px 16px;
   }
   .apply-page .delegation-member-card {
-    padding: 14px 14px 16px;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 16px 14px;
+  }
+  .apply-page .application-closed-card {
+    padding: 36px 20px;
   }
 }

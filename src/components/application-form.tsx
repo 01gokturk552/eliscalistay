@@ -9,7 +9,7 @@ import {
   type PublicSiteData,
 } from "@/lib/content-types";
 import {
-  APPLICATION_CLOSED_MESSAGE,
+  getApplicationClosedMessage,
   getApplicationControlKey,
   isApplicationTypeOpen,
 } from "@/lib/application-controls";
@@ -92,6 +92,24 @@ export function DepartmentPicker() {
   );
 }
 
+export function ApplicationClosedCard({ eventName }: { eventName?: string }) {
+  return (
+    <section className="application-closed-card" role="status" aria-live="polite">
+      <span className="application-closed-badge">Başvurular Kapalı</span>
+      <h3>Başvuru Dönemi Sona Erdi</h3>
+      <p>{getApplicationClosedMessage(eventName)}</p>
+      <div className="application-closed-actions">
+        <Link href="/duyurular" className="application-closed-link primary">
+          Duyuruları Görüntüle
+        </Link>
+        <Link href="/basvuru" className="application-closed-link">
+          Başvuru Sayfasına Dön
+        </Link>
+      </div>
+    </section>
+  );
+}
+
 export function ApplicationForm({
   site,
   siteError,
@@ -165,7 +183,7 @@ export function ApplicationForm({
   async function submitApplication(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!isTypeOpen) {
-      setApplicationError(APPLICATION_CLOSED_MESSAGE);
+      setApplicationError(getApplicationClosedMessage());
       return;
     }
     if (application.motivation.trim().split(/\s+/).filter(Boolean).length < motivationMinimum) {
@@ -223,27 +241,17 @@ export function ApplicationForm({
     }
   }
 
+  if (!isTypeOpen) {
+    return <ApplicationClosedCard />;
+  }
+
   return (
     <form className="team-application-form" onSubmit={submitApplication}>
-      {!isTypeOpen && (
-        <div
-          className="form-wide"
-          role="status"
-          style={{
-            padding: "16px 18px",
-            border: "1px solid #0a0a0a",
-            background: "#f7f7f7",
-            color: "#0a0a0a",
-            fontSize: 14,
-            lineHeight: 1.6,
-            marginBottom: 8,
-          }}
-        >
-          {APPLICATION_CLOSED_MESSAGE}
-        </div>
-      )}
       <label>
-        {isDelegation ? "Delegasyon başkanının adı ve soyadı" : "Adınız, soyadınız?"}
+        <span className="field-label-text">
+          {isDelegation ? "Delegasyon başkanının adı ve soyadı" : "Adınız, soyadınız?"}
+          <span className="field-required" aria-hidden="true">*</span>
+        </span>
         <input
           autoComplete="name"
           required
@@ -254,7 +262,10 @@ export function ApplicationForm({
         />
       </label>
       <label>
-        {isDelegation ? "Delegasyon başkanının e-posta adresi" : "E-posta adresiniz"}
+        <span className="field-label-text">
+          {isDelegation ? "Delegasyon başkanının e-posta adresi" : "E-posta adresiniz"}
+          <span className="field-required" aria-hidden="true">*</span>
+        </span>
         <input
           type="email"
           autoComplete="email"
@@ -265,7 +276,10 @@ export function ApplicationForm({
         />
       </label>
       <label className="form-wide">
-        {isDelegation ? "Okul / kurum adı" : "Öğrenim gördüğünüz okul? (Kısaltma kullanmayınız)"}
+        <span className="field-label-text">
+          {isDelegation ? "Okul / kurum adı" : "Öğrenim gördüğünüz okul? (Kısaltma kullanmayınız)"}
+          <span className="field-required" aria-hidden="true">*</span>
+        </span>
         <input
           required
           minLength={2}
@@ -403,11 +417,6 @@ export function ApplicationForm({
         <p className="application-policy-note form-wide">
           Başvuru formu, yönetim paneline aydınlatma metni bağlantısı
           eklendiğinde açılacaktır.
-        </p>
-      )}
-      {!isTypeOpen && (
-        <p className="application-policy-note form-wide">
-          {APPLICATION_CLOSED_MESSAGE}
         </p>
       )}
       {siteError && (

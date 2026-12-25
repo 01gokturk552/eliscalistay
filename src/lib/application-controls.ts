@@ -1,8 +1,14 @@
 import type { NeonQueryFunction } from "@neondatabase/serverless";
 import type { ApplicationDepartmentId, SiteSettings } from "@/lib/content-types";
 
-export const APPLICATION_CLOSED_MESSAGE =
-  "Bu başvuru dönemi şu anda sona ermiştir. İlginiz için teşekkür ederiz. Yeni başvuru dönemleri için duyurularımızı takip edebilirsiniz.";
+export const DEFAULT_EVENT_NAME = "ELİS Ulusal Forum";
+
+export function getApplicationClosedMessage(eventName?: string): string {
+  const resolvedName = (eventName ?? "").trim() || DEFAULT_EVENT_NAME;
+  return `Başvurular ${resolvedName} Organizasyon Ekibi tarafından kapatılmıştır. İlginiz için teşekkür ederiz. Yeni başvuru dönemleri için duyurularımızı takip edebilirsiniz.`;
+}
+
+export const APPLICATION_CLOSED_MESSAGE = getApplicationClosedMessage();
 
 export const applicationControlKeys = ["delegate", "delegation", "team"] as const;
 export type ApplicationControlKey = (typeof applicationControlKeys)[number];
