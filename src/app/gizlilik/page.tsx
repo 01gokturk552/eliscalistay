@@ -323,8 +323,8 @@ export default function GizlilikPage() {
             </p>
             <p>
               <strong>E-posta:</strong>{" "}
-              <a href="mailto:elisulusalforum@gmail.com">
-                elisulusalforum@gmail.com
+              <a href="mailto:info@elisulusalforum.com.tr">
+                info@elisulusalforum.com.tr
               </a>
               <br />
               <strong>İnternet Sitesi:</strong>{" "}

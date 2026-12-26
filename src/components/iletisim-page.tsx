@@ -7,9 +7,10 @@ import ContactForm from "@/components/contact-form";
 import { OFFICIAL_EMAIL_LIST } from "@/lib/official-emails";
 
 const unitShortDescriptions: Record<string, string> = {
-  "Etkinlik Yönetimi": "Etkinlik, program, delege, delegasyon ve organizasyonla ilgili sorular.",
-  "İnsan Kaynakları": "Ekip başvuruları, kabul ve ret bildirimleri, mülakatlar ve ekip süreçleri.",
+  "Genel İletişim": "Etkinlik, program, delege, delegasyon ve genel sorularınız.",
   "Finans Ekibi": "Sponsorluk, iş birlikleri, ödeme ve finansal konular.",
+  "İnsan Kaynakları": "Ekip başvuruları, kabul ve ret bildirimleri, mülakatlar ve ekip süreçleri.",
+  "Organizasyon Ekibi": "Saha koordinasyonu, operasyonel süreçler ve organizasyonel konular.",
 };
 
 export default function IletisimPage() {
@@ -58,7 +59,7 @@ export default function IletisimPage() {
               >
                 {OFFICIAL_EMAIL_LIST.map((item) => (
                   <article
-                    key={item.address}
+                    key={item.unit}
                     className="leader-box"
                     style={{
                       marginTop: 0,
@@ -73,17 +74,22 @@ export default function IletisimPage() {
                     <p style={{ margin: 0, fontSize: 13 }}>
                       {unitShortDescriptions[item.unit] ?? item.description}
                     </p>
-                    <a
-                      href={`mailto:${item.address}`}
-                      className="btn btn-secondary btn-sm"
-                      style={{
-                        alignSelf: "flex-start",
-                        wordBreak: "break-word",
-                        textAlign: "left",
-                      }}
-                    >
-                      {item.address}
-                    </a>
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                      {item.addresses.map((address) => (
+                        <a
+                          key={address}
+                          href={`mailto:${address}`}
+                          className="btn btn-secondary btn-sm"
+                          style={{
+                            alignSelf: "flex-start",
+                            wordBreak: "break-word",
+                            textAlign: "left",
+                          }}
+                        >
+                          {address}
+                        </a>
+                      ))}
+                    </div>
                   </article>
                 ))}
               </div>

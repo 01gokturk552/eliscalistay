@@ -312,7 +312,7 @@ export function SiteHeader() {
 export function SiteFooter() {
   const { site } = usePublicSiteData();
   const instagramUrl = site.settings.instagramUrl || "https://www.instagram.com/eliscalistay/";
-  const contactEmail = "elisulusalforumgeneliletişim@gmail.com";
+  const contactEmail = "info@elisulusalforum.com.tr";
 
   return (
     <footer className="site-footer">
