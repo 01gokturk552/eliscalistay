@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { BasvuruDelegePage } from "@/components/basvuru-page";
 
 export const metadata: Metadata = {
-  title: "Delege Başvurusu | ELİS ÇALIŞTAY",
-  description: "ELİS ÇALIŞTAY delege başvurusu.",
+  title: "Delege Başvurusu | ELİS ULUSAL FORUM",
+  description: "ELİS ULUSAL FORUM delege başvurusu.",
 };
 
 export default function Page() {

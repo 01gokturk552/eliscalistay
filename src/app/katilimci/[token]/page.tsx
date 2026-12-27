@@ -6,7 +6,7 @@ import CheckInButton from "@/components/checkin-button";
 import { getPanelAccess } from "@/lib/admin-auth";
 import { getSql } from "@/lib/db";
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Katılımcı yaka kartı | ELİS Çalıştayı", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Katılımcı yaka kartı | ELİS Ulusal Forum", robots: { index: false, follow: false } };
 export default async function ParticipantBadgePage({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;
   const sql=getSql(); let person: Record<string,unknown>|undefined; let member=false;
@@ -21,5 +21,5 @@ export default async function ParticipantBadgePage({ params }: { params: Promise
   } catch(error) { console.error("Badge verification unavailable.",error); notFound(); }
   if(!person) notFound();
   const access=await getPanelAccess(); const staffCanCheckIn=access.ok&&(access.canManageContent||access.canReviewApplications);
-  return <main className="participant-badge-page"><article className="participant-badge"><p>ELİS ÇALIŞTAYI 2027</p><h1>{String(person.full_name)}</h1><p>{String(person.department)}</p><strong>Kabul edildi · Ödeme doğrulandı</strong><small>23–25 Haziran 2027</small>{Boolean(person.checked_in_at)&&<small>Giriş kaydedildi</small>}{staffCanCheckIn&&(member?<CheckInButton applicationId={String(person.id)} endpoint={`/api/admin/delegation-members/${String(person.id)}/checkin`} alreadyCheckedIn={Boolean(person.checked_in_at)}/>:<CheckInButton applicationId={String(person.id)} alreadyCheckedIn={Boolean(person.checked_in_at)}/>)}<Link href="/">ELİS ÇALIŞTAYI</Link></article></main>;
+  return <main className="participant-badge-page"><article className="participant-badge"><p>ELİS ULUSAL FORUM 2027</p><h1>{String(person.full_name)}</h1><p>{String(person.department)}</p><strong>Kabul edildi · Ödeme doğrulandı</strong><small>23–25 Haziran 2027</small>{Boolean(person.checked_in_at)&&<small>Giriş kaydedildi</small>}{staffCanCheckIn&&(member?<CheckInButton applicationId={String(person.id)} endpoint={`/api/admin/delegation-members/${String(person.id)}/checkin`} alreadyCheckedIn={Boolean(person.checked_in_at)}/>:<CheckInButton applicationId={String(person.id)} alreadyCheckedIn={Boolean(person.checked_in_at)}/>)}<Link href="/">ELİS ULUSAL FORUM</Link></article></main>;
 }

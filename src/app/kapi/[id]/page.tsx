@@ -14,7 +14,7 @@ import {
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Katılımcı Doğrulama | ELİS ÇALIŞTAY",
+  title: "Katılımcı Doğrulama | ELİS ULUSAL FORUM",
   robots: { index: false, follow: false },
 };
 

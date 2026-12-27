@@ -121,7 +121,7 @@ export default function AkademiPanel({ email, name }: AkademiPanelProps) {
       <main className="admin-shell">
         <div className="admin-layout">
           <aside className="admin-sidebar">
-            <p className="eyebrow">ELİS ÇALIŞTAY / AKADEMİ</p>
+            <p className="eyebrow">ELİS ULUSAL FORUM / AKADEMİ</p>
             <h1>Akademi<br /><span>Paneli.</span></h1>
             <nav aria-label="Yönetim bölümleri">
               <button className="admin-nav-link is-active">Komisyonlar</button>

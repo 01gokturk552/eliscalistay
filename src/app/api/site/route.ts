@@ -16,7 +16,7 @@ export async function GET() {
     });
   } catch (error) {
     outcome = "error";
-    console.error("Failed to load public ELİS ÇALIŞTAY content.", error);
+    console.error("Failed to load public ELİS ULUSAL FORUM content.", error);
     return Response.json(
       { error: "Site içeriği yüklenemedi. Veritabanı kurulumunu kontrol edin." },
       { status: 503 },
