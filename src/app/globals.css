@@ -145,9 +145,10 @@ img {
   top: 0;
   bottom: 0;
   width: var(--nav-width);
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(10px);
-  border-left: 1px solid var(--border);
+  background: transparent;
+  backdrop-filter: none;
+  border-left: none;
+  box-shadow: none;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -164,8 +165,8 @@ img {
   justify-content: center;
   border-radius: var(--radius);
   overflow: hidden;
-  border: 1px solid var(--border);
-  background: var(--white);
+  border: none;
+  background: transparent;
   flex-shrink: 0;
 }
 

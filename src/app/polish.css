@@ -130,8 +130,10 @@
 
 /* Subtle Right Vertical Nav Active Indicator & Hover */
 .side-nav {
-  background: rgba(255, 255, 255, 0.94);
-  border-left: 1px solid var(--mono-line);
+  background: transparent;
+  backdrop-filter: none;
+  border-left: none;
+  box-shadow: none;
 }
 
 .side-nav-item,
@@ -359,8 +361,10 @@ main:not(.admin-main):not(.admin-signin-page):not(.admin-access-page) {
 }
 
 .side-nav {
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(8px);
+  background: transparent;
+  backdrop-filter: none;
+  border-left: none;
+  box-shadow: none;
 }
 
 .site-footer {
