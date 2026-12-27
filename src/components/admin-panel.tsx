@@ -131,7 +131,6 @@ type AdminTab =
   | "feedback"
   | "gossip"
   | "commissions"
-  | "leaders"
   | "program"
   | "team"
   | "content"
@@ -270,8 +269,9 @@ export default function AdminPanel({
 
   const [activeTab, setActiveTab] = useState<AdminTab>("overview");
   const [appSubtab, setAppSubtab] = useState<"team" | "delegate" | "delegation">("team");
-  const [teamSubtab, setTeamSubtab] = useState<"team" | "speaker">("team");
+  const [teamSubtab, setTeamSubtab] = useState<"team" | "leaders" | "speaker">("team");
   const [contentSubtab, setContentSubtab] = useState<"announcements" | "sponsors" | "legal">("announcements");
+  const [editingSponsor, setEditingSponsor] = useState<SponsorRecord | null>(null);
   const [settingsSubtab, setSettingsSubtab] = useState<"general" | "members" | "modules">("general");
   const [activeModule, setActiveModule] = useState<"pr" | "depot" | "mail-ik" | "mail-finans" | "qr">("pr");
   const [gossipFilter, setGossipFilter] = useState<"all" | "pending" | "approved" | "rejected">("pending");
@@ -533,19 +533,25 @@ export default function AdminPanel({
     event.preventDefault();
     const form = event.currentTarget;
     const values = new FormData(form);
+    const payload = {
+      name: String(values.get("name") ?? "").trim(),
+      logoUrl: String(values.get("logoUrl") ?? "").trim(),
+      websiteUrl: String(values.get("websiteUrl") ?? "").trim(),
+      sortOrder: Number(values.get("sortOrder") ?? 0),
+      visible: values.get("visible") === "on",
+    };
+    const isEditing = Boolean(editingSponsor);
     await runAction(async () => {
-      await requestJson("/api/admin/sponsors", {
-        method: "POST",
-        body: JSON.stringify({
-          name: String(values.get("name") ?? ""),
-          logoUrl: String(values.get("logoUrl") ?? ""),
-          websiteUrl: String(values.get("websiteUrl") ?? ""),
-          sortOrder: Number(values.get("sortOrder") ?? 0),
-          visible: values.get("visible") === "on",
-        }),
-      });
+      await requestJson(
+        isEditing ? `/api/admin/sponsors/${editingSponsor!.id}` : "/api/admin/sponsors",
+        {
+          method: isEditing ? "PATCH" : "POST",
+          body: JSON.stringify(payload),
+        },
+      );
       form.reset();
-    }, "Sponsor eklendi.");
+      setEditingSponsor(null);
+    }, isEditing ? "Sponsor güncellendi." : "Sponsor eklendi.");
   }
 
   async function saveMember(event: FormEvent<HTMLFormElement>) {
@@ -626,7 +632,6 @@ export default function AdminPanel({
     { id: "feedback", label: "Feedback", badge: feedback.length, show: canManageContent },
     { id: "gossip", label: "AnaGossipKutusu", badge: pendingGossipCount || undefined, show: canManageContent },
     { id: "commissions", label: "Komisyonlar", show: canManageContent },
-    { id: "leaders", label: "Ekip Başkanlarını Düzenle", show: canManageContent },
     { id: "program", label: "Program", show: canManageContent },
     { id: "team", label: "Ekip Yönetimi", show: canManageContent },
     { id: "content", label: "Site İçerikleri", show: canManageContent || canPostAnnouncements },
@@ -659,9 +664,8 @@ export default function AdminPanel({
     feedback: { title: "Feedback", desc: "Katılımcı puanlamaları, öneri ve şikâyetler." },
     gossip: { title: "AnaGossipKutusu", desc: "Anonim gönderileri onaylayın, reddedin veya silin." },
     commissions: { title: "Komisyonlar", desc: "Komisyon içeriklerini, 1–3 başkanı ve başlıkları düzenleyin." },
-    leaders: { title: "Ekip Başkanlarını Düzenle", desc: "Organizasyon şemasındaki GK, Genel Sekreter, Orga Başkanı ve ekip liderlerini yönetin." },
     program: { title: "Program", desc: "Etkinlik günlerini ve oturum zaman çizelgesini yönetin." },
-    team: { title: "Ekip Yönetimi", desc: "Ekip üyelerini ve konuşmacıları ekleyin veya kaldırın." },
+    team: { title: "Ekip Yönetimi", desc: "Ekip başkanlarını, üyeleri ve konuşmacıları tek yerden yönetin." },
     content: { title: "Site İçerikleri", desc: "Duyurular, sponsorlar ve hukuki metin taslakları." },
     settings: { title: "Ayarlar", desc: "Etkinlik bilgileri, yetkililer ve departman modülleri." },
   };
@@ -1221,13 +1225,8 @@ export default function AdminPanel({
           </div>
         )}
 
-        {/* TAB 5B: EKİP BAŞKANLARINI DÜZENLE */}
         {activeTab === "announcements" && (canManageContent || canPostAnnouncements) && (
           <AnnouncementsAdmin announcements={announcements} onReload={loadPanel} />
-        )}
-
-        {activeTab === "leaders" && canManageContent && (
-          <TeamLeadersEditor team={team} saving={saving} requestJson={requestJson} runAction={runAction} onError={setError} />
         )}
 
         {/* TAB 6: PROGRAM */}
@@ -1237,7 +1236,7 @@ export default function AdminPanel({
           </div>
         )}
 
-        {/* TAB 7: EKİP YÖNETİMİ */}
+        {/* TAB 7: EKİP YÖNETİMİ (Ekip Üyeleri, Ekip Başkanları ve Konuşmacılar) */}
         {activeTab === "team" && canManageContent && (
           <div>
             <div className="admin-subtabs">
@@ -1250,56 +1249,68 @@ export default function AdminPanel({
               </button>
               <button
                 type="button"
+                className={`pill-btn ${teamSubtab === "leaders" ? "active" : ""}`}
+                onClick={() => setTeamSubtab("leaders")}
+              >
+                Ekip Başkanları
+              </button>
+              <button
+                type="button"
                 className={`pill-btn ${teamSubtab === "speaker" ? "active" : ""}`}
                 onClick={() => setTeamSubtab("speaker")}
               >
                 Konuşmacılar ({speakers.length})
               </button>
-              <button type="button" className="btn btn-primary btn-sm" style={{ marginLeft: "auto" }} onClick={() => setActiveTab("leaders")}>Ekip Başkanlarını Düzenle</button>
             </div>
 
-            <div className="admin-panel-box">
-              <h2>{teamSubtab === "team" ? "Yeni Ekip Üyesi" : "Yeni Konuşmacı"}</h2>
-              <form onSubmit={(e) => void savePerson(e, teamSubtab)} className="admin-form">
-                <div className="form-grid-2">
-                  <label>Ad Soyad<input name="name" required /></label>
-                  <label>Görev / Unvan<input name="title" required /></label>
-                  <label>Fotoğraf URL<input name="imageUrl" placeholder="https://..." /></label>
-                  <label>Sıra<input name="sortOrder" type="number" defaultValue={0} /></label>
-                </div>
-                <label>Kısa Bio<textarea name="bio" rows={2} /></label>
-                <label className="checkbox-row">
-                  <input name="visible" type="checkbox" defaultChecked />
-                  Sitede görünür olsun
-                </label>
-                <div>
-                  <button type="submit" className="btn btn-primary btn-sm" disabled={saving}>Ekle</button>
-                </div>
-              </form>
-            </div>
-
-            <div className="admin-panel-box">
-              <h2>{teamSubtab === "team" ? "Kayıtlı Ekip Üyeleri" : "Kayıtlı Konuşmacılar"}</h2>
-              <div className="admin-list">
-                {(teamSubtab === "team" ? team : speakers).map((person) => (
-                  <div key={person.id} className="admin-record">
-                    <div className="admin-record-header">
-                      <div>
-                        <p className="admin-record-title">{person.name}</p>
-                        <p className="admin-record-meta">{person.title}</p>
-                      </div>
-                      <button
-                        type="button"
-                        className="btn btn-danger btn-sm"
-                        onClick={() => void deleteRecord("people", person.id)}
-                      >
-                        Sil
-                      </button>
+            {teamSubtab === "leaders" ? (
+              <TeamLeadersEditor team={team} saving={saving} requestJson={requestJson} runAction={runAction} onError={setError} />
+            ) : (
+              <>
+                <div className="admin-panel-box">
+                  <h2>{teamSubtab === "team" ? "Yeni Ekip Üyesi" : "Yeni Konuşmacı"}</h2>
+                  <form onSubmit={(e) => void savePerson(e, teamSubtab)} className="admin-form">
+                    <div className="form-grid-2">
+                      <label>Ad Soyad<input name="name" required /></label>
+                      <label>Görev / Unvan<input name="title" required /></label>
+                      <label>Fotoğraf URL<input name="imageUrl" placeholder="https://..." /></label>
+                      <label>Sıra<input name="sortOrder" type="number" defaultValue={0} /></label>
                     </div>
+                    <label>Kısa Bio<textarea name="bio" rows={2} /></label>
+                    <label className="checkbox-row">
+                      <input name="visible" type="checkbox" defaultChecked />
+                      Sitede görünür olsun
+                    </label>
+                    <div>
+                      <button type="submit" className="btn btn-primary btn-sm" disabled={saving}>Ekle</button>
+                    </div>
+                  </form>
+                </div>
+
+                <div className="admin-panel-box">
+                  <h2>{teamSubtab === "team" ? "Kayıtlı Ekip Üyeleri" : "Kayıtlı Konuşmacılar"}</h2>
+                  <div className="admin-list">
+                    {(teamSubtab === "team" ? team : speakers).map((person) => (
+                      <div key={person.id} className="admin-record">
+                        <div className="admin-record-header">
+                          <div>
+                            <p className="admin-record-title">{person.name}</p>
+                            <p className="admin-record-meta">{person.title}</p>
+                          </div>
+                          <button
+                            type="button"
+                            className="btn btn-danger btn-sm"
+                            onClick={() => void deleteRecord("people", person.id)}
+                          >
+                            Sil
+                          </button>
+                        </div>
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
-            </div>
+                </div>
+              </>
+            )}
           </div>
         )}
 
@@ -1341,33 +1352,109 @@ export default function AdminPanel({
             {contentSubtab === "sponsors" && canManageContent && (
               <>
                 <div className="admin-panel-box">
-                  <h2>Yeni Sponsor</h2>
-                  <form onSubmit={saveSponsor} className="admin-form">
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: 12 }}>
+                    <h2 style={{ margin: 0 }}>{editingSponsor ? `Sponsor Düzenle: ${editingSponsor.name}` : "Yeni Sponsor"}</h2>
+                    {editingSponsor && (
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-sm"
+                        onClick={() => setEditingSponsor(null)}
+                      >
+                        İptal
+                      </button>
+                    )}
+                  </div>
+                  <form
+                    key={editingSponsor?.id ?? "new-sponsor"}
+                    onSubmit={saveSponsor}
+                    className="admin-form"
+                  >
                     <div className="form-grid-2">
-                      <label>Ad<input name="name" required /></label>
-                      <label>Logo URL<input name="logoUrl" /></label>
-                      <label>Web Sitesi URL<input name="websiteUrl" /></label>
-                      <label>Sıra<input name="sortOrder" type="number" defaultValue={0} /></label>
+                      <label>Ad<input name="name" defaultValue={editingSponsor?.name ?? ""} required /></label>
+                      <label>Logo URL<input name="logoUrl" defaultValue={editingSponsor?.logoUrl ?? ""} placeholder="https://..." /></label>
+                      <label>Web Sitesi URL<input name="websiteUrl" defaultValue={editingSponsor?.websiteUrl ?? ""} placeholder="https://..." /></label>
+                      <label>Sıra<input name="sortOrder" type="number" defaultValue={editingSponsor?.sortOrder ?? 0} /></label>
                     </div>
                     <label className="checkbox-row">
-                      <input name="visible" type="checkbox" defaultChecked />
+                      <input name="visible" type="checkbox" defaultChecked={editingSponsor ? editingSponsor.visible : true} />
                       Sitede görünür olsun
                     </label>
-                    <div><button type="submit" className="btn btn-primary btn-sm" disabled={saving}>Ekle</button></div>
+                    <div style={{ display: "flex", gap: 8 }}>
+                      <button type="submit" className="btn btn-primary btn-sm" disabled={saving}>
+                        {editingSponsor ? "Değişiklikleri Kaydet" : "Ekle"}
+                      </button>
+                      {editingSponsor && (
+                        <button type="button" className="btn btn-secondary btn-sm" onClick={() => setEditingSponsor(null)}>
+                          Vazgeç
+                        </button>
+                      )}
+                    </div>
                   </form>
                 </div>
                 <div className="admin-panel-box">
-                  <h2>Kayıtlı Sponsorlar</h2>
-                  <div className="admin-list">
-                    {sponsors.map((s) => (
-                      <div key={s.id} className="admin-record">
-                        <div className="admin-record-header">
-                          <p className="admin-record-title">{s.name}</p>
-                          <button type="button" className="btn btn-danger btn-sm" onClick={() => void deleteRecord("sponsors", s.id)}>Sil</button>
+                  <h2>Kayıtlı Sponsorlar ({sponsors.length})</h2>
+                  {sponsors.length === 0 ? (
+                    <p style={{ fontSize: 13.5, color: "var(--muted)", margin: 0 }}>
+                      Henüz kayıtlı sponsor bulunmuyor.
+                    </p>
+                  ) : (
+                    <div className="admin-list">
+                      {sponsors.map((s) => (
+                        <div key={s.id} className="admin-record">
+                          <div className="admin-record-header">
+                            <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                              {s.logoUrl && (
+                                // eslint-disable-next-line @next/next/no-img-element
+                                <img
+                                  src={s.logoUrl}
+                                  alt={s.name}
+                                  style={{
+                                    width: 44,
+                                    height: 44,
+                                    objectFit: "contain",
+                                    border: "1px solid var(--border)",
+                                    background: "#fafafa",
+                                    padding: 4,
+                                  }}
+                                />
+                              )}
+                              <div>
+                                <p className="admin-record-title">
+                                  {s.name}{" "}
+                                  <span className="tag" style={{ marginLeft: 6 }}>
+                                    {s.visible ? "Yayında" : "Gizli"}
+                                  </span>
+                                </p>
+                                <p className="admin-record-meta">
+                                  Sıra: {s.sortOrder}
+                                  {s.websiteUrl ? ` · ${s.websiteUrl}` : ""}
+                                </p>
+                              </div>
+                            </div>
+                            <div className="admin-record-actions">
+                              <button
+                                type="button"
+                                className="btn btn-secondary btn-sm"
+                                onClick={() => setEditingSponsor(s)}
+                              >
+                                Düzenle
+                              </button>
+                              <button
+                                type="button"
+                                className="btn btn-danger btn-sm"
+                                onClick={() => {
+                                  if (editingSponsor?.id === s.id) setEditingSponsor(null);
+                                  void deleteRecord("sponsors", s.id);
+                                }}
+                              >
+                                Sil
+                              </button>
+                            </div>
+                          </div>
                         </div>
-                      </div>
-                    ))}
-                  </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </>
             )}
