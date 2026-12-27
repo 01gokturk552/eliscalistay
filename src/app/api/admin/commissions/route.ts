@@ -7,6 +7,7 @@ import {
   parseCommissionPresidents,
   type CommissionPresident,
 } from "@/lib/commission-presidents";
+import { ensureCurrentCommissions } from "@/lib/commissions";
 
 function validatePresidentsInput(raw: unknown): CommissionPresident[] | null {
   if (raw === undefined) return [];
@@ -45,6 +46,7 @@ export async function GET() {
 
   try {
     await sql`ALTER TABLE commissions ADD COLUMN IF NOT EXISTS presidents JSONB NOT NULL DEFAULT '[]'::jsonb`;
+    await ensureCurrentCommissions(sql);
     const commissions = await sql`
       SELECT
         id,

@@ -170,15 +170,15 @@ CREATE TABLE IF NOT EXISTS commissions (
 
 INSERT INTO commissions (slug, name, description, president_name, topics, sort_order)
 VALUES
-  ('mars-2050', 'Mars 2050 Komisyonu', 'Uzay, gelecek ve Mars çalışmaları', '', '["Uzay Hukuku", "Fütürizm", "Gelecek Çalışmaları"]'::jsonb, 1),
-  ('matrix', 'Matrix Komisyonu', 'Felsefe, bilinç ve yapay zekâ etiği', '', '["Felsefe", "Epistemoloji", "Yapay Zekâ Etiği"]'::jsonb, 2),
-  ('uluslararasi', 'Uluslararası İlişkiler Komisyonu', 'Küresel siyaset, diplomasi ve uluslararası güvenlik', '', '["Küresel Siyaset", "Diplomasi", "Uluslararası Güvenlik"]'::jsonb, 3),
-  ('siyaset', 'Siyaset Komisyonu', 'Siyaset bilimi ve kamu yönetimi', '', '["Siyaset Bilimi", "Kamu Yönetimi", "Seçim Sistemleri"]'::jsonb, 4),
-  ('hukuk', 'Hukuk ve İnsan Hakları Komisyonu', 'Hukuk, adalet ve insan hakları', '', '["Evrensel Hukuk", "İnsan Hakları", "Uluslararası Hukuk"]'::jsonb, 5),
-  ('ekonomi', 'Ekonomi Komisyonu', 'Ekonomi, finans ve ekonomik politikalar', '', '["Ekonomi", "Finans", "Ekonomi Politik"]'::jsonb, 6),
-  ('black-mirror', 'Bilim ve Teknoloji Komisyonu', 'Bilim, teknoloji ve yenilik', '', '["Bilim", "Teknoloji", "Yapay Zekâ"]'::jsonb, 7),
-  ('toplum', 'Toplum ve Psikoloji Komisyonu', 'Toplum, sosyoloji ve psikoloji', '', '["Sosyoloji", "Sosyal Psikoloji", "Toplumsal Dönüşüm"]'::jsonb, 8),
-  ('kultur', 'Kültür ve Sanat Komisyonu', 'Kültür, sanat ve yaratıcı ifade', '', '["Kültür", "Sanat", "Dijital Kültür"]'::jsonb, 9)
+  ('ab-turkiye-iliskileri', 'Avrupa Birliği ve Türkiye İlişkileri Komisyonu', 'Avrupa Birliği ve Türkiye arasındaki diplomatik, siyasi ve ekonomik ilişkiler', '', '["AB Müktesebatı", "Diplomasi", "Dış Politika"]'::jsonb, 1),
+  ('adalet-ve-yargi-bagimsizligi', 'Adalet Sistemleri ve Yargı Bağımsızlığı Komisyonu', 'Adalet sistemleri, hukuk devleti ve yargı bağımsızlığı ilkeleri', '', '["Hukuk Devleti", "Yargı Bağımsızlığı", "Adalet Reformu"]'::jsonb, 2),
+  ('hukuk-ve-anayasal-duzen', 'Hukuk ve Anayasal Düzen Komisyonu', 'Anayasa hukuku, temel haklar ve kurumsal denge mekanizmaları', '', '["Anayasa Hukuku", "Temel Haklar", "Kuvvetler Ayrılığı"]'::jsonb, 3),
+  ('guvenlik-ve-savunma-politikalari', 'Güvenlik ve Savunma Politikaları Komisyonu', 'Ulusal ve uluslararası güvenlik, savunma stratejileri ve kriz yönetimi', '', '["Uluslararası Güvenlik", "Savunma Stratejileri", "Kriz Yönetimi"]'::jsonb, 4),
+  ('siyasi-ekonomi-ve-ideolojik-akimlar', 'Siyasi Ekonomisi ve İdeolojik Akımlar Komisyonu', 'Siyasal iktisat, kamu politikaları ve çağdaş ideolojik akımlar', '', '["Siyasal İktisat", "İdeolojiler", "Kamu Politikaları"]'::jsonb, 5),
+  ('iklim-politikalari-ve-cevre-hukuku', 'İklim Politikaları ve Çevre Hukuku Komisyonu', 'İklim değişikliğiyle mücadele, sürdürülebilirlik ve çevre hukuku', '', '["İklim Krizi", "Çevre Hukuku", "Sürdürülebilirlik"]'::jsonb, 6),
+  ('dijital-hukuk-ve-yapay-zeka', 'Dijital Hukuk ve Yapay Zekâ Komisyonu', 'Yapay zekâ regülasyonu, veri güvenliği ve dijital haklar', '', '["Yapay Zekâ Etiği", "Veri Güvenliği", "Dijital Haklar"]'::jsonb, 7),
+  ('bilim-arastirma-ve-yenilik-politikalari', 'Bilim, Araştırma ve Yenilik Politikaları Komisyonu', 'Bilim politikaları, Ar-Ge ekosistemleri ve teknolojik yenilik', '', '["Bilim Politikaları", "Ar-Ge", "Teknolojik Yenilik"]'::jsonb, 8),
+  ('turizm-ekonomisi-ve-bolgesel-kalkinma', 'Turizm Ekonomisi ve Bölgesel Kalkınma Komisyonu', 'Sürdürülebilir turizm ekonomisi, yerel potansiyel ve bölgesel kalkınma', '', '["Turizm Ekonomisi", "Bölgesel Kalkınma", "Kültürel Miras"]'::jsonb, 9)
 ON CONFLICT (slug) DO NOTHING;
 
 UPDATE commissions SET visible = false WHERE slug = 'soguk-savas';
