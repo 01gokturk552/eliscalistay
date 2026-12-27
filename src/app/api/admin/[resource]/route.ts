@@ -415,18 +415,35 @@ export async function POST(request: Request, context: RouteContext) {
       if (member.role !== "admin" && !department) {
         return jsonError("Başkan ve üye için departman seçilmelidir.", 400);
       }
+      const normalizedEmail = member.email.trim().toLowerCase();
+      let insertedId = "";
       try {
-        const rows = await sql`INSERT INTO panel_members (email, role, department, allowed_ips) VALUES (${member.email.toLowerCase()}, ${member.role}, ${department}, ${member.allowedIps}) RETURNING id`;
-        await logActivity({
-          action: "Üye eklendi",
-          description: `${member.role === "president" ? "Başkan" : member.role === "admin" ? "Admin" : "Üye"} ${member.email} eklendi${department ? ` (${department})` : ""}`,
-          actor: access.email,
-          department: access.department,
-        });
-        return Response.json({ id: String(rows[0].id) }, { status: 201 });
-      } catch {
-        return jsonError("Bu e-posta zaten kayıtlı.", 409);
+        const rows = await sql`
+          INSERT INTO panel_members (email, role, department, allowed_ips)
+          VALUES (${normalizedEmail}, ${member.role}, ${department}, ${member.allowedIps}::text[])
+          RETURNING id
+        `;
+        insertedId = String(rows[0].id);
+      } catch (err: unknown) {
+        const pgCode =
+          typeof err === "object" && err !== null && "code" in err
+            ? String((err as { code?: unknown }).code)
+            : "";
+        if (pgCode === "23505") {
+          return jsonError("Bu e-posta zaten kayıtlı.", 409);
+        }
+        console.error("Failed to insert panel member.", err);
+        return jsonError("Panel üyesi eklenemedi. Lütfen tekrar deneyin.", 500);
       }
+      await logActivity({
+        action: "Üye eklendi",
+        description: `${member.role === "president" ? "Başkan" : member.role === "admin" ? "Admin" : "Üye"} ${normalizedEmail} eklendi${department ? ` (${department})` : ""}`,
+        actor: access.email,
+        department: access.department,
+      }).catch((logErr) => {
+        console.error("Failed to log member addition.", logErr);
+      });
+      return Response.json({ id: insertedId }, { status: 201 });
     }
 
     if (resource === "announcements") {
