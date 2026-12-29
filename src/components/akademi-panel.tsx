@@ -118,7 +118,7 @@ export default function AkademiPanel({ email, name }: AkademiPanelProps) {
             <p className="eyebrow">ELİS ÇALIŞTAY / AKADEMİ</p>
             <h1>Akademi<br /><span>Paneli.</span></h1>
             <nav aria-label="Yönetim bölümleri">
-              <button className="admin-nav-link is-active">Komitelar</button>
+              <button className="admin-nav-link is-active">Komiteler</button>
             </nav>
             <Link className="admin-back-link" href="/">← Siteyi görüntüle</Link>
           </aside>
@@ -127,7 +127,7 @@ export default function AkademiPanel({ email, name }: AkademiPanelProps) {
             <div className="admin-content-heading">
               <div>
                 <p className="eyebrow">KOMİSYONLARI YÖNET</p>
-                <h2>Komitelar</h2>
+                <h2>Komiteler</h2>
               </div>
               <button type="button" className="admin-refresh" onClick={() => void loadCommissions()}>
                 Yenile ↻
@@ -136,11 +136,11 @@ export default function AkademiPanel({ email, name }: AkademiPanelProps) {
 
             {error && <p className="admin-alert error" role="alert">{error}</p>}
             {notice && <p className="admin-alert success" role="status">{notice}</p>}
-            {loading && <p className="admin-loading">Komitelar yükleniyor…</p>}
+            {loading && <p className="admin-loading">Komiteler yükleniyor…</p>}
 
             {!loading && (
               <div className="admin-record-list">
-                <h3>Komitelar ({commissions.length})</h3>
+                <h3>Komiteler ({commissions.length})</h3>
                 {commissions.length === 0 && <p>Henüz komisyon eklenmedi.</p>}
                 {commissions.map((item) => (
                   <article className="admin-record" key={item.id}>

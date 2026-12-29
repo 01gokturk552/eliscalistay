@@ -631,7 +631,7 @@ export default function AdminPanel({
     { id: "announcements", label: "Duyuru Yönetimi", badge: announcements.length, show: canManageContent || canPostAnnouncements },
     { id: "feedback", label: "Feedback", badge: feedback.length, show: canManageContent },
     { id: "gossip", label: "AnaGossipKutusu", badge: pendingGossipCount || undefined, show: canManageContent },
-    { id: "commissions", label: "Komitelar", show: canManageContent },
+    { id: "commissions", label: "Komiteler", show: canManageContent },
     { id: "program", label: "Program", show: canManageContent },
     { id: "team", label: "Ekip Yönetimi", show: canManageContent },
     { id: "content", label: "Site İçerikleri", show: canManageContent || canPostAnnouncements },
@@ -663,7 +663,7 @@ export default function AdminPanel({
     announcements: { title: "Duyuru Yönetimi", desc: "Çoklu kategori desteğiyle duyuru oluşturun, düzenleyin ve yayımlayın." },
     feedback: { title: "Feedback", desc: "Katılımcı puanlamaları, öneri ve şikâyetler." },
     gossip: { title: "AnaGossipKutusu", desc: "Anonim gönderileri onaylayın, reddedin veya silin." },
-    commissions: { title: "Komitelar", desc: "Komite içeriklerini, 1–3 başkanı ve başlıkları düzenleyin." },
+    commissions: { title: "Komiteler", desc: "Komite içeriklerini, 1–3 başkanı ve başlıkları düzenleyin." },
     program: { title: "Program", desc: "Etkinlik günlerini ve oturum zaman çizelgesini yönetin." },
     team: { title: "Ekip Yönetimi", desc: "Ekip başkanlarını, üyeleri ve konuşmacıları tek yerden yönetin." },
     content: { title: "Site İçerikleri", desc: "Duyurular, sponsorlar ve hukuki metin taslakları." },
@@ -1190,7 +1190,7 @@ export default function AdminPanel({
             </div>
 
             <div className="admin-panel-box">
-              <h2>Mevcut Komitelar ({commissions.length})</h2>
+              <h2>Mevcut Komiteler ({commissions.length})</h2>
               <div className="admin-list">
                 {commissions.map((c) => (
                   <div key={c.id} className="admin-record">

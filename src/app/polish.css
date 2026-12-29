@@ -951,6 +951,14 @@ footer,
   border-right: 1.5px solid #cfe3f7;
 }
 
+.admin-sidebar .btn,
+.admin-sidebar .button {
+  padding: 9px 14px;
+  font-size: 13.5px;
+  border-width: 2px;
+  box-shadow: 2px 2px 0 var(--navy-deep);
+}
+
 .admin-panel-box,
 .admin-stat-card,
 .admin-card {

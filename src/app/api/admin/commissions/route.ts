@@ -45,6 +45,21 @@ export async function GET() {
   const sql = neon(process.env.DATABASE_URL!);
 
   try {
+    await sql`
+      CREATE TABLE IF NOT EXISTS commissions (
+        id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+        slug text NOT NULL UNIQUE,
+        name text NOT NULL,
+        description text NOT NULL DEFAULT '',
+        president_name text NOT NULL DEFAULT '',
+        presidents jsonb NOT NULL DEFAULT '[]'::jsonb,
+        topics jsonb NOT NULL DEFAULT '[]'::jsonb,
+        sort_order integer NOT NULL DEFAULT 0,
+        visible boolean NOT NULL DEFAULT true,
+        created_at timestamptz NOT NULL DEFAULT now(),
+        updated_at timestamptz NOT NULL DEFAULT now()
+      )
+    `;
     await sql`ALTER TABLE commissions ADD COLUMN IF NOT EXISTS presidents JSONB NOT NULL DEFAULT '[]'::jsonb`;
     await ensureCurrentCommissions(sql);
     const commissions = await sql`
