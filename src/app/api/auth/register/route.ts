@@ -98,8 +98,20 @@ export async function POST(request: Request) {
     );
   } catch (err) {
     console.error("Register error:", err);
+    if (!process.env.DATABASE_URL) {
+      return Response.json(
+        { error: "Sunucuda DATABASE_URL tanımlı değil. Vercel Environment Variables ayarlayıp Redeploy edin." },
+        { status: 500 },
+      );
+    }
+    const rawMsg = err instanceof Error ? err.message : "";
+    const detail = rawMsg.replace(/postgresql:\/\/\S+/gi, "[db-url]").slice(0, 180);
     return Response.json(
-      { error: "Kayıt sırasında bir hata oluştu. Veritabanı migration dosyasının çalıştırıldığından emin olun." },
+      {
+        error: detail
+          ? `Kayıt sırasında hata oluştu: ${detail}`
+          : "Kayıt sırasında bir hata oluştu. Veritabanı bağlantısını ve migration durumunu kontrol edin.",
+      },
       { status: 500 },
     );
   }
