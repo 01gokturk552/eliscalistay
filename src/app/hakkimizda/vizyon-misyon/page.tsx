@@ -5,7 +5,7 @@ import HakkimizdaTabs from "@/components/hakkimizda-tabs";
 
 export const metadata: Metadata = {
   title: "Vizyon ve Misyon",
-  description: "ELİS ULUSAL FORUM vizyonu ve misyonu.",
+  description: "ELİS ÇALIŞTAY vizyonu ve misyonu.",
 };
 
 export default function VizyonMisyonPage() {
@@ -28,7 +28,7 @@ export default function VizyonMisyonPage() {
             <span className="eyebrow">Vizyon</span>
             <h2 className="section-heading">Prestijli akademik forum olmak.</h2>
             <p>
-              ELİS Ulusal Forum olarak vizyonumuz; gençlerin akademik birikimlerini, eleştirel düşünme becerilerini ve entelektüel perspektiflerini geliştirebildikleri, farklı görüşlerin bilimsel ve yapıcı bir zeminde buluştuğu, ulusal ve uluslararası meselelerin çok yönlü değerlendirildiği öncü bir düşünce ve tartışma platformu olmaktır.
+              ELİS Çalıştay olarak vizyonumuz; gençlerin akademik birikimlerini, eleştirel düşünme becerilerini ve entelektüel perspektiflerini geliştirebildikleri, farklı görüşlerin bilimsel ve yapıcı bir zeminde buluştuğu, ulusal ve uluslararası meselelerin çok yönlü değerlendirildiği öncü bir düşünce ve tartışma platformu olmaktır.
             </p>
             <p>
               Gençlerin yalnızca bugünün meselelerini anlamalarını değil, geleceğin toplumsal, siyasal, ekonomik ve kültürel gelişmelerine yön verebilecek donanıma sahip bireyler olarak yetişmelerini hedefliyoruz.
@@ -39,7 +39,7 @@ export default function VizyonMisyonPage() {
             <span className="eyebrow">Misyon</span>
             <h2 className="section-heading">Akademik tartışma alanı yaratmak.</h2>
             <p>
-              ELİS Ulusal Forum&apos;un misyonu; gençleri güncel ve tarihsel meseleler üzerine araştırmaya, sorgulamaya, tartışmaya ve çözüm üretmeye teşvik eden akademik bir ortam oluşturmaktır.
+              ELİS Çalıştay&apos;ın misyonu; gençleri güncel ve tarihsel meseleler üzerine araştırmaya, sorgulamaya, tartışmaya ve çözüm üretmeye teşvik eden akademik bir ortam oluşturmaktır.
             </p>
             <p>
               Bu doğrultuda farklı disiplinlerden gelen katılımcıları ortak bir düşünsel zeminde buluşturmayı, akademik tartışma kültürünü yaygınlaştırmayı, eleştirel düşünceyi güçlendirmeyi ve gençlerin toplumsal meselelere bilinçli bir perspektifle yaklaşmalarını sağlamayı amaçlıyoruz.

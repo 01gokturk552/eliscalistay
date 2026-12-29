@@ -5,7 +5,7 @@ import DuyurularPageClient from "@/components/duyurular-page";
 
 export const metadata: Metadata = {
   title: "Duyurular",
-  description: "ELİS ULUSAL FORUM genel, delege, delegasyon, ekip, akademik kadro, komisyon ve departman duyuruları.",
+  description: "ELİS ÇALIŞTAY genel, delege, delegasyon, ekip, akademik kadro, komisyon ve departman duyuruları.",
 };
 
 export const dynamic = "force-dynamic";

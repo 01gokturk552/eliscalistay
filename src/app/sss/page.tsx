@@ -5,14 +5,14 @@ import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 
 export const metadata: Metadata = {
   title: "Sıkça Sorulan Sorular",
-  description: "ELİS ULUSAL FORUM başvuru ve forum hakkında sıkça sorulan sorular.",
+  description: "ELİS ÇALIŞTAY başvuru ve forum hakkında sıkça sorulan sorular.",
 };
 export const dynamic = "force-dynamic";
 
 export default async function SssPage() {
   const { settings } = await getPublicSiteData();
   const faq = [
-    ["ELİS ULUSAL FORUM nedir?", "Gençleri akademik tartışma, araştırma, diplomasi, müzakere ve fikir üretimi etrafında bir araya getiren ulusal bir forumdur."],
+    ["ELİS ÇALIŞTAY nedir?", "Gençleri akademik tartışma, araştırma, diplomasi, müzakere ve fikir üretimi etrafında bir araya getiren çalıştaydır."],
     ["2027 teması nedir?", "Europe: Avrupa'yı tarih, kültür, diplomasi, hukuk, ekonomi, siyaset ve uluslararası ilişkiler açısından ele alıyoruz."],
     ["Kimler başvurabilir?", "Forum delege katılımı akademik tartışma ve diplomasiye ilgi duyan gençlere yöneliktir. Ekip başvurularında departman koşullarını başvuru sayfasında görebilirsin."],
     ["Etkinlik ne zaman ve nerede?", `${settings.eventDate} · ${settings.venue}`],

@@ -39,10 +39,10 @@ export default function HeroSection() {
       </div>
 
       <div className="hero-content">
-        <p className="hero-eyebrow">ELİS ULUSAL FORUM 2027</p>
+        <p className="hero-eyebrow">ELİS “SORGULAMA” ÇALIŞTAYI 2027</p>
         <h1>
           ELİS
-          <span>ULUSAL FORUM</span>
+          <span>ÇALIŞTAY</span>
         </h1>
         <p className="hero-subtitle">
           Uluslararası perspektif, akademik düşünce ve güçlü fikirlerin buluşma noktası.

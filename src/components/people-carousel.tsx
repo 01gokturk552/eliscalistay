@@ -62,8 +62,8 @@ export function PersonCarousel({
         tabIndex={0}
         aria-label={
           kind === "team"
-            ? "ELİS ULUSAL FORUM ekip üyeleri"
-            : "ELİS ULUSAL FORUM konuşmacıları"
+            ? "ELİS ÇALIŞTAY ekip üyeleri"
+            : "ELİS ÇALIŞTAY konuşmacıları"
         }
       >
         {people.map((person, index) => (

@@ -1,6 +1,6 @@
-import { currentUser } from "@clerk/nextjs/server";
 import { headers } from "next/headers";
 import { getSql } from "@/lib/db";
+import { getSessionUser } from "@/lib/custom-auth";
 import {
   isApplicationDepartment,
   type ApplicationDepartmentId,
@@ -17,6 +17,9 @@ export type PanelAccess =
       canManageContent: boolean;
       canReviewApplications: boolean;
       canPostAnnouncements: boolean;
+      canManageRoles: boolean;
+      permissions: string[];
+      customRoles: { id: string; name: string; color: string }[];
       name: string;
       memberId: string | null;
     }
@@ -32,51 +35,24 @@ function getClientIp(forwarded: string | null, realIp: string | null) {
 }
 
 export async function getPanelAccess(): Promise<PanelAccess> {
-  if (
-    !process.env.CLERK_SECRET_KEY ||
-    !process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ||
-    !process.env.ADMIN_EMAILS
-  ) {
+  const nativeUser = await getSessionUser();
+  if (!nativeUser) {
     return {
       ok: false,
-      status: 503,
-      message: "Admin authentication is not configured.",
+      status: 401,
+      message: "Oturum açmanız gerekiyor.",
     };
   }
 
-  const user = await currentUser();
-  if (!user) {
-    return { ok: false, status: 401, message: "Sign in is required." };
-  }
+  const perms = nativeUser.permissions;
+  const isOwner = nativeUser.isOwner;
+  const hasAdminPanel = isOwner || perms.includes("admin.access");
 
-  const verifiedEmail = user.emailAddresses.find(
-    (email) => email.verification?.status === "verified",
-  );
-  if (!verifiedEmail) {
-    return { ok: false, status: 403, message: "Doğrulanmış e-posta gerekli." };
-  }
-
-  const email = verifiedEmail.emailAddress.toLowerCase();
-  const name =
-    [user.firstName, user.lastName].filter(Boolean).join(" ").trim() ||
-    email.split("@")[0];
-  const ownerEmails = new Set(
-    process.env.ADMIN_EMAILS.split(",")
-      .map((item) => item.trim().toLowerCase())
-      .filter(Boolean),
-  );
-
-  if (ownerEmails.has(email)) {
+  if (!hasAdminPanel) {
     return {
-      ok: true,
-      email,
-      role: "owner",
-      department: null,
-      canManageContent: true,
-      canReviewApplications: true,
-      canPostAnnouncements: true,
-      name,
-      memberId: null,
+      ok: false,
+      status: 403,
+      message: "Yönetim paneli için gerekli rol yetkiniz bulunmuyor.",
     };
   }
 
@@ -86,73 +62,49 @@ export async function getPanelAccess(): Promise<PanelAccess> {
     headerList.get("x-real-ip"),
   );
 
-  let member: Record<string, unknown> | undefined;
+  // Opsiyonel panel_members departman eşleştirmesi
+  let department: ApplicationDepartmentId | null = null;
   try {
     const sql = getSql();
     const rows = await sql`
-      SELECT id, email, role, department, allowed_ips
-      FROM panel_members
-      WHERE lower(email) = ${email}
-      LIMIT 1
+      SELECT id, department FROM panel_members WHERE lower(email) = ${nativeUser.email} LIMIT 1
     `;
-    member = rows[0] as Record<string, unknown> | undefined;
+    const member = rows[0] as Record<string, unknown> | undefined;
+    if (member) {
+      if (member.department && isApplicationDepartment(member.department)) {
+        department = member.department;
+      }
+      await sql`
+        UPDATE panel_members
+        SET last_ip = ${ip || null}, last_seen_at = now()
+        WHERE id = ${String(member.id)}
+      `;
+    }
   } catch {
-    return {
-      ok: false,
-      status: 503,
-      message: "Panel üyeleri yüklenemedi.",
-    };
-  }
-  if (!member) {
-    return { ok: false, status: 403, message: "Admin access is not allowed." };
+    // panel_members opsiyoneldir
   }
 
-  const allowedIps = Array.isArray(member.allowed_ips)
-    ? member.allowed_ips.map(String)
-    : [];
-  if (allowedIps.length > 0 && (!ip || !allowedIps.includes(ip))) {
-    return {
-      ok: false,
-      status: 403,
-      message: "Bu IP adresinden erişim izniniz yok.",
-    };
-  }
-
-  const role = String(member.role) as PanelRole;
-  const department =
-    member.department && isApplicationDepartment(member.department)
-      ? member.department
-      : null;
-
-  if ((role === "president" || role === "member") && !department) {
-    return {
-      ok: false,
-      status: 403,
-      message: "Üye departmanı tanımlanmamış.",
-    };
-  }
-
-  try {
-    const sql = getSql();
-    await sql`
-      UPDATE panel_members
-      SET last_ip = ${ip || null}, last_seen_at = now()
-      WHERE id = ${String(member.id)}
-    `;
-  } catch {
-    // Son görülme kaydı kritik değil; erişim akışını bozma.
-  }
+  const panelRole: PanelRole = isOwner
+    ? "owner"
+    : perms.includes("content.manage") || perms.includes("settings.manage")
+    ? "admin"
+    : perms.includes("applications.review")
+    ? "president"
+    : "member";
 
   return {
     ok: true,
-    email,
-    role,
+    email: nativeUser.email,
+    role: panelRole,
     department,
-    canManageContent: role === "admin",
-    canReviewApplications: role === "president",
-    canPostAnnouncements: role !== "member",
-    name,
-    memberId: String(member.id),
+    canManageContent: isOwner || perms.includes("content.manage"),
+    canReviewApplications: isOwner || perms.includes("applications.review"),
+    canPostAnnouncements: isOwner || perms.includes("announcements.publish"),
+    canManageRoles: isOwner || perms.includes("roles.manage") || perms.includes("users.manage"),
+    permissions: perms,
+    customRoles: nativeUser.roles.map((r) => ({ id: r.id, name: r.name, color: r.color })),
+    name: nativeUser.fullName,
+    memberId: nativeUser.id,
   };
 }
 

@@ -1,25 +1,30 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
 
 :root {
-  /* Minimal App-Style Design System */
+  /* ELİS Koyu Lacivert, Deniz Mavisi & Net Beyaz Tasarım Sistemi */
   --bg: #ffffff;
-  --bg-subtle: #fafafa;
-  --bg-muted: #f4f4f5;
-  --ink: #0a0a0a;
-  --ink-soft: #262626;
-  --muted: #525252;
-  --muted-light: #737373;
-  --muted-xlight: #a3a3a3;
-  --border: #e5e5e5;
-  --border-strong: #d4d4d4;
+  --bg-subtle: #f4f8fc;
+  --bg-muted: #eaf2fa;
+  --navy: #06142e;
+  --navy-soft: #0b2247;
+  --sea: #0284c7;
+  --sea-bright: #0ea5e9;
+  --sea-light: #38bdf8;
+  --ink: #06142e;
+  --ink-soft: #102a52;
+  --muted: #3f5878;
+  --muted-light: #647b99;
+  --muted-xlight: #94a8c2;
+  --border: #d5e3f2;
+  --border-strong: #b3cae3;
   --white: #ffffff;
-  --off-white: #fafafa;
-  --danger: #171717;
-  --danger-bg: #f4f4f5;
-  --success: #0a0a0a;
-  --success-bg: #f4f4f5;
-  --warning: #404040;
-  --warning-bg: #f5f5f5;
+  --off-white: #f8fbff;
+  --danger: #991b1b;
+  --danger-bg: #fee2e2;
+  --success: #0369a1;
+  --success-bg: #e0f2fe;
+  --warning: #0b2247;
+  --warning-bg: #e0f2fe;
 
   /* Typography */
   --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -52,8 +57,8 @@
 
   /* Legacy variable aliases for unmigrated subcomponents */
   --line: var(--border);
-  --gold: var(--ink);
-  --accent: var(--ink);
+  --gold: var(--sea);
+  --accent: var(--sea);
   --space-xs: var(--s-1);
   --space-sm: var(--s-2);
   --space-md: var(--s-4);

@@ -3,9 +3,9 @@ import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 
 export const metadata: Metadata = {
-  title: "KVKK Aydınlatma Metni | ELİS Ulusal Forum",
+  title: "KVKK Aydınlatma Metni | ELİS Çalıştay",
   description:
-    "ELİS Ulusal Forum delege, delegasyon ve ekip başvuruları, forum katılımı, geri bildirim ve paylaşım süreçleri kapsamında 6698 sayılı KVKK uyarınca hazırlanan aydınlatma metni taslağı.",
+    "ELİS Çalıştay delege, delegasyon ve ekip başvuruları, forum katılımı, geri bildirim ve paylaşım süreçleri kapsamında 6698 sayılı KVKK uyarınca hazırlanan aydınlatma metni taslağı.",
 };
 
 export default function AydinlatmaPage() {
@@ -33,7 +33,7 @@ export default function AydinlatmaPage() {
             <p>
               Bu aydınlatma metni; gençleri akademik tartışma, araştırma,
               diplomasi ve müzakere etrafında bir araya getiren{" "}
-              <strong>ELİS Ulusal Forum</strong> kapsamında yürütülen delege,
+              <strong>ELİS Çalıştay</strong> kapsamında yürütülen delege,
               delegasyon ve ekip başvuruları, komisyon çalışmaları, etkinlik
               katılımı ve giriş doğrulama işlemleri ile fotoğraf/video
               kayıtları, geri bildirim formu ve paylaşım alanı (
@@ -52,7 +52,7 @@ export default function AydinlatmaPage() {
           <div className="content-block">
             <h2>01 – İşlenen Kişisel Veriler</h2>
             <p>
-              ELİS Ulusal Forum internet sitesi ve etkinlik süreçlerinde
+              ELİS Çalıştay internet sitesi ve etkinlik süreçlerinde
               yalnızca başvuru, katılım veya etkileşim türünüze bağlı olarak
               gerçekten toplanan kişisel veriler işlenmektedir:
             </p>
@@ -200,7 +200,7 @@ export default function AydinlatmaPage() {
             </p>
             <ul>
               <li>
-                <strong>ELİS Ulusal Forum Organizasyon Ekibi:</strong> Başvuru
+                <strong>ELİS Çalıştay Organizasyon Ekibi:</strong> Başvuru
                 değerlendirme, akademik yerleştirme ve etkinlik operasyonları
                 kapsamında yetkili yönetim birimleri ile yalnızca ilgili
                 departman sorumluları.
@@ -210,7 +210,7 @@ export default function AydinlatmaPage() {
                 İnternet sitesinin barındırılması, veritabanı yönetimi, yetkili
                 panel kimlik doğrulaması ve bilgilendirme e-postalarının
                 iletilmesi amacıyla kullanılan teknik hizmet sağlayıcıları
-                (mevcut projede kullanılan altyapı: Vercel, Neon, Clerk ve
+                (mevcut projede kullanılan altyapı: Vercel, veritabanı altyapısı, siteye özgü oturum sistemi ve
                 yapılandırılan e-posta hizmeti — [Doğrulanacak: Aktarım yapılan
                 sağlayıcıların güncel listesi ve sözleşmesel güvenceleri]).
               </li>
@@ -279,7 +279,7 @@ export default function AydinlatmaPage() {
               </li>
             </ul>
             <p>
-              <strong>18 Yaş Altı Katılımcılar:</strong> ELİS Ulusal Forum&rsquo;a
+              <strong>18 Yaş Altı Katılımcılar:</strong> ELİS Çalıştay&rsquo;a
               18 yaşın altındaki öğrencilerin başvurması hâlinde, aydınlatma ve
               gereken durumlarda açık rıza süreçlerinin yasal temsilci
               (veli/vasi) bilgisi ve onayıyla yürütülmesi esas alınır
@@ -312,7 +312,7 @@ export default function AydinlatmaPage() {
               uyarınca silinir, yok edilir veya anonim hâle getirilir.
             </p>
             <p>
-              Kesin saklama süreleri, ELİS Ulusal Forum&rsquo;un hukuki statüsü
+              Kesin saklama süreleri, ELİS Çalıştay&rsquo;ın hukuki statüsü
               ve yasal zamanaşımı süreleri doğrultusunda veri sorumlusu ve
               hukuk danışmanı tarafından onaylanarak doldurulmalıdır:
             </p>
@@ -429,7 +429,7 @@ export default function AydinlatmaPage() {
               <Link href="/iletisim">/iletisim</Link>
             </p>
             <p>
-              Bu metin, mevzuat değişiklikleri veya ELİS Ulusal Forum süreçleri
+              Bu metin, mevzuat değişiklikleri veya ELİS Çalıştay süreçleri
               güncellendikçe revize edilebilir. Güncel sürüm her zaman{" "}
               <Link href="/aydinlatma">/aydinlatma</Link> adresinde yayımlanır.
             </p>

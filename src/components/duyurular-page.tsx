@@ -59,7 +59,7 @@ export default function DuyurularPageClient({
             <span className="eyebrow">Duyurular</span>
             <h1>Güncel Duyurular</h1>
             <p className="page-lead">
-              ELİS Ulusal Forum genel, akademik, delege ve departman duyuruları.
+              ELİS Çalıştay genel, akademik, delege ve departman duyuruları.
               Yalnızca yayımlanan ve seçtiğiniz kategoriye ait duyurular listelenir.
             </p>
           </header>

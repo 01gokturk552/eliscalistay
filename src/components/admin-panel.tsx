@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { SignOutButton } from "@clerk/nextjs";
+import { SignOutButton } from "@/components/sign-out-button";
 import Image from "next/image";
 import Link from "next/link";
 import QRCode from "qrcode";
@@ -591,8 +591,8 @@ export default function AdminPanel({
       slug: String(values.get("slug") ?? "").trim(),
       name: String(values.get("name") ?? "").trim(),
       description: String(values.get("description") ?? "").trim(),
-      presidentName: formatCommissionPresidentNames(commissionPresidents.map((p) => ({ firstName: p.firstName.trim(), lastName: p.lastName.trim(), role: p.role.trim() || "Komisyon Başkanı", imageUrl: p.imageUrl.trim() })).filter((p) => p.firstName || p.lastName).slice(0, 3)),
-      presidents: commissionPresidents.map((p) => ({ firstName: p.firstName.trim(), lastName: p.lastName.trim(), role: p.role.trim() || "Komisyon Başkanı", imageUrl: p.imageUrl.trim() })).filter((p) => p.firstName || p.lastName).slice(0, 3),
+      presidentName: formatCommissionPresidentNames(commissionPresidents.map((p) => ({ firstName: p.firstName.trim(), lastName: p.lastName.trim(), role: p.role.trim() || "Komite Başkanı", imageUrl: p.imageUrl.trim() })).filter((p) => p.firstName || p.lastName).slice(0, 3)),
+      presidents: commissionPresidents.map((p) => ({ firstName: p.firstName.trim(), lastName: p.lastName.trim(), role: p.role.trim() || "Komite Başkanı", imageUrl: p.imageUrl.trim() })).filter((p) => p.firstName || p.lastName).slice(0, 3),
       topics,
       sortOrder: Number(values.get("sortOrder") ?? 0),
       visible: values.get("visible") === "on",
@@ -614,7 +614,7 @@ export default function AdminPanel({
         setCommissionPresidents([]);
       }
       form.reset();
-    }, editingCommission ? "Komisyon güncellendi." : "Komisyon eklendi.");
+    }, editingCommission ? "Komite güncellendi." : "Komite eklendi.");
   }
 
   // Computed Metrics
@@ -631,7 +631,7 @@ export default function AdminPanel({
     { id: "announcements", label: "Duyuru Yönetimi", badge: announcements.length, show: canManageContent || canPostAnnouncements },
     { id: "feedback", label: "Feedback", badge: feedback.length, show: canManageContent },
     { id: "gossip", label: "AnaGossipKutusu", badge: pendingGossipCount || undefined, show: canManageContent },
-    { id: "commissions", label: "Komisyonlar", show: canManageContent },
+    { id: "commissions", label: "Komitelar", show: canManageContent },
     { id: "program", label: "Program", show: canManageContent },
     { id: "team", label: "Ekip Yönetimi", show: canManageContent },
     { id: "content", label: "Site İçerikleri", show: canManageContent || canPostAnnouncements },
@@ -663,7 +663,7 @@ export default function AdminPanel({
     announcements: { title: "Duyuru Yönetimi", desc: "Çoklu kategori desteğiyle duyuru oluşturun, düzenleyin ve yayımlayın." },
     feedback: { title: "Feedback", desc: "Katılımcı puanlamaları, öneri ve şikâyetler." },
     gossip: { title: "AnaGossipKutusu", desc: "Anonim gönderileri onaylayın, reddedin veya silin." },
-    commissions: { title: "Komisyonlar", desc: "Komisyon içeriklerini, 1–3 başkanı ve başlıkları düzenleyin." },
+    commissions: { title: "Komitelar", desc: "Komite içeriklerini, 1–3 başkanı ve başlıkları düzenleyin." },
     program: { title: "Program", desc: "Etkinlik günlerini ve oturum zaman çizelgesini yönetin." },
     team: { title: "Ekip Yönetimi", desc: "Ekip başkanlarını, üyeleri ve konuşmacıları tek yerden yönetin." },
     content: { title: "Site İçerikleri", desc: "Duyurular, sponsorlar ve hukuki metin taslakları." },
@@ -675,7 +675,7 @@ export default function AdminPanel({
       {/* Desktop Compact Sidebar */}
       <aside className="admin-sidebar" aria-label="Yönetim menüsü">
         <Link href="/" className="admin-brand">
-          <Image src="/elis-ulusal-forum-logo.png" alt="ELİS ULUSAL FORUM" width={32} height={32} />
+          <Image src="/elis-calistay-logo.png" alt="ELİS ÇALIŞTAY" width={32} height={32} />
           <div className="admin-brand-text">
             <strong>ELİS Admin</strong>
             <span>{roleLabel}</span>
@@ -719,7 +719,7 @@ export default function AdminPanel({
       {/* Mobile Top Bar + Tab Strip */}
       <div className="admin-mobile-bar">
         <Link href="/" className="mobile-brand">
-          <Image src="/elis-ulusal-forum-logo.png" alt="ELİS" width={24} height={24} />
+          <Image src="/elis-calistay-logo.png" alt="ELİS" width={24} height={24} />
           <span>ELİS Admin</span>
         </Link>
         <SignOutButton redirectUrl="/admin/sign-in">
@@ -1135,7 +1135,7 @@ export default function AdminPanel({
         {activeTab === "commissions" && canManageContent && (
           <div>
             <div className="admin-panel-box">
-              <h2>{editingCommission ? `Düzenle: ${editingCommission.name}` : "Yeni Komisyon Ekle"}</h2>
+              <h2>{editingCommission ? `Düzenle: ${editingCommission.name}` : "Yeni Komite Ekle"}</h2>
               <form
                 key={editingCommission?.id || "new-commission"}
                 onSubmit={saveCommission}
@@ -1143,7 +1143,7 @@ export default function AdminPanel({
               >
                 <div className="form-grid-2">
                   <label>
-                    Komisyon Adı
+                    Komite Adı
                     <input name="name" defaultValue={editingCommission?.name || ""} required />
                   </label>
                   <label>
@@ -1174,7 +1174,7 @@ export default function AdminPanel({
                 </label>
                 <div style={{ display: "flex", gap: 8 }}>
                   <button type="submit" className="btn btn-primary btn-sm" disabled={saving}>
-                    {editingCommission ? "Güncelle" : "Komisyon Ekle"}
+                    {editingCommission ? "Güncelle" : "Komite Ekle"}
                   </button>
                   {editingCommission && (
                     <button
@@ -1190,7 +1190,7 @@ export default function AdminPanel({
             </div>
 
             <div className="admin-panel-box">
-              <h2>Mevcut Komisyonlar ({commissions.length})</h2>
+              <h2>Mevcut Komitelar ({commissions.length})</h2>
               <div className="admin-list">
                 {commissions.map((c) => (
                   <div key={c.id} className="admin-record">

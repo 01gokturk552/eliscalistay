@@ -4,8 +4,8 @@ import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { OFFICIAL_EMAILS } from "@/lib/official-emails";
 
 export const metadata: Metadata = {
-  title: "Katılım Bilgileri | ELİS Ulusal Forum",
-  description: "ELİS Ulusal Forum 2027 katılım, ücret ve iptal bilgileri.",
+  title: "Katılım Bilgileri | ELİS Çalıştay",
+  description: "ELİS Çalıştay 2027 katılım, ücret ve iptal bilgileri.",
 };
 export const dynamic = "force-dynamic";
 
@@ -21,7 +21,7 @@ export default async function KatilimPage() {
       <main className="section-wrap page-hero">
         <div className="section-label">
           <span>KATILIM</span>
-          <span>ELİS ULUSAL FORUM 2027</span>
+          <span>ELİS “SORGULAMA” ÇALIŞTAYI 2027</span>
         </div>
         <div className="page-heading">
           <div>

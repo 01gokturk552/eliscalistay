@@ -83,7 +83,7 @@ const quickLinks = [
   },
   {
     href: "/komisyonlar",
-    title: "Komisyonlar",
+    title: "Komiteler",
     desc: "9 akademik komite, kapaklar ve gündem başlıkları.",
   },
   {
@@ -144,11 +144,11 @@ export default function PublicHome() {
 
               <h1 className="brand-display-title">
                 <span className="brand-display-main">ELİS</span>
-                <span className="brand-display-sub">ULUSAL FORUM</span>
+                <span className="brand-display-sub">ÇALIŞTAY</span>
               </h1>
 
               <p className="page-lead">
-                Gençleri akademik tartışma, araştırma, diplomasi, müzakere ve fikir üretimi etrafında bir araya getiren ulusal forum.
+                Gençleri akademik tartışma, araştırma, diplomasi, müzakere ve fikir üretimi etrafında bir araya getiren çalıştay.
               </p>
 
               <div className="home-meta-row">

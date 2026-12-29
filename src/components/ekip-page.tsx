@@ -91,7 +91,7 @@ export default function EkipPage() {
             <span className="eyebrow">Ekibimiz</span>
             <h1>Organizasyon Şeması</h1>
             <p className="page-lead">
-              ELİS ULUSAL FORUM yönetim kademeleri ve akademik komisyon başkanları.
+              ELİS ÇALIŞTAY yönetim kademeleri ve akademik komisyon başkanları.
               Ekibimize katılmak için{" "}
               <Link href="/basvuru/ekip" style={{ color: "var(--ink)", textDecoration: "underline", textUnderlineOffset: 3 }}>
                 ekip başvuru sayfasını
@@ -101,15 +101,15 @@ export default function EkipPage() {
           </header>
 
           {/* HIERARCHICAL MONOCHROME ORGANIZATION CHART */}
-          <section className="org-chart" aria-label="ELİS Ulusal Forum Organizasyon Şeması">
+          <section className="org-chart" aria-label="ELİS Çalıştay Organizasyon Şeması">
             {/* EN ÜST KADEME: GK — ELİS LOGO — GK */}
             <div className="org-tier org-tier-top">
               <OrgPersonBox label="GK" person={gkLeft} variant="top" />
               <div className="org-tier-top-connector" aria-hidden="true" />
               <div className="org-logo-hub">
                 <Image
-                  src="/elis-ulusal-forum-logo.png"
-                  alt="ELİS ULUSAL FORUM"
+                  src="/elis-calistay-logo.png"
+                  alt="ELİS ÇALIŞTAY"
                   width={120}
                   height={120}
                   priority
@@ -217,7 +217,7 @@ export default function EkipPage() {
               {/* Akademik Kadro (Akademi Başkanlarına doğrudan bağlı) */}
               <div className="org-tier org-tier-header org-tier-secondary">
                 <div className="org-section-banner org-section-banner-secondary">
-                  <span>Komisyon Başkanları</span>
+                  <span>Komite Başkanları</span>
                   <h2>Akademik Kadro</h2>
                 </div>
               </div>
@@ -256,7 +256,7 @@ export default function EkipPage() {
                                 </div>
                                 <strong className="org-sub-name">{fullName}</strong>
                                 <span className="org-sub-role">
-                                  {pres.role || "Komisyon Başkanı"}
+                                  {pres.role || "Komite Başkanı"}
                                 </span>
                               </div>
                             );

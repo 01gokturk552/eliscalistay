@@ -153,7 +153,7 @@ export default function FeedbackPage() {
               <span className="tag tag-success" style={{ marginBottom: 12 }}>Gönderildi</span>
               <h2 style={{ fontSize: 20, margin: "0 0 8px" }}>Geri bildiriminiz alındı</h2>
               <p style={{ marginBottom: 20 }}>
-                Görüşleriniz ELİS ULUSAL FORUM’un kalitesini artırmamız için yalnızca yönetim panelinde değerlendirilecektir.
+                Görüşleriniz ELİS ÇALIŞTAY’ın kalitesini artırmamız için yalnızca yönetim panelinde değerlendirilecektir.
               </p>
               <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
                 <button type="button" className="btn btn-primary btn-sm" onClick={() => setSuccess(false)}>

@@ -14,7 +14,7 @@ import {
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Katılımcı Doğrulama | ELİS ULUSAL FORUM",
+  title: "Katılımcı Doğrulama | ELİS ÇALIŞTAY",
   robots: { index: false, follow: false },
 };
 
@@ -34,8 +34,8 @@ export default async function KapiPage({
     return (
       <main className="admin-access-page">
         <section className="admin-access-card">
-          <Link className="wordmark" href="/" aria-label="ELİS ULUSAL FORUM ana sayfa">
-            <Image className="brand-logo" src="/elis-ulusal-forum-logo.png" alt="ELİS ULUSAL FORUM" width={768} height={768} />
+          <Link className="wordmark" href="/" aria-label="ELİS ÇALIŞTAY ana sayfa">
+            <Image className="brand-logo" src="/elis-calistay-logo.png" alt="ELİS ÇALIŞTAY" width={768} height={768} />
           </Link>
           <h1>Bu alana erişim izniniz yok.</h1>
           <p>{access.message}</p>
@@ -74,9 +74,9 @@ export default async function KapiPage({
   return (
     <main className="kapi-page">
       <header className="kapi-header">
-        <Link className="wordmark" href="/" aria-label="ELİS ULUSAL FORUM ana sayfa">
+        <Link className="wordmark" href="/" aria-label="ELİS ÇALIŞTAY ana sayfa">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="brand-logo" src="/elis-ulusal-forum-logo.png" alt="ELİS ULUSAL FORUM" />
+          <img className="brand-logo" src="/elis-calistay-logo.png" alt="ELİS ÇALIŞTAY" />
         </Link>
         <Link className="admin-back-link" href="/admin">← Panele dön</Link>
       </header>

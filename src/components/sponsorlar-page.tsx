@@ -17,7 +17,7 @@ export default function SponsorlarPage() {
             <span className="eyebrow">Destekçilerimiz</span>
             <h1>Sponsorlarımız</h1>
             <p className="page-lead">
-              ELİS Ulusal Forum&apos;un hayata geçirilmesine katkı sağlayan kurum, kuruluş ve destekçilerimiz.
+              ELİS Çalıştay&apos;ın hayata geçirilmesine katkı sağlayan kurum, kuruluş ve destekçilerimiz.
             </p>
           </header>
 
@@ -183,7 +183,7 @@ export default function SponsorlarPage() {
                     Sponsorluk ve İş Birliği
                   </h2>
                   <p style={{ margin: 0, fontSize: 13.5, color: "var(--muted)" }}>
-                    ELİS Ulusal Forum&apos;a destek olmak için Finans Ekibimizle iletişime geçebilirsiniz.
+                    ELİS Çalıştay&apos;a destek olmak için Finans Ekibimizle iletişime geçebilirsiniz.
                   </p>
                 </div>
                 <a

@@ -27,7 +27,7 @@ export async function sendSmtpEmail(input: {
   const transporter = nodemailer.createTransport(smtpConfig);
 
   const mailOptions = {
-    from: `"ELİS ULUSAL FORUM" <${smtpConfig.auth.user}>`,
+    from: `"ELİS ÇALIŞTAY" <${smtpConfig.auth.user}>`,
     to: Array.isArray(input.to) ? input.to.join(', ') : input.to,
     subject: input.subject,
     text: input.body,

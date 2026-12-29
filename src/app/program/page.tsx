@@ -5,7 +5,7 @@ import ProgramView, { type ProgramEntry } from "@/components/program-view";
 
 export const metadata: Metadata = {
   title: "Program",
-  description: "ELİS ULUSAL FORUM 2027 etkinlik programı.",
+  description: "ELİS “SORGULAMA” ÇALIŞTAYI 2027 etkinlik programı.",
 };
 export const dynamic = "force-dynamic";
 

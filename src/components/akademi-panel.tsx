@@ -3,8 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { SignOutButton } from "@clerk/nextjs";
-import { neon } from "@neondatabase/serverless";
+import { SignOutButton } from "@/components/sign-out-button";
 
 type CommissionRecord = {
   id: string;
@@ -22,6 +21,8 @@ type CommissionRecord = {
 interface AkademiPanelProps {
   email: string;
   name: string;
+  commissionSlug?: string | null;
+  role?: string;
 }
 
 export default function AkademiPanel({ email, name }: AkademiPanelProps) {
@@ -42,25 +43,15 @@ export default function AkademiPanel({ email, name }: AkademiPanelProps) {
     setLoading(true);
     setError("");
     try {
-      const sql = neon(process.env.DATABASE_URL!);
-      const result = await sql`
-        SELECT
-          id,
-          slug,
-          name,
-          description,
-          president_name as "presidentName",
-          topics,
-          sort_order as "sortOrder",
-          visible,
-          created_at as "createdAt",
-          updated_at as "updatedAt"
-        FROM commissions
-        ORDER BY sort_order ASC
-      `;
-      setCommissions(result as CommissionRecord[]);
+      const response = await fetch("/api/admin/commissions", { cache: "no-store" });
+      if (!response.ok) {
+        const payload = (await response.json().catch(() => null)) as { error?: string } | null;
+        throw new Error(payload?.error || "Komiteler yüklenemedi.");
+      }
+      const result = (await response.json()) as CommissionRecord[];
+      setCommissions(result);
     } catch (loadError) {
-      setError(loadError instanceof Error ? loadError.message : "Komisyonlar yüklenemedi.");
+      setError(loadError instanceof Error ? loadError.message : "Komiteler yüklenemedi.");
     } finally {
       setLoading(false);
     }
@@ -70,17 +61,20 @@ export default function AkademiPanel({ email, name }: AkademiPanelProps) {
     setSaving(true);
     setError("");
     try {
-      const sql = neon(process.env.DATABASE_URL!);
-      await sql`
-        UPDATE commissions
-        SET president_name = ${presidentName}, topics = ${JSON.stringify(topics)}, updated_at = NOW()
-        WHERE id = ${id}
-      `;
-      setNotice("Komisyon güncellendi.");
+      const response = await fetch(`/api/admin/commissions/${encodeURIComponent(id)}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ presidentName, topics }),
+      });
+      if (!response.ok) {
+        const payload = (await response.json().catch(() => null)) as { error?: string } | null;
+        throw new Error(payload?.error || "Komite güncellenemedi.");
+      }
+      setNotice("Komite güncellendi.");
       await loadCommissions();
       setEditingCommission(null);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Komisyon güncellenemedi.");
+      setError(err instanceof Error ? err.message : "Komite güncellenemedi.");
     } finally {
       setSaving(false);
     }
@@ -107,8 +101,8 @@ export default function AkademiPanel({ email, name }: AkademiPanelProps) {
   return (
     <>
       <header className="admin-topbar">
-        <Link className="wordmark" href="/" aria-label="ELİS ULUSAL FORUM ana sayfa">
-          <Image className="brand-logo" src="/elis-ulusal-forum-logo.png" alt="ELİS ULUSAL FORUM" width={768} height={768} />
+        <Link className="wordmark" href="/" aria-label="ELİS ÇALIŞTAY ana sayfa">
+          <Image className="brand-logo" src="/elis-calistay-logo.png" alt="ELİS ÇALIŞTAY" width={768} height={768} />
         </Link>
         <div className="admin-user">
           <span>{name || email}</span>
@@ -121,10 +115,10 @@ export default function AkademiPanel({ email, name }: AkademiPanelProps) {
       <main className="admin-shell">
         <div className="admin-layout">
           <aside className="admin-sidebar">
-            <p className="eyebrow">ELİS ULUSAL FORUM / AKADEMİ</p>
+            <p className="eyebrow">ELİS ÇALIŞTAY / AKADEMİ</p>
             <h1>Akademi<br /><span>Paneli.</span></h1>
             <nav aria-label="Yönetim bölümleri">
-              <button className="admin-nav-link is-active">Komisyonlar</button>
+              <button className="admin-nav-link is-active">Komitelar</button>
             </nav>
             <Link className="admin-back-link" href="/">← Siteyi görüntüle</Link>
           </aside>
@@ -133,7 +127,7 @@ export default function AkademiPanel({ email, name }: AkademiPanelProps) {
             <div className="admin-content-heading">
               <div>
                 <p className="eyebrow">KOMİSYONLARI YÖNET</p>
-                <h2>Komisyonlar</h2>
+                <h2>Komitelar</h2>
               </div>
               <button type="button" className="admin-refresh" onClick={() => void loadCommissions()}>
                 Yenile ↻
@@ -142,11 +136,11 @@ export default function AkademiPanel({ email, name }: AkademiPanelProps) {
 
             {error && <p className="admin-alert error" role="alert">{error}</p>}
             {notice && <p className="admin-alert success" role="status">{notice}</p>}
-            {loading && <p className="admin-loading">Komisyonlar yükleniyor…</p>}
+            {loading && <p className="admin-loading">Komitelar yükleniyor…</p>}
 
             {!loading && (
               <div className="admin-record-list">
-                <h3>Komisyonlar ({commissions.length})</h3>
+                <h3>Komitelar ({commissions.length})</h3>
                 {commissions.length === 0 && <p>Henüz komisyon eklenmedi.</p>}
                 {commissions.map((item) => (
                   <article className="admin-record" key={item.id}>

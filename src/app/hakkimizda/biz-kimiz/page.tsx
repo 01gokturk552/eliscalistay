@@ -5,7 +5,7 @@ import HakkimizdaTabs from "@/components/hakkimizda-tabs";
 
 export const metadata: Metadata = {
   title: "Biz Kimiz?",
-  description: "ELİS ULUSAL FORUM nedir ve kimler için düzenlenir?",
+  description: "ELİS ÇALIŞTAY nedir ve kimler için düzenlenir?",
 };
 
 export default function BizKimizPage() {
@@ -26,7 +26,7 @@ export default function BizKimizPage() {
 
           <section className="section-block">
             <p>
-              ELİS Ulusal Forum; gençleri akademik düşünce, araştırma, müzakere ve fikir alışverişi etrafında bir araya getiren, farklı disiplinlerden ve perspektiflerden katılımcıların ortak bir zeminde buluşmasını sağlayan bağımsız bir düşünce ve tartışma platformudur.
+              ELİS Çalıştay; gençleri akademik düşünce, araştırma, müzakere ve fikir alışverişi etrafında bir araya getiren, farklı disiplinlerden ve perspektiflerden katılımcıların ortak bir zeminde buluşmasını sağlayan bağımsız bir düşünce ve tartışma platformudur.
             </p>
             <p>
               Ulusal ve uluslararası gündemi akademik bir bakış açısıyla ele alan ELİS, gençlerin yalnızca dinleyici değil, araştıran, sorgulayan, tartışan ve fikir üreten bireyler olarak sürece aktif katılım göstermelerini esas alır.

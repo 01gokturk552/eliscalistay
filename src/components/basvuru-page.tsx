@@ -54,7 +54,7 @@ export function BasvuruIndexPage() {
           <div className="applications-heading">
             <h2 id="apply-title">Başvurularımız</h2>
             <p className="page-heading-copy">
-              ELİS ULUSAL FORUM ekibine katılmak veya delege/delegasyon olarak yer almak için ilgili başvuru türünü seçin.
+              ELİS ÇALIŞTAY ekibine katılmak veya delege/delegasyon olarak yer almak için ilgili başvuru türünü seçin.
             </p>
           </div>
 

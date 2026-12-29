@@ -117,7 +117,7 @@ const primaryNav: NavItem[] = [
     ),
   },
   { href: "/program", label: "Program", shortLabel: "Program", icon: icons.program },
-  { href: "/komisyonlar", label: "Komisyonlar", shortLabel: "Komite", icon: icons.commissions },
+  { href: "/komisyonlar", label: "Komiteler", shortLabel: "Komite", icon: icons.commissions },
   { href: "/ekip", label: "Ekibimiz", shortLabel: "Ekip", icon: icons.team },
   {
     href: "/sponsorlar",
@@ -125,10 +125,9 @@ const primaryNav: NavItem[] = [
     shortLabel: "Sponsor",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-        <circle cx="9" cy="7" r="4" />
-        <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        <path d="M6 3h12l4 6-10 12L2 9z" />
+        <path d="M2 9h20" />
+        <path d="M12 21L8.5 9 12 3l3.5 6z" />
       </svg>
     ),
   },
@@ -172,8 +171,8 @@ export function SiteHeader() {
     <>
       {/* Desktop: Fixed Right Vertical Navigation */}
       <aside className="side-nav" aria-label="Ana navigasyon">
-        <Link href="/" className="side-nav-brand" title="ELİS ULUSAL FORUM">
-          <Image src="/elis-ulusal-forum-logo.png" alt="ELİS ULUSAL FORUM" width={36} height={36} priority />
+        <Link href="/" className="side-nav-brand" title="ELİS ÇALIŞTAY">
+          <Image src="/elis-calistay-logo.png" alt="ELİS ÇALIŞTAY" width={36} height={36} priority />
         </Link>
 
         <nav className="side-nav-links">
@@ -227,8 +226,8 @@ export function SiteHeader() {
       {/* Mobile: Compact Top Brand Strip */}
       <div className="mobile-top-bar">
         <Link href="/" className="mobile-brand">
-          <Image src="/elis-ulusal-forum-logo.png" alt="ELİS ULUSAL FORUM" width={28} height={28} priority />
-          <span>ELİS ULUSAL FORUM</span>
+          <Image src="/elis-calistay-logo.png" alt="ELİS ÇALIŞTAY" width={28} height={28} priority />
+          <span>ELİS ÇALIŞTAY</span>
         </Link>
         <Link href="/basvuru" className="mobile-top-cta">
           Başvur
@@ -332,10 +331,10 @@ export function SiteFooter() {
       <div className="footer-inner">
         <div className="footer-brand">
           <div className="footer-brand-row">
-            <Image src="/elis-ulusal-forum-logo.png" alt="ELİS ULUSAL FORUM" width={26} height={26} />
-            <span>ELİS ULUSAL FORUM</span>
+            <Image src="/elis-calistay-logo.png" alt="ELİS ÇALIŞTAY" width={26} height={26} />
+            <span>ELİS ÇALIŞTAY</span>
           </div>
-          <p>Gençleri akademik tartışma, araştırma ve diplomasi etrafında bir araya getiren ulusal forum.</p>
+          <p>Gençleri akademik tartışma, araştırma ve diplomasi etrafında bir araya getiren çalıştay.</p>
           <div className="footer-contact-meta">
             <span>{site.settings.eventDate || "23–25 Haziran 2027"}</span>
             <span>{site.settings.venue || "İstanbul, Türkiye"}</span>
@@ -356,7 +355,7 @@ export function SiteFooter() {
             <span className="footer-col-title">Forum</span>
             <Link href="/hakkimizda">Hakkımızda</Link>
             <Link href="/program">Program</Link>
-            <Link href="/komisyonlar">Komisyonlar</Link>
+            <Link href="/komisyonlar">Komiteler</Link>
             <Link href="/ekip">Ekibimiz</Link>
           </div>
           <div className="footer-col">
@@ -377,7 +376,7 @@ export function SiteFooter() {
       </div>
 
       <div className="footer-bottom">
-        <span>© 2027 ELİS ULUSAL FORUM · Europe</span>
+        <span>© 2027 ELİS ÇALIŞTAY · Europe</span>
         <span>İstanbul, Türkiye</span>
       </div>
     </footer>

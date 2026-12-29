@@ -9,7 +9,7 @@ import { getPresidentFullName, parseCommissionPresidents } from "@/lib/commissio
 
 export const metadata: Metadata = {
   title: "Komisyonlar",
-  description: "ELİS ULUSAL FORUM 2027 akademik komisyonları ve çalışma başlıkları.",
+  description: "ELİS “SORGULAMA” ÇALIŞTAYI 2027 akademik komisyonları ve çalışma başlıkları.",
 };
 export const dynamic = "force-dynamic";
 

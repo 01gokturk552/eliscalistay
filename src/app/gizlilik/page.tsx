@@ -3,9 +3,9 @@ import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 
 export const metadata: Metadata = {
-  title: "Gizlilik Politikası | ELİS Ulusal Forum",
+  title: "Gizlilik Politikası | ELİS Çalıştay",
   description:
-    "ELİS Ulusal Forum internet sitesi, başvuru süreçleri, paylaşım alanları ve etkinlik faaliyetleri kapsamında hazırlanan Gizlilik Politikası taslağı.",
+    "ELİS Çalıştay internet sitesi, başvuru süreçleri, paylaşım alanları ve etkinlik faaliyetleri kapsamında hazırlanan Gizlilik Politikası taslağı.",
 };
 
 export default function GizlilikPage() {
@@ -31,7 +31,7 @@ export default function GizlilikPage() {
             <p>
               Bu Gizlilik Politikası; gençleri akademik tartışma, araştırma,
               diplomasi ve müzakere etrafında buluşturan{" "}
-              <strong>ELİS Ulusal Forum</strong>&rsquo;un internet sitesi,
+              <strong>ELİS Çalıştay</strong>&rsquo;un internet sitesi,
               başvuru formları, paylaşım alanları ve etkinlik süreçleri
               kapsamında toplanan bilgilerin nasıl kullanıldığını, korunduğunu
               ve paylaşıldığını açıklamak amacıyla hazırlanmıştır.
@@ -41,7 +41,7 @@ export default function GizlilikPage() {
           <div className="content-block">
             <h2>01 – Genel Gizlilik İlkeleri</h2>
             <p>
-              ELİS Ulusal Forum, ziyaretçilerinin ve katılımcılarının
+              ELİS Çalıştay, ziyaretçilerinin ve katılımcılarının
               gizliliğine önem verir ve veri işleme süreçlerinde aşağıdaki temel
               ilkeleri esas alır:
             </p>
@@ -196,7 +196,7 @@ export default function GizlilikPage() {
                 barındırılması, veritabanı yönetimi, yetkili yönetim paneli
                 kimlik doğrulaması ve bilgilendirme e-postalarının iletimi için
                 mevcut projede kullanılan teknik altyapı sağlayıcıları (Vercel,
-                Neon, Clerk ve yapılandırılan e-posta hizmeti).
+                veritabanı altyapısı, siteye özgü oturum sistemi ve yapılandırılan e-posta hizmeti).
               </li>
               <li>
                 <strong>Organizasyon İçin Gerekli Hizmet Sağlayıcılar:</strong>{" "}
@@ -217,7 +217,7 @@ export default function GizlilikPage() {
           <div className="content-block">
             <h2>05 – Verilerin Saklanması ve Güvenliği</h2>
             <p>
-              ELİS Ulusal Forum, toplanan kişisel bilgileri yetkisiz erişime,
+              ELİS Çalıştay, toplanan kişisel bilgileri yetkisiz erişime,
               kayıp, değişiklik veya hukuka aykırı paylaşıma karşı korumak
               amacıyla uygun teknik ve idari tedbirleri uygular. Yönetim
               paneline erişim kimlik doğrulama ve rol bazlı yetkilendirme ile
@@ -250,7 +250,7 @@ export default function GizlilikPage() {
               <li>
                 <strong>Oturum ve Güvenlik Çerezleri:</strong> Yalnızca yetkili
                 yönetim paneli oturum açma ve kimlik doğrulama süreçlerinde
-                (Clerk) kullanılan oturum ve güvenlik çerezleri.
+                kullanılan siteye özgü oturum ve güvenlik çerezleri.
               </li>
             </ul>
             <p>
@@ -298,7 +298,7 @@ export default function GizlilikPage() {
           <div className="content-block">
             <h2>08 – Fotoğraf ve Video Kayıtları</h2>
             <p>
-              ELİS Ulusal Forum etkinliklerinde, forum atmosferini ve akademik
+              ELİS Çalıştay etkinliklerinde, forum atmosferini ve akademik
               çalışmaları belgelemek amacıyla fotoğraf ve video çekimleri
               yapılabilir. Etkinlik günü kapı giriş doğrulama sürecinde
               alınabilen referans doğrulama fotoğrafları yalnızca güvenlik ve
@@ -352,7 +352,7 @@ export default function GizlilikPage() {
             <h2>10 – Politika Değişiklikleri</h2>
             <p>
               Bu Gizlilik Politikası; mevzuat değişiklikleri, internet sitesinin
-              teknik yapısındaki güncellemeler veya ELİS Ulusal Forum
+              teknik yapısındaki güncellemeler veya ELİS Çalıştay
               organizasyon süreçlerindeki ihtiyaçlar doğrultusunda
               güncellenebilir. Önemli değişiklikler internet sitesi üzerinden
               duyurulabilir ve güncel metin her zaman{" "}

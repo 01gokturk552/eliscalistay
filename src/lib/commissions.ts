@@ -4,7 +4,7 @@ export const defaultCommissions: Commission[] = [
   {
     id: "1",
     slug: "ab-turkiye-iliskileri",
-    name: "Avrupa Birliği ve Türkiye İlişkileri Komisyonu",
+    name: "Avrupa Birliği ve Türkiye İlişkileri Komitesi",
     description: "Avrupa Birliği ve Türkiye arasındaki diplomatik, siyasi ve ekonomik ilişkiler",
     presidentName: "",
     topics: ["AB Müktesebatı", "Diplomasi", "Dış Politika"],
@@ -16,7 +16,7 @@ export const defaultCommissions: Commission[] = [
   {
     id: "2",
     slug: "adalet-ve-yargi-bagimsizligi",
-    name: "Adalet Sistemleri ve Yargı Bağımsızlığı Komisyonu",
+    name: "Adalet Sistemleri ve Yargı Bağımsızlığı Komitesi",
     description: "Adalet sistemleri, hukuk devleti ve yargı bağımsızlığı ilkeleri",
     presidentName: "",
     topics: ["Hukuk Devleti", "Yargı Bağımsızlığı", "Adalet Reformu"],
@@ -28,7 +28,7 @@ export const defaultCommissions: Commission[] = [
   {
     id: "3",
     slug: "hukuk-ve-anayasal-duzen",
-    name: "Hukuk ve Anayasal Düzen Komisyonu",
+    name: "Hukuk ve Anayasal Düzen Komitesi",
     description: "Anayasa hukuku, temel haklar ve kurumsal denge mekanizmaları",
     presidentName: "",
     topics: ["Anayasa Hukuku", "Temel Haklar", "Kuvvetler Ayrılığı"],
@@ -40,7 +40,7 @@ export const defaultCommissions: Commission[] = [
   {
     id: "4",
     slug: "guvenlik-ve-savunma-politikalari",
-    name: "Güvenlik ve Savunma Politikaları Komisyonu",
+    name: "Güvenlik ve Savunma Politikaları Komitesi",
     description: "Ulusal ve uluslararası güvenlik, savunma stratejileri ve kriz yönetimi",
     presidentName: "",
     topics: ["Uluslararası Güvenlik", "Savunma Stratejileri", "Kriz Yönetimi"],
@@ -52,7 +52,7 @@ export const defaultCommissions: Commission[] = [
   {
     id: "5",
     slug: "siyasi-ekonomi-ve-ideolojik-akimlar",
-    name: "Siyasi Ekonomisi ve İdeolojik Akımlar Komisyonu",
+    name: "Siyasi Ekonomisi ve İdeolojik Akımlar Komitesi",
     description: "Siyasal iktisat, kamu politikaları ve çağdaş ideolojik akımlar",
     presidentName: "",
     topics: ["Siyasal İktisat", "İdeolojiler", "Kamu Politikaları"],
@@ -64,7 +64,7 @@ export const defaultCommissions: Commission[] = [
   {
     id: "6",
     slug: "iklim-politikalari-ve-cevre-hukuku",
-    name: "İklim Politikaları ve Çevre Hukuku Komisyonu",
+    name: "İklim Politikaları ve Çevre Hukuku Komitesi",
     description: "İklim değişikliğiyle mücadele, sürdürülebilirlik ve çevre hukuku",
     presidentName: "",
     topics: ["İklim Krizi", "Çevre Hukuku", "Sürdürülebilirlik"],
@@ -76,7 +76,7 @@ export const defaultCommissions: Commission[] = [
   {
     id: "7",
     slug: "dijital-hukuk-ve-yapay-zeka",
-    name: "Dijital Hukuk ve Yapay Zekâ Komisyonu",
+    name: "Dijital Hukuk ve Yapay Zekâ Komitesi",
     description: "Yapay zekâ regülasyonu, veri güvenliği ve dijital haklar",
     presidentName: "",
     topics: ["Yapay Zekâ Etiği", "Veri Güvenliği", "Dijital Haklar"],
@@ -88,7 +88,7 @@ export const defaultCommissions: Commission[] = [
   {
     id: "8",
     slug: "bilim-arastirma-ve-yenilik-politikalari",
-    name: "Bilim, Araştırma ve Yenilik Politikaları Komisyonu",
+    name: "Bilim, Araştırma ve Yenilik Politikaları Komitesi",
     description: "Bilim politikaları, Ar-Ge ekosistemleri ve teknolojik yenilik",
     presidentName: "",
     topics: ["Bilim Politikaları", "Ar-Ge", "Teknolojik Yenilik"],
@@ -100,7 +100,7 @@ export const defaultCommissions: Commission[] = [
   {
     id: "9",
     slug: "turizm-ekonomisi-ve-bolgesel-kalkinma",
-    name: "Turizm Ekonomisi ve Bölgesel Kalkınma Komisyonu",
+    name: "Turizm Ekonomisi ve Bölgesel Kalkınma Komitesi",
     description: "Sürdürülebilir turizm ekonomisi, yerel potansiyel ve bölgesel kalkınma",
     presidentName: "",
     topics: ["Turizm Ekonomisi", "Bölgesel Kalkınma", "Kültürel Miras"],

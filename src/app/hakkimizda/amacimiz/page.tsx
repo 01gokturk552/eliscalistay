@@ -5,7 +5,7 @@ import HakkimizdaTabs from "@/components/hakkimizda-tabs";
 
 export const metadata: Metadata = {
   title: "Ne Amaçlıyoruz?",
-  description: "ELİS ULUSAL FORUM'un temel amaçları ve katılımcılara sunduğu değer.",
+  description: "ELİS ÇALIŞTAY'ın temel amaçları ve katılımcılara sunduğu değer.",
 };
 
 export default function AmacimizPage() {
@@ -26,7 +26,7 @@ export default function AmacimizPage() {
 
           <section className="section-block">
             <p>
-              ELİS Ulusal Forum olarak temel amacımız; gençlerin düşünsel gelişimlerine katkı sağlamak, akademik tartışma kültürünü yaygınlaştırmak ve onları ulusal ve uluslararası meseleler üzerine bilinçli değerlendirmeler yapmaya teşvik etmektir.
+              ELİS Çalıştay olarak temel amacımız; gençlerin düşünsel gelişimlerine katkı sağlamak, akademik tartışma kültürünü yaygınlaştırmak ve onları ulusal ve uluslararası meseleler üzerine bilinçli değerlendirmeler yapmaya teşvik etmektir.
             </p>
             <p>Bu doğrultuda;</p>
           </section>
@@ -84,7 +84,7 @@ export default function AmacimizPage() {
 
           <section className="section-block">
             <p>
-              ELİS Ulusal Forum, gençlerin yalnızca dünyayı takip ettiği değil, dünyayı anlamlandırdığı, sorguladığı ve geleceğe dair fikirler geliştirdiği bir platform olmayı hedefler.
+              ELİS Çalıştay, gençlerin yalnızca dünyayı takip ettiği değil, dünyayı anlamlandırdığı, sorguladığı ve geleceğe dair fikirler geliştirdiği bir platform olmayı hedefler.
             </p>
           </section>
 

@@ -1,7 +1,7 @@
 import type { NeonQueryFunction } from "@neondatabase/serverless";
 import type { ApplicationDepartmentId, SiteSettings } from "@/lib/content-types";
 
-export const DEFAULT_EVENT_NAME = "ELİS Ulusal Forum";
+export const DEFAULT_EVENT_NAME = "ELİS Çalıştay";
 
 export function getApplicationClosedMessage(eventName?: string): string {
   const resolvedName = (eventName ?? "").trim() || DEFAULT_EVENT_NAME;

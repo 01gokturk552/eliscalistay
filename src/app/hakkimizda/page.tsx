@@ -5,7 +5,7 @@ import HakkimizdaTabs from "@/components/hakkimizda-tabs";
 
 export const metadata: Metadata = {
   title: "Hakkımızda",
-  description: "ELİS ULUSAL FORUM hakkında genel bilgiler, amaç, vizyon ve misyon.",
+  description: "ELİS ÇALIŞTAY hakkında genel bilgiler, amaç, vizyon ve misyon.",
 };
 
 const subpages = [
@@ -39,7 +39,7 @@ export default function HakkimizdaPage() {
             <span className="eyebrow">Hakkımızda</span>
             <h1>Akademik Tartışma Kültürü</h1>
             <p className="page-lead">
-              ELİS Ulusal Forum; gençleri akademik düşünce, araştırma, müzakere ve fikir alışverişi etrafında bir araya getiren bağımsız bir düşünce ve tartışma platformudur.
+              ELİS Çalıştay; gençleri akademik düşünce, araştırma, müzakere ve fikir alışverişi etrafında bir araya getiren bağımsız bir düşünce ve tartışma platformudur.
             </p>
           </header>
 

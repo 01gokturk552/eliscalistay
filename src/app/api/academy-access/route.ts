@@ -1,34 +1,37 @@
 import { NextResponse } from "next/server";
-import { currentUser } from "@clerk/nextjs/server";
 import { headers } from "next/headers";
-import { neon } from "@neondatabase/serverless";
+import { getSessionUser } from "@/lib/custom-auth";
+import { getSql } from "@/lib/db";
 
 export async function GET() {
   if (!process.env.DATABASE_URL) {
     return NextResponse.json({ error: "Database not configured" }, { status: 503 });
   }
 
-  const user = await currentUser();
+  const user = await getSessionUser();
   if (!user) {
     return NextResponse.json({ allowed: false });
   }
 
-  const verifiedEmail = user.emailAddresses.find(
-    (email) => email.verification?.status === "verified",
-  );
-  if (!verifiedEmail) {
-    return NextResponse.json({ allowed: false });
+  if (user.isOwner || user.permissions.includes("committees.manage")) {
+    return NextResponse.json({
+      allowed: true,
+      email: user.email,
+      name: user.fullName,
+      commissionSlug: null,
+      role: "owner",
+    });
   }
 
-  const email = verifiedEmail.emailAddress.toLowerCase();
+  const email = user.email.toLowerCase();
   const headerList = await headers();
-  const ip = headerList.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-         headerList.get("x-real-ip")?.trim() ||
-         "";
-
-  const sql = neon(process.env.DATABASE_URL!);
+  const ip =
+    headerList.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    headerList.get("x-real-ip")?.trim() ||
+    "";
 
   try {
+    const sql = getSql();
     const result = await sql`
       SELECT id, email, name, commission_slug as "commissionSlug", role, allowed_ips
       FROM academy_presidents
@@ -49,7 +52,6 @@ export async function GET() {
       return NextResponse.json({ allowed: false });
     }
 
-    // Update last seen
     await sql`
       UPDATE academy_presidents
       SET last_ip = ${ip || null}, last_seen_at = NOW()
@@ -65,6 +67,6 @@ export async function GET() {
     });
   } catch (error) {
     console.error("Error checking academy access:", error);
-    return NextResponse.json({ allowed: false });
+    return NextResponse.json({ error: "Database error" }, { status: 500 });
   }
 }
