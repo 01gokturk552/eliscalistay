@@ -1024,3 +1024,324 @@ footer,
     display: none;
   }
 }
+
+/* =========================================================
+   YENİ YERLEŞİM SİSTEMİ — YÜZEN ÜST PİLL MENÜ & BENTO LAYOUT
+   ========================================================= */
+.top-pill-nav {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1140px, calc(100vw - 32px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border: var(--pop-border);
+  border-radius: 999px;
+  box-shadow: 0 6px 0 var(--navy-deep);
+  z-index: 1000;
+}
+
+.top-pill-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 6px;
+  border-radius: 999px;
+  font-family: var(--serif-font);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy-deep);
+  flex-shrink: 0;
+  transition: transform 200ms var(--bounce);
+}
+
+.top-pill-brand:hover {
+  transform: scale(1.04) rotate(-1deg);
+}
+
+.top-pill-brand img {
+  border-radius: 999px;
+  border: 2px solid var(--navy-deep);
+}
+
+.top-pill-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.top-pill-links::-webkit-scrollbar {
+  display: none;
+}
+
+.top-pill-link {
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-family: var(--serif-font);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--navy-mid);
+  border: 2px solid transparent;
+  white-space: nowrap;
+  transition: all 180ms var(--bounce);
+}
+
+.top-pill-link:hover {
+  background: var(--sea-soft);
+  color: var(--navy-deep);
+  transform: translateY(-1px);
+}
+
+.top-pill-link.active {
+  background: var(--navy-deep);
+  color: #ffffff;
+  border-color: var(--navy-deep);
+}
+
+.top-pill-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.top-pill-admin {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--sea-ice);
+  border: 2px solid var(--navy-deep);
+  color: var(--navy-deep);
+  box-shadow: 2px 2px 0 var(--navy-deep);
+  transition: transform 180ms var(--bounce), background 180ms ease;
+}
+
+.top-pill-admin svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2;
+}
+
+.top-pill-admin:hover,
+.top-pill-admin.active {
+  background: var(--sea-glow);
+  transform: translate(-1px, -1px);
+}
+
+.top-pill-cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: var(--sea-core);
+  color: #ffffff;
+  font-family: var(--serif-font);
+  font-size: 14px;
+  font-weight: 700;
+  border: 2px solid var(--navy-deep);
+  box-shadow: 3px 3px 0 var(--navy-deep);
+  white-space: nowrap;
+  transition: transform 180ms var(--bounce), box-shadow 180ms ease, background 180ms ease;
+}
+
+.top-pill-cta:hover {
+  background: var(--sea-bright);
+  transform: translate(-1px, -2px);
+  box-shadow: 4px 5px 0 var(--navy-deep);
+}
+
+.top-pill-cta:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--navy-deep);
+}
+
+/* Masaüstünde eski sağ menü boşluğunu sıfırla ve tüm sayfaları ortala */
+@media (min-width: 769px) {
+  body {
+    padding-right: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  main:not(.admin-main):not(.admin-signin-page):not(.admin-access-page),
+  .site-footer {
+    margin-right: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  main:not(.admin-main):not(.admin-signin-page):not(.admin-access-page) {
+    padding-top: 96px !important;
+  }
+
+  .app-container,
+  .app-container-narrow {
+    max-width: 1140px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .top-pill-nav {
+    display: none;
+  }
+}
+
+/* Bento Ana Sayfa Yerleşimi */
+.bento-home {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-bottom: 48px;
+}
+
+.bento-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 46px 36px 38px;
+}
+
+.bento-hero-title {
+  align-items: center;
+  margin: 18px 0 16px;
+}
+
+.bento-hero-lead {
+  max-width: 58ch;
+  margin: 0 auto 22px;
+}
+
+.bento-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.bento-hero-meta {
+  justify-content: center;
+  margin: 0 0 22px !important;
+}
+
+.bento-countdown {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto !important;
+}
+
+/* 4'lü Renkli Bento İstatistik Şeridi */
+.bento-stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.bento-stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 24px 18px;
+  border: var(--pop-border);
+  border-radius: 24px;
+  box-shadow: 5px 5px 0 var(--navy-deep);
+  transition: transform 220ms var(--bounce), box-shadow 180ms ease;
+}
+
+.bento-stat-card:hover {
+  transform: translate(-2px, -4px) rotate(-1deg);
+  box-shadow: 7px 9px 0 var(--navy-deep);
+}
+
+.bento-stat-card.tone-blue {
+  background: var(--sea-core);
+  color: #ffffff;
+}
+
+.bento-stat-card.tone-navy {
+  background: var(--navy-deep);
+  color: #ffffff;
+}
+
+.bento-stat-card.tone-sky {
+  background: var(--sea-glow);
+  color: var(--navy-deep);
+}
+
+.bento-stat-card.tone-white {
+  background: #ffffff;
+  color: var(--navy-deep);
+}
+
+.bento-stat-num {
+  font-family: var(--serif-font);
+  font-size: clamp(38px, 4.5vw, 50px);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.bento-stat-lbl {
+  font-family: var(--serif-font);
+  font-size: 16px;
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+.bento-stat-sub {
+  font-size: 12.5px;
+  font-weight: 700;
+  opacity: 0.85;
+  margin-top: 2px;
+}
+
+/* Split Bento Alt Bölüm: Sol Keşfet + Sağ Duyurular */
+.bento-split-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.bento-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 18px;
+}
+
+@media (max-width: 980px) {
+  .bento-stats-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .bento-split-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .bento-hero {
+    padding: 32px 20px 26px;
+  }
+  .bento-quick-grid {
+    grid-template-columns: 1fr;
+  }
+  .bento-stats-row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+}

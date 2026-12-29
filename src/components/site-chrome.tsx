@@ -169,59 +169,48 @@ export function SiteHeader() {
 
   return (
     <>
-      {/* Desktop: Fixed Right Vertical Navigation */}
-      <aside className="side-nav" aria-label="Ana navigasyon">
-        <Link href="/" className="side-nav-brand" title="ELİS ÇALIŞTAY">
-          <Image src="/elis-calistay-logo.png" alt="ELİS ÇALIŞTAY" width={36} height={36} priority />
+      {/* Desktop: Floating Top Pill Navigation */}
+      <header className="top-pill-nav" aria-label="Ana navigasyon">
+        <Link href="/" className="top-pill-brand" title="ELİS ÇALIŞTAY">
+          <Image src="/elis-calistay-logo.png" alt="ELİS ÇALIŞTAY" width={34} height={34} priority />
+          <span>ELİS</span>
         </Link>
 
-        <nav className="side-nav-links">
-          {primaryNav.map((item) => {
+        <nav className="top-pill-links">
+          {primaryNav.slice(1, 9).map((item) => {
             const active = isActiveRoute(pathname, item.href);
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`side-nav-item ${active ? "active" : ""}`}
-                aria-label={item.label}
+                className={`top-pill-link ${active ? "active" : ""}`}
                 aria-current={active ? "page" : undefined}
               >
-                {active && <span className="side-nav-active-bar" aria-hidden="true" />}
-                {item.icon}
-                <span className="side-nav-tooltip">{item.label}</span>
+                {item.shortLabel}
               </Link>
             );
           })}
         </nav>
 
-        <div className="side-nav-footer">
-          <div className="side-nav-divider" />
-          <Link
-            href="/basvuru"
-            className={`side-nav-cta ${isActiveRoute(pathname, "/basvuru") ? "active" : ""}`}
-            aria-label="Başvurular"
-          >
-            {isActiveRoute(pathname, "/basvuru") && (
-              <span className="side-nav-active-bar" aria-hidden="true" />
-            )}
-            {icons.apply}
-            <span className="side-nav-tooltip">Başvurular</span>
-          </Link>
+        <div className="top-pill-actions">
           {adminAllowed && (
             <Link
               href="/admin"
-              className={`side-nav-item ${isActiveRoute(pathname, "/admin") ? "active" : ""}`}
+              className={`top-pill-admin ${isActiveRoute(pathname, "/admin") ? "active" : ""}`}
               aria-label="Yönetim Paneli"
+              title="Admin Panel"
             >
-              {isActiveRoute(pathname, "/admin") && (
-                <span className="side-nav-active-bar" aria-hidden="true" />
-              )}
               {icons.admin}
-              <span className="side-nav-tooltip">Admin Panel</span>
             </Link>
           )}
+          <Link
+            href="/basvuru"
+            className={`top-pill-cta ${isActiveRoute(pathname, "/basvuru") ? "active" : ""}`}
+          >
+            Başvur →
+          </Link>
         </div>
-      </aside>
+      </header>
 
       {/* Mobile: Compact Top Brand Strip */}
       <div className="mobile-top-bar">

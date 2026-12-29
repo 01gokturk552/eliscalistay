@@ -135,80 +135,118 @@ export default function PublicHome() {
       <SiteHeader />
 
       <main className="home-page-shell">
-        <div className="app-container home-foreground">
-          {/* Two-Column Hero + Minimal Monochrome Announcements Panel */}
-          <div className="home-hero-layout">
-            {/* Hero (Left) */}
-            <section className="home-hero">
-              <span className="eyebrow eyebrow-accent">2027 Teması · Sorgulama</span>
+        <div className="app-container home-foreground bento-home">
+          {/* 1. Tam Genişlik Odaklı Hero Banner */}
+          <section className="home-hero bento-hero">
+            <span className="eyebrow eyebrow-accent">2027 Teması · Sorgulama</span>
 
-              <h1 className="brand-display-title">
-                <span className="brand-display-main">ELİS</span>
-                <span className="brand-display-sub">ÇALIŞTAY</span>
-              </h1>
+            <h1 className="brand-display-title bento-hero-title">
+              <span className="brand-display-main">ELİS</span>
+              <span className="brand-display-sub">ÇALIŞTAY</span>
+            </h1>
 
-              <p className="page-lead">
-                Gençleri akademik tartışma, araştırma, diplomasi, müzakere ve fikir üretimi etrafında bir araya getiren çalıştay.
-              </p>
+            <p className="page-lead bento-hero-lead">
+              Tartışma, araştırma, yeni fikirler ve eğlenceli etkinliklerle dolu 3 günlük gençlik çalıştayı.
+            </p>
 
-              <div className="home-meta-row">
-                <div className="meta-item">
-                  <span className="meta-label">Tarih</span>
-                  <span className="meta-value">{site.settings.eventDate || "23–25 Haziran 2027"}</span>
-                </div>
-                <div className="meta-item">
-                  <span className="meta-label">Konum</span>
-                  <span className="meta-value">{site.settings.venue || "İstanbul, Türkiye"}</span>
-                </div>
-                <div className="meta-item">
-                  <span className="meta-label">Süre</span>
-                  <span className="meta-value">{site.settings.eventDurationDays || 3} Gün</span>
-                </div>
+            <div className="home-actions bento-hero-actions">
+              <Link href="/basvuru/delege" className="btn btn-primary btn-arrow">
+                <span>Delege Başvurusu</span>
+                <span className="btn-arrow-icon" aria-hidden="true">→</span>
+              </Link>
+              <Link href="/basvuru/ekip" className="btn btn-secondary btn-arrow">
+                <span>Ekip Başvurusu</span>
+                <span className="btn-arrow-icon" aria-hidden="true">→</span>
+              </Link>
+            </div>
+
+            <div className="home-meta-row bento-hero-meta">
+              <div className="meta-item">
+                <span className="meta-label">Tarih</span>
+                <span className="meta-value">{site.settings.eventDate || "23–25 Haziran 2027"}</span>
               </div>
-
-              {/* Live Countdown */}
-              <div className="countdown-strip" aria-label="Etkinliğe kalan süre">
-                <div className="countdown-cell">
-                  <div className="countdown-num">
-                    {countdown.ready ? String(countdown.days).padStart(2, "0") : "—"}
-                  </div>
-                  <div className="countdown-lbl">Gün</div>
-                </div>
-                <div className="countdown-cell">
-                  <div className="countdown-num">
-                    {countdown.ready ? String(countdown.hours).padStart(2, "0") : "—"}
-                  </div>
-                  <div className="countdown-lbl">Saat</div>
-                </div>
-                <div className="countdown-cell">
-                  <div className="countdown-num">
-                    {countdown.ready ? String(countdown.minutes).padStart(2, "0") : "—"}
-                  </div>
-                  <div className="countdown-lbl">Dakika</div>
-                </div>
-                <div className="countdown-cell">
-                  <div className="countdown-num">
-                    {countdown.ready ? String(countdown.seconds).padStart(2, "0") : "—"}
-                  </div>
-                  <div className="countdown-lbl">Saniye</div>
-                </div>
+              <div className="meta-item">
+                <span className="meta-label">Konum</span>
+                <span className="meta-value">{site.settings.venue || "İstanbul, Türkiye"}</span>
               </div>
+              <div className="meta-item">
+                <span className="meta-label">Süre</span>
+                <span className="meta-value">{site.settings.eventDurationDays || 3} Gün</span>
+              </div>
+            </div>
 
-              {/* Primary Actions */}
-              <div className="home-actions">
-                <Link href="/basvuru/delege" className="btn btn-primary btn-arrow">
-                  <span>Delege Başvurusu</span>
-                  <span className="btn-arrow-icon" aria-hidden="true">→</span>
-                </Link>
-                <Link href="/basvuru/ekip" className="btn btn-secondary btn-arrow">
-                  <span>Ekip Başvurusu</span>
-                  <span className="btn-arrow-icon" aria-hidden="true">→</span>
-                </Link>
+            <div className="countdown-strip bento-countdown" aria-label="Etkinliğe kalan süre">
+              <div className="countdown-cell">
+                <div className="countdown-num">
+                  {countdown.ready ? String(countdown.days).padStart(2, "0") : "—"}
+                </div>
+                <div className="countdown-lbl">Gün</div>
+              </div>
+              <div className="countdown-cell">
+                <div className="countdown-num">
+                  {countdown.ready ? String(countdown.hours).padStart(2, "0") : "—"}
+                </div>
+                <div className="countdown-lbl">Saat</div>
+              </div>
+              <div className="countdown-cell">
+                <div className="countdown-num">
+                  {countdown.ready ? String(countdown.minutes).padStart(2, "0") : "—"}
+                </div>
+                <div className="countdown-lbl">Dakika</div>
+              </div>
+              <div className="countdown-cell">
+                <div className="countdown-num">
+                  {countdown.ready ? String(countdown.seconds).padStart(2, "0") : "—"}
+                </div>
+                <div className="countdown-lbl">Saniye</div>
+              </div>
+            </div>
+          </section>
+
+          {/* 2. Dörtlü Renkli Bento İstatistik Şeridi */}
+          <section className="bento-stats-row" aria-label="Organizasyon istatistikleri">
+            <div className="bento-stat-card tone-blue">
+              <span className="bento-stat-num">300+</span>
+              <span className="bento-stat-lbl">Delege</span>
+              <span className="bento-stat-sub">Türkiye genelinden</span>
+            </div>
+            <div className="bento-stat-card tone-navy">
+              <span className="bento-stat-num">100</span>
+              <span className="bento-stat-lbl">Ekip Üyesi</span>
+              <span className="bento-stat-sub">Organizasyon & saha</span>
+            </div>
+            <div className="bento-stat-card tone-sky">
+              <span className="bento-stat-num">{site.commissions.length || 9}</span>
+              <span className="bento-stat-lbl">Komite</span>
+              <span className="bento-stat-sub">Farklı gündem başlıkları</span>
+            </div>
+            <div className="bento-stat-card tone-white">
+              <span className="bento-stat-num">{site.settings.eventDurationDays || 3}</span>
+              <span className="bento-stat-lbl">Gün</span>
+              <span className="bento-stat-sub">Dolu dolu program</span>
+            </div>
+          </section>
+
+          {/* 3. Alt Bölümler: Sol Bento Keşfet Grid'i + Sağ Duyurular Panosu */}
+          <div className="bento-split-grid">
+            <section className="section-block bento-explore">
+              <span className="eyebrow">Keşfet</span>
+              <h2 className="section-heading">Çalıştay Bölümleri</h2>
+              <p className="section-desc">Tüm sayfalara ve etkinlik araçlarına tek noktadan ulaşın.</p>
+              <div className="quick-links-grid bento-quick-grid">
+                {quickLinks.map((item) => (
+                  <Link key={item.href} href={item.href} className="quick-link-cell">
+                    <div>
+                      <h3>{item.title}</h3>
+                      <p>{item.desc}</p>
+                    </div>
+                    <span className="quick-link-arrow">Görüntüle →</span>
+                  </Link>
+                ))}
               </div>
             </section>
 
-            {/* Right Column: Minimal Monochrome Announcements Panel */}
-            <aside className="home-announcements-panel" aria-label="Duyurular">
+            <aside className="home-announcements-panel bento-announcements" aria-label="Duyurular">
               <div className="home-announcements-header">
                 <h2 className="home-announcements-title">Duyurular</h2>
                 <span className="home-announcements-count">
@@ -253,56 +291,6 @@ export default function PublicHome() {
               </Link>
             </aside>
           </div>
-
-          {/* Arka plan yalnızca ana sayfada görünür */}
-
-          {/* Modern Organization Stats Highlight */}
-          <section className="stats-highlight" aria-label="Organizasyon istatistikleri">
-            <div className="stats-highlight-primary">
-              <div className="stat-feature">
-                <span className="stat-feature-num">300+</span>
-                <div>
-                  <strong className="stat-feature-title">Delege</strong>
-                  <span className="stat-feature-sub">Türkiye genelinden genç katılımcı</span>
-                </div>
-              </div>
-              <div className="stat-feature">
-                <span className="stat-feature-num">100</span>
-                <div>
-                  <strong className="stat-feature-title">Kişilik Organizasyon Ekibi</strong>
-                  <span className="stat-feature-sub">Yönetim ve departman ekipleri</span>
-                </div>
-              </div>
-            </div>
-            <div className="stats-highlight-secondary">
-              <div className="stat-cell">
-                <span className="stat-value">{site.commissions.length || 9}</span>
-                <span className="stat-caption">Akademik Komite</span>
-              </div>
-              <div className="stat-cell">
-                <span className="stat-value">{site.settings.eventDurationDays || 3}</span>
-                <span className="stat-caption">Gün</span>
-              </div>
-            </div>
-          </section>
-
-          {/* Clean Navigation Grid */}
-          <section className="section-block">
-            <span className="eyebrow">Keşfet</span>
-            <h2 className="section-heading">Çalıştay Bölümleri</h2>
-            <p className="section-desc">Tüm sayfalara ve etkinlik araçlarına tek noktadan ulaşın.</p>
-            <div className="quick-links-grid">
-              {quickLinks.map((item) => (
-                <Link key={item.href} href={item.href} className="quick-link-cell">
-                  <div>
-                    <h3>{item.title}</h3>
-                    <p>{item.desc}</p>
-                  </div>
-                  <span className="quick-link-arrow">Görüntüle →</span>
-                </Link>
-              ))}
-            </div>
-          </section>
         </div>
       </main>
 
