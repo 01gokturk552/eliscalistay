@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { getSql } from "@/lib/db";
-import { createAuthSession, logAuditEvent, verifyPassword } from "@/lib/custom-auth";
+import { createAuthSession, ensureAuthTables, logAuditEvent, verifyPassword } from "@/lib/custom-auth";
 
 const loginSchema = z.object({
   email: z.string().trim().email("Geçerli bir e-posta adresi giriniz.").toLowerCase(),
@@ -19,6 +19,7 @@ export async function POST(request: Request) {
     }
 
     const sql = getSql();
+    await ensureAuthTables();
     const rows = await sql`
       SELECT id, email, password_hash, full_name, is_active
       FROM auth_users

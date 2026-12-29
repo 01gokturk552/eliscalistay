@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { getSql } from "@/lib/db";
-import { createAuthSession, hashPassword, logAuditEvent } from "@/lib/custom-auth";
+import { createAuthSession, ensureAuthTables, hashPassword, logAuditEvent } from "@/lib/custom-auth";
 
 const registerSchema = z.object({
   fullName: z.string().trim().min(3, "Ad soyad en az 3 karakter olmalıdır.").max(120),
@@ -22,6 +22,7 @@ export async function POST(request: Request) {
     }
 
     const sql = getSql();
+    await ensureAuthTables();
     const existing = await sql`
       SELECT id FROM auth_users WHERE lower(email) = ${parsed.data.email} LIMIT 1
     `;
