@@ -1,25 +1,30 @@
-/* ELİS Çalıştay — Eğlenceli, Enerjik ve Modern Tasarım Katmanı
-   Palet: Koyu Lacivert, Deniz Mavisi & Net Beyaz
-   Tipografi: Fredoka (eğlenceli yuvarlak başlıklar) + Nunito (sıcak okunaklı metin) */
+/* ELİS Çalıştay — Playful Pop / Sticker Etkinlik Tasarımı
+   Font: Fredoka (başlıklar & rozetler) + Nunito (okunaklı gövde metni)
+   Palet: Koyu Lacivert (#06142e), Deniz Mavisi (#0284c7 / #0ea5e9 / #38bdf8), Beyaz (#ffffff) */
 
 @import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap");
 
 :root {
   --mono-ink: #06142e;
-  --mono-charcoal: #0b2247;
+  --mono-charcoal: #0c2650;
   --mono-slate: #2b4a70;
   --mono-muted: #4b6b91;
-  --mono-subtle: #84a2c4;
-  --mono-line: #cfe3f7;
-  --mono-line-strong: #9cc6ee;
-  --mono-off: #f1f8ff;
+  --mono-subtle: #7fa2c8;
+  --mono-line: #06142e;
+  --mono-line-strong: #06142e;
+  --mono-off: #f0f8ff;
   --mono-white: #ffffff;
   --navy-deep: #06142e;
   --navy-mid: #0c2650;
   --sea-core: #0284c7;
   --sea-bright: #0ea5e9;
   --sea-glow: #38bdf8;
-  --sea-soft: #e0f2fe;
+  --sea-soft: #dff2ff;
+  --sea-ice: #eef8ff;
+  --pop-border: 2.5px solid #06142e;
+  --pop-shadow: 6px 6px 0 #06142e;
+  --pop-shadow-sm: 4px 4px 0 #06142e;
+  --pop-shadow-blue: 6px 6px 0 #0284c7;
   --font: "Nunito", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --serif-font: "Fredoka", "Nunito", -apple-system, BlinkMacSystemFont, sans-serif;
   --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -28,447 +33,12 @@
 body {
   font-family: var(--font);
   font-weight: 600;
-}
-
-/* Eğlenceli Etiket / Pill Rozet */
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  letter-spacing: 0.08em;
-  font-family: var(--serif-font);
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: uppercase;
-  color: var(--sea-core);
-  background: var(--sea-soft);
-  padding: 5px 14px;
-  border-radius: 999px;
-}
-
-.eyebrow-accent {
-  color: #ffffff;
-  background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
-  border: 2px solid rgba(255, 255, 255, 0.35);
-  padding: 7px 16px;
-  border-radius: 999px;
-  box-shadow: 0 6px 18px rgba(14, 165, 233, 0.36);
-}
-
-/* Canlı Sayfa Geçişi */
-@keyframes pageBounceIn {
-  from {
-    opacity: 0;
-    transform: translateY(14px) scale(0.985);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.page-transition {
-  animation: pageBounceIn 380ms var(--bounce);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .page-transition {
-    animation: none;
-  }
-}
-
-/* Sayfa Başlıkları */
-.page-header {
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 2px solid #cce2f7;
-  border-radius: 26px;
-  padding: 30px 34px;
-  box-shadow: 0 12px 0 rgba(6, 20, 46, 0.08), 0 24px 48px rgba(6, 20, 46, 0.14);
-}
-
-.page-header h1 {
-  font-family: var(--serif-font);
-  font-size: clamp(36px, 5.5vw, 56px);
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  line-height: 1.08;
   color: var(--navy-deep);
 }
 
-.section-heading {
-  font-family: var(--serif-font);
-  font-size: clamp(24px, 3vw, 34px);
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: var(--navy-deep);
-  margin-top: 10px;
-}
-
-/* Hero Kartı — Koyu Lacivert & Enerjik Deniz Mavisi Cam */
-.home-hero {
-  position: relative;
-  background: linear-gradient(155deg, rgba(6, 20, 46, 0.9) 0%, rgba(12, 38, 80, 0.84) 100%);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 2px solid rgba(56, 189, 248, 0.4);
-  border-radius: 30px;
-  padding: 40px 38px;
-  box-shadow: 0 14px 0 rgba(2, 132, 199, 0.25), 0 30px 70px rgba(3, 10, 24, 0.46);
-  color: #ffffff;
-  overflow: hidden;
-}
-
-.brand-display-title {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  margin: 20px 0 18px;
-  line-height: 1;
-}
-
-.brand-display-main {
-  font-family: var(--serif-font);
-  font-size: clamp(66px, 11vw, 114px);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 0.9;
-  color: #ffffff;
-  text-shadow: 0 6px 0 rgba(2, 132, 199, 0.55), 0 14px 32px rgba(14, 165, 233, 0.3);
-}
-
-.brand-display-sub {
-  font-family: var(--serif-font);
-  font-size: clamp(16px, 2.2vw, 22px);
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  background: linear-gradient(90deg, #38bdf8 0%, #e0f2fe 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  margin-top: 10px;
-  padding-left: 2px;
-}
-
-.home-hero .page-lead {
-  color: rgba(235, 244, 255, 0.92);
-  font-size: 16.5px;
-  font-weight: 600;
-  line-height: 1.65;
-  max-width: 52ch;
-}
-
-.home-hero .home-meta-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  border: none;
-  padding: 6px 0;
-  margin: 20px 0;
-}
-
-.home-hero .meta-item {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1.5px solid rgba(56, 189, 248, 0.28);
-  border-radius: 16px;
-  padding: 10px 16px;
-  min-width: 120px;
-}
-
-.home-hero .meta-label {
-  font-family: var(--serif-font);
-  color: var(--sea-glow);
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.home-hero .meta-value {
-  color: #ffffff;
-  font-weight: 700;
-  font-size: 14.5px;
-}
-
-/* Duyurular Paneli — Yuvarlak Beyaz Kart */
-.home-announcements-panel {
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 2px solid #cce2f7;
-  border-radius: 30px;
-  padding: 28px 24px;
-  box-shadow: 0 12px 0 rgba(6, 20, 46, 0.08), 0 26px 56px rgba(3, 10, 24, 0.26);
-}
-
-.home-announcements-title {
-  font-family: var(--serif-font);
-  font-size: 26px;
-  font-weight: 700;
-  color: var(--navy-deep);
-}
-
-.home-announcements-count {
-  background: var(--sea-soft);
-  color: var(--sea-core);
-  font-family: var(--serif-font);
-  font-size: 12px;
-  font-weight: 600;
-  padding: 4px 12px;
-  border-radius: 999px;
-}
-
-.home-announcement-item {
-  border-bottom: 1.5px dashed #d4e6f9;
-  padding: 14px 12px;
-  border-radius: 16px;
-  transition: background 200ms ease, transform 240ms var(--bounce);
-}
-
-.home-announcement-item:hover {
-  background: #edf6ff;
-  transform: translateX(4px) scale(1.01);
-}
-
-.announcement-new-badge {
-  background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
-  color: #ffffff;
-  font-family: var(--serif-font);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  padding: 3px 9px;
-  border-radius: 999px;
-}
-
-/* 3D Basma Hissi Veren Eğlenceli Butonlar */
-.btn,
-.button {
-  font-family: var(--serif-font);
-  letter-spacing: 0.02em;
-  font-weight: 600;
-  border-radius: 999px;
-  padding: 12px 24px;
-  transition:
-    background 180ms ease,
-    color 180ms ease,
-    border-color 180ms ease,
-    box-shadow 180ms ease,
-    transform 220ms var(--bounce);
-}
-
-.btn-primary,
-.button-primary,
-.button-dark {
-  background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%);
-  color: #ffffff;
-  border: 2px solid rgba(255, 255, 255, 0.25);
-  box-shadow: 0 5px 0 #0369a1, 0 12px 24px rgba(2, 132, 199, 0.35);
-}
-
-.btn-primary:hover:not(:disabled),
-.button-primary:hover:not(:disabled),
-.button-dark:hover:not(:disabled) {
-  background: linear-gradient(135deg, #0ea5e9 0%, #38bdf8 100%);
-  box-shadow: 0 7px 0 #0369a1, 0 16px 30px rgba(14, 165, 233, 0.42);
-  transform: translateY(-2px);
-}
-
-.btn-primary:active:not(:disabled),
-.button-primary:active:not(:disabled),
-.button-dark:active:not(:disabled) {
-  transform: translateY(3px);
-  box-shadow: 0 2px 0 #0369a1;
-}
-
-.home-hero .btn-secondary {
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
-  border: 2px solid rgba(255, 255, 255, 0.4);
-  box-shadow: 0 5px 0 rgba(6, 20, 46, 0.4);
-}
-
-.home-hero .btn-secondary:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.22);
-  border-color: var(--sea-glow);
-  transform: translateY(-2px);
-}
-
-.home-hero .btn-secondary:active:not(:disabled) {
-  transform: translateY(3px);
-  box-shadow: 0 2px 0 rgba(6, 20, 46, 0.4);
-}
-
-.btn-arrow-icon {
-  display: inline-block;
-  transition: transform 220ms var(--bounce);
-}
-
-.btn-arrow:hover .btn-arrow-icon {
-  transform: translateX(5px) scale(1.1);
-}
-
-/* Yüzen Yuvarlatılmış Sağ Menü Dock */
-.side-nav {
-  background: rgba(6, 20, 46, 0.88);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-left: 2px solid rgba(56, 189, 248, 0.28);
-  box-shadow: -8px 0 36px rgba(3, 10, 24, 0.3);
-  color: rgba(226, 238, 252, 0.86);
-}
-
-.side-nav-item,
-.side-nav-cta {
-  border-radius: 16px;
-  color: rgba(226, 238, 252, 0.86);
-  transition:
-    background 180ms ease,
-    color 180ms ease,
-    transform 240ms var(--bounce);
-}
-
-.side-nav-item:hover,
-.side-nav-cta:hover {
-  background: rgba(14, 165, 233, 0.24);
-  color: #ffffff;
-  transform: scale(1.08);
-}
-
-.side-nav-item.active,
-.side-nav-cta.active {
-  background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%);
-  color: #ffffff;
-  box-shadow: 0 6px 16px rgba(14, 165, 233, 0.45);
-}
-
-.side-nav-active-bar {
-  position: absolute;
-  left: -13px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 4px;
-  height: 24px;
-  background: var(--sea-glow);
-  border-radius: 999px;
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
-}
-
-/* Mobil Alt Menü */
-.bottom-nav-item {
-  position: relative;
-}
-
-.bottom-nav-dot {
-  position: absolute;
-  top: 0;
-  width: 30px;
-  height: 4px;
-  background: var(--sea-bright);
-  border-radius: 0 0 999px 999px;
-}
-
-/* Eğlenceli Yuvarlak Geri Sayım Kutucukları */
-.countdown-strip {
-  gap: 10px;
-}
-
-.countdown-cell {
-  background: rgba(255, 255, 255, 0.1);
-  border: 2px solid rgba(148, 197, 255, 0.25);
-  border-radius: 18px;
-  padding: 12px 10px;
-  text-align: center;
-  transition: transform 240ms var(--bounce), border-color 180ms ease;
-}
-
-.countdown-cell:first-child {
-  background: linear-gradient(145deg, rgba(2, 132, 199, 0.42), rgba(56, 189, 248, 0.22));
-  border-color: var(--sea-glow);
-}
-
-.countdown-cell:hover {
-  transform: translateY(-3px) scale(1.03);
-}
-
-.countdown-num {
-  font-family: var(--serif-font);
-  font-size: clamp(30px, 4.5vw, 42px);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: #ffffff;
-}
-
-.countdown-lbl {
-  font-family: var(--serif-font);
-  color: #bae6fd;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-/* İstatistikler ve Hızlı Erişim Kartları */
-.stats-highlight {
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 2px solid #cce2f7;
-  border-radius: 28px;
-  padding: 28px 32px;
-  box-shadow: 0 12px 0 rgba(2, 132, 199, 0.12), 0 24px 48px rgba(3, 10, 24, 0.2);
-}
-
-.stat-feature-num,
-.stat-value {
-  color: var(--sea-core);
-  font-family: var(--serif-font);
-  font-weight: 700;
-}
-
-.section-block {
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 2px solid #cce2f7;
-  border-radius: 28px;
-  padding: 32px;
-  box-shadow: 0 12px 0 rgba(6, 20, 46, 0.08), 0 24px 50px rgba(3, 10, 24, 0.2);
-}
-
-.quick-link-cell {
-  background: #f2f8ff;
-  border: 2px solid #cfe3f7;
-  border-radius: 22px;
-  padding: 22px;
-  transition:
-    transform 260ms var(--bounce),
-    border-color 180ms ease,
-    box-shadow 200ms ease,
-    background 180ms ease;
-}
-
-.quick-link-cell:hover {
-  background: #ffffff;
-  border-color: var(--sea-bright);
-  transform: translateY(-5px) rotate(-0.6deg);
-  box-shadow: 0 8px 0 rgba(14, 165, 233, 0.2), 0 16px 32px rgba(2, 132, 199, 0.18);
-}
-
-.quick-link-cell:nth-child(even):hover {
-  transform: translateY(-5px) rotate(0.6deg);
-}
-
-.quick-link-cell h3 {
-  font-family: var(--serif-font);
-  font-weight: 700;
-  font-size: 19px;
-  color: var(--navy-deep);
-}
-
-/* Sabit Arka Plan Görseli */
+/* =========================================================
+   SABİT ARKA PLAN (Heykel + Enerjik Noktalı Deniz Mavisi Doku)
+   ========================================================= */
 .site-bg-layer {
   position: fixed;
   inset: 0;
@@ -477,19 +47,7 @@ body {
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
-  background: #06142e;
-}
-
-/* Tüm sayfa içeriklerinin arka planın üstünde görünmesini garanti et */
-main,
-footer,
-.home-page-shell,
-.home-foreground,
-.page-shell,
-.site-footer,
-.app-container {
-  position: relative;
-  z-index: 1;
+  background: #e6f4ff;
 }
 
 .site-bg-img {
@@ -499,175 +57,685 @@ footer,
   height: 100%;
   object-fit: cover;
   object-position: center center;
-  filter: none;
   opacity: 0;
-  transform: none;
   transition: opacity 400ms ease;
 }
 
 .site-bg-img.is-active {
-  opacity: 1;
+  opacity: 0.22;
+  filter: saturate(1.15) contrast(1.05);
 }
 
 .site-bg-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(6, 20, 46, 0.42) 0%,
-    rgba(12, 38, 80, 0.36) 50%,
-    rgba(6, 20, 46, 0.62) 100%
-  );
+  background-color: rgba(235, 246, 255, 0.56);
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.28) 0%, transparent 42%),
+    radial-gradient(circle at 85% 75%, rgba(2, 132, 199, 0.22) 0%, transparent 45%),
+    radial-gradient(rgba(6, 20, 46, 0.14) 1.4px, transparent 1.4px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
 }
 
-/* Admin Paneli — Daha sade ve okunaklı açık zemin */
+/* Admin Paneli — Temiz ve Sakin */
+.site-bg-layer.is-admin .site-bg-img.is-active {
+  opacity: 0.08;
+}
+
 .site-bg-layer.is-admin .site-bg-overlay {
   background: linear-gradient(
     180deg,
-    rgba(244, 248, 252, 0.88) 0%,
-    rgba(234, 242, 250, 0.86) 50%,
-    rgba(244, 248, 252, 0.92) 100%
+    rgba(244, 248, 252, 0.92) 0%,
+    rgba(234, 242, 250, 0.94) 100%
   );
 }
 
-/* Ön plan katman sıralaması (arka planın daima üstünde) */
-main:not(.admin-main):not(.admin-signin-page):not(.admin-access-page) {
-  position: relative;
-  z-index: 1;
-}
-
+/* Ön plan katman garantisi (daima arka planın üstünde) */
+main:not(.admin-main):not(.admin-signin-page):not(.admin-access-page),
+footer,
+.home-page-shell,
+.home-foreground,
+.page-shell,
+.site-footer,
+.app-container,
 .admin-shell,
 .admin-signin-page,
 .admin-access-page {
   position: relative;
   z-index: 1;
-  background: transparent !important;
 }
 
-.admin-sidebar {
-  background: rgba(255, 255, 255, 0.9) !important;
-  backdrop-filter: blur(10px);
-}
-
-.admin-panel-box,
-.admin-stat-card,
-.admin-card {
-  background: rgba(255, 255, 255, 0.94) !important;
-  backdrop-filter: blur(8px);
-  border-color: var(--mono-line);
-  border-radius: 14px;
-}
-
-.admin-topbar h1 {
+/* =========================================================
+   STICKER ROZETLER & SAYFA ANİMASYONU
+   ========================================================= */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-family: var(--serif-font);
-  font-size: 30px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--navy-deep);
+  background: var(--sea-glow);
+  border: 2px solid var(--navy-deep);
+  padding: 5px 14px;
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 var(--navy-deep);
+}
+
+.eyebrow-accent {
+  color: #ffffff;
+  background: var(--sea-core);
+  transform: rotate(-1.6deg);
+  transition: transform 240ms var(--bounce);
+}
+
+.eyebrow-accent:hover {
+  transform: rotate(1.2deg) scale(1.04);
+}
+
+@keyframes pagePopIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.page-transition {
+  animation: pagePopIn 360ms var(--bounce);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition {
+    animation: none;
+  }
+}
+
+/* =========================================================
+   BAŞLIKLAR & ALT SAYFA KARTLARI
+   ========================================================= */
+.page-header {
+  background: #ffffff;
+  border: var(--pop-border);
+  border-radius: 26px;
+  padding: 28px 32px;
+  box-shadow: var(--pop-shadow-blue);
+}
+
+.page-header h1 {
+  font-family: var(--serif-font);
+  font-size: clamp(34px, 5.5vw, 54px);
   font-weight: 700;
   letter-spacing: -0.015em;
+  line-height: 1.08;
   color: var(--navy-deep);
 }
 
-.admin-kpi strong {
+.section-heading {
   font-family: var(--serif-font);
-  font-size: 36px;
+  font-size: clamp(26px, 3.2vw, 36px);
   font-weight: 700;
-  line-height: 1;
-  color: var(--sea-core);
+  letter-spacing: -0.015em;
+  color: var(--navy-deep);
+  margin: 14px 0 6px;
 }
 
-.site-footer {
+/* =========================================================
+   ANA SAYFA HERO — ENERJİK & STICKER STİL
+   ========================================================= */
+.home-hero {
   position: relative;
-  z-index: 1;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(10px);
-  border-top: 2px solid #cce2f7;
+  background: #ffffff;
+  border: var(--pop-border);
+  border-radius: 30px;
+  padding: 36px 34px;
+  box-shadow: 8px 8px 0 var(--navy-deep);
+  color: var(--navy-deep);
+  overflow: visible;
 }
 
-.home-page-shell .team-application-form,
-.apply-page .team-application-form {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(8px);
-  border-radius: 22px;
+.brand-display-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 22px 0 18px;
+  line-height: 1;
 }
 
-/* İstatistikler Yerleşimi */
+.brand-display-main {
+  font-family: var(--serif-font);
+  font-size: clamp(68px, 11vw, 116px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 0.88;
+  color: var(--navy-deep);
+  text-shadow: 5px 5px 0 var(--sea-glow);
+}
+
+.brand-display-sub {
+  display: inline-block;
+  font-family: var(--serif-font);
+  font-size: clamp(14px, 1.9vw, 18px);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: var(--navy-deep);
+  padding: 6px 18px;
+  border-radius: 999px;
+  margin-top: 12px;
+  box-shadow: 4px 4px 0 var(--sea-bright);
+  transform: rotate(-1deg);
+}
+
+.home-hero .page-lead {
+  color: var(--mono-slate);
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.62;
+  max-width: 50ch;
+}
+
+/* Meta Etiket Kutucukları */
+.home-hero .home-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  border: none;
+  padding: 4px 0;
+  margin: 20px 0;
+}
+
+.home-hero .meta-item {
+  background: var(--sea-ice);
+  border: 2px solid var(--navy-deep);
+  border-radius: 16px;
+  padding: 10px 16px;
+  min-width: 118px;
+  box-shadow: 3px 3px 0 var(--navy-deep);
+  transition: transform 220ms var(--bounce);
+}
+
+.home-hero .meta-item:nth-child(2) {
+  background: var(--sea-soft);
+}
+
+.home-hero .meta-item:nth-child(3) {
+  background: #ffffff;
+}
+
+.home-hero .meta-item:hover {
+  transform: translateY(-3px) rotate(-1deg);
+}
+
+.home-hero .meta-label {
+  font-family: var(--serif-font);
+  color: var(--sea-core);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.home-hero .meta-value {
+  color: var(--navy-deep);
+  font-weight: 800;
+  font-size: 14.5px;
+}
+
+/* Eğlenceli Geri Sayım Blokları */
+.countdown-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 22px 0;
+}
+
+.countdown-cell {
+  background: var(--sea-ice);
+  border: 2.5px solid var(--navy-deep);
+  border-radius: 18px;
+  padding: 12px 8px;
+  text-align: center;
+  box-shadow: 4px 4px 0 var(--navy-deep);
+  transition: transform 220ms var(--bounce);
+}
+
+.countdown-cell:first-child {
+  background: var(--sea-glow);
+}
+
+.countdown-cell:nth-child(2) {
+  background: #ffffff;
+}
+
+.countdown-cell:nth-child(3) {
+  background: var(--sea-soft);
+}
+
+.countdown-cell:nth-child(4) {
+  background: #ffffff;
+}
+
+.countdown-cell:hover {
+  transform: translateY(-4px) rotate(1.5deg);
+}
+
+.countdown-num {
+  font-family: var(--serif-font);
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--navy-deep);
+}
+
+.countdown-lbl {
+  font-family: var(--serif-font);
+  color: var(--navy-mid);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/* =========================================================
+   3D STICKER BUTONLAR
+   ========================================================= */
+.btn,
+.button {
+  font-family: var(--serif-font);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border-radius: 999px;
+  padding: 12px 24px;
+  border: 2.5px solid var(--navy-deep);
+  box-shadow: 4px 4px 0 var(--navy-deep);
+  transition:
+    transform 180ms var(--bounce),
+    box-shadow 180ms ease,
+    background 180ms ease,
+    color 180ms ease;
+}
+
+.btn-primary,
+.button-primary,
+.button-dark {
+  background: var(--sea-core);
+  color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled),
+.button-primary:hover:not(:disabled),
+.button-dark:hover:not(:disabled) {
+  background: var(--sea-bright);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--navy-deep);
+}
+
+.btn-secondary,
+.home-hero .btn-secondary {
+  background: #ffffff;
+  color: var(--navy-deep);
+}
+
+.btn-secondary:hover:not(:disabled),
+.home-hero .btn-secondary:hover:not(:disabled) {
+  background: var(--sea-glow);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--navy-deep);
+}
+
+.btn:active:not(:disabled),
+.button:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--navy-deep);
+}
+
+.btn-arrow-icon {
+  display: inline-block;
+  transition: transform 200ms var(--bounce);
+}
+
+.btn-arrow:hover .btn-arrow-icon {
+  transform: translateX(5px);
+}
+
+/* =========================================================
+   DUYURULAR PANOSU — PİN'LENMİŞ STICKER PANEL
+   ========================================================= */
+.home-announcements-panel {
+  background: var(--navy-deep);
+  color: #ffffff;
+  border: var(--pop-border);
+  border-radius: 30px;
+  padding: 26px 22px;
+  box-shadow: 8px 8px 0 var(--sea-bright);
+}
+
+.home-announcements-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  margin-bottom: 8px;
+  border-bottom: 2px dashed rgba(56, 189, 248, 0.35);
+}
+
+.home-announcements-title {
+  font-family: var(--serif-font);
+  font-size: 26px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.home-announcements-count {
+  background: var(--sea-glow);
+  color: var(--navy-deep);
+  font-family: var(--serif-font);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 2px solid #ffffff;
+}
+
+.home-announcement-item {
+  display: block;
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(56, 189, 248, 0.28);
+  border-radius: 18px;
+  padding: 14px;
+  margin-bottom: 10px;
+  color: #ffffff;
+  transition: transform 220ms var(--bounce), background 180ms ease, border-color 180ms ease;
+}
+
+.home-announcement-item:hover {
+  background: rgba(14, 165, 233, 0.22);
+  border-color: var(--sea-glow);
+  transform: translate(-2px, -2px);
+}
+
+.home-announcement-item h3 {
+  font-family: var(--serif-font);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.home-announcement-excerpt {
+  color: rgba(219, 239, 255, 0.85);
+}
+
+.home-announcement-date {
+  color: var(--sea-glow);
+  font-weight: 700;
+}
+
+.announcement-new-badge {
+  background: var(--sea-glow);
+  color: var(--navy-deep);
+  font-family: var(--serif-font);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.home-announcements-empty {
+  color: rgba(219, 239, 255, 0.8);
+}
+
+.home-announcements-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--navy-deep);
+  font-family: var(--serif-font);
+  font-weight: 700;
+  border: 2px solid #ffffff;
+  box-shadow: 4px 4px 0 var(--sea-core);
+  transition: transform 200ms var(--bounce), background 180ms ease;
+}
+
+.home-announcements-footer:hover {
+  background: var(--sea-glow);
+  transform: translate(-2px, -2px);
+}
+
+/* =========================================================
+   İSTATİSTİKLER — ENERJİK DENİZ MAVİSİ BANNER
+   ========================================================= */
 .stats-highlight {
   display: grid;
   grid-template-columns: 1.8fr 1fr;
-  gap: 32px;
+  gap: 28px;
   align-items: center;
+  background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 58%, #38bdf8 100%);
+  border: var(--pop-border);
+  border-radius: 28px;
+  padding: 30px 32px;
+  box-shadow: var(--pop-shadow);
+  color: #ffffff;
 }
 
 .stats-highlight-primary {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 28px;
+  gap: 24px;
 }
 
 .stat-feature {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding-left: 18px;
-  border-left: 3px solid var(--sea-bright);
+  background: rgba(6, 20, 46, 0.16);
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 20px;
+  padding: 16px 20px;
 }
 
 .stat-feature-num {
   font-family: var(--serif-font);
-  font-size: clamp(42px, 5.5vw, 58px);
+  font-size: clamp(42px, 5.5vw, 56px);
   font-weight: 700;
   line-height: 0.95;
-  letter-spacing: -0.02em;
-  color: var(--sea-core);
+  color: #ffffff;
+  text-shadow: 3px 3px 0 #06142e;
   font-variant-numeric: tabular-nums;
 }
 
 .stat-feature-title {
   display: block;
-  font-size: 15px;
+  font-family: var(--serif-font);
+  font-size: 16px;
   font-weight: 700;
-  color: var(--navy-deep);
+  color: #ffffff;
 }
 
 .stat-feature-sub {
   display: block;
   font-size: 13px;
-  color: var(--mono-muted);
+  font-weight: 600;
+  color: rgba(240, 249, 255, 0.9);
 }
 
 .stats-highlight-secondary {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-  padding-left: 28px;
-  border-left: 2px dashed var(--mono-line-strong);
+  gap: 16px;
+  padding-left: 24px;
+  border-left: 2px dashed rgba(255, 255, 255, 0.5);
 }
 
 .stat-value {
   font-family: var(--serif-font);
-  font-size: 38px;
+  font-size: 40px;
   font-weight: 700;
   line-height: 1;
-  color: var(--sea-core);
+  color: #ffffff;
+  text-shadow: 3px 3px 0 #06142e;
+}
+
+.stat-caption {
+  color: rgba(240, 249, 255, 0.92);
+  font-weight: 700;
+}
+
+/* =========================================================
+   BÖLÜMLER & STICKER HIZLI ERİŞİM KARTLARI
+   ========================================================= */
+.section-block {
+  background: #ffffff;
+  border: var(--pop-border);
+  border-radius: 28px;
+  padding: 32px;
+  box-shadow: var(--pop-shadow-blue);
+}
+
+.quick-link-cell {
+  background: #f0f8ff;
+  border: 2.5px solid var(--navy-deep);
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: 4px 4px 0 var(--navy-deep);
+  transition:
+    transform 240ms var(--bounce),
+    box-shadow 180ms ease,
+    background 180ms ease;
+}
+
+.quick-link-cell:nth-child(3n + 1) {
+  background: #dff2ff;
+}
+
+.quick-link-cell:nth-child(3n + 2) {
+  background: #ffffff;
+}
+
+.quick-link-cell:nth-child(3n + 3) {
+  background: #eef8ff;
+}
+
+.quick-link-cell:hover {
+  background: var(--sea-glow);
+  transform: translate(-3px, -5px) rotate(-1deg);
+  box-shadow: 7px 9px 0 var(--navy-deep);
+}
+
+.quick-link-cell:nth-child(even):hover {
+  transform: translate(-3px, -5px) rotate(1deg);
+}
+
+.quick-link-cell h3 {
+  font-family: var(--serif-font);
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--navy-deep);
+}
+
+.quick-link-cell p {
+  color: var(--navy-mid);
+  font-weight: 600;
 }
 
 .quick-link-arrow {
+  display: inline-block;
+  font-family: var(--serif-font);
   font-size: 13px;
   font-weight: 700;
-  color: var(--sea-core);
-  display: inline-block;
-  transition: transform 200ms var(--bounce), opacity 180ms ease;
+  color: var(--navy-deep);
+  transition: transform 200ms var(--bounce);
 }
 
 .quick-link-cell:hover .quick-link-arrow,
 .commission-cover:hover .quick-link-arrow {
-  transform: translateX(5px);
+  transform: translateX(6px);
 }
 
-/* Komite Kapak Grid'i */
+/* =========================================================
+   SAĞ DİKEY MENÜ (Yüzen Sticker Dock)
+   ========================================================= */
+.side-nav {
+  background: #ffffff;
+  border-left: var(--pop-border);
+  box-shadow: -4px 0 0 rgba(6, 20, 46, 0.08);
+  color: var(--navy-deep);
+}
+
+.side-nav-item,
+.side-nav-cta {
+  border-radius: 14px;
+  border: 2px solid transparent;
+  color: var(--navy-deep);
+  transition:
+    transform 220ms var(--bounce),
+    background 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.side-nav-item:hover,
+.side-nav-cta:hover {
+  background: var(--sea-soft);
+  border-color: var(--navy-deep);
+  box-shadow: 2px 2px 0 var(--navy-deep);
+  transform: scale(1.06);
+}
+
+.side-nav-item.active,
+.side-nav-cta.active {
+  background: var(--sea-core);
+  color: #ffffff;
+  border-color: var(--navy-deep);
+  box-shadow: 3px 3px 0 var(--navy-deep);
+}
+
+.side-nav-active-bar {
+  position: absolute;
+  left: -13px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 22px;
+  background: var(--sea-core);
+  border-radius: 999px;
+}
+
+.bottom-nav-item {
+  position: relative;
+}
+
+.bottom-nav-dot {
+  position: absolute;
+  top: 0;
+  width: 30px;
+  height: 4px;
+  background: var(--sea-core);
+  border-radius: 0 0 999px 999px;
+}
+
+/* =========================================================
+   KOMİTE KAPAK GRID'İ
+   ========================================================= */
 .commission-cover-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  gap: 20px;
   background: transparent;
   border: none;
 }
@@ -675,10 +743,11 @@ main:not(.admin-main):not(.admin-signin-page):not(.admin-access-page) {
 .commission-cover {
   display: flex;
   flex-direction: column;
-  background: rgba(255, 255, 255, 0.95);
-  border: 2px solid #cce2f7;
-  border-radius: 22px;
-  transition: transform 240ms var(--bounce), border-color 180ms ease, box-shadow 200ms ease;
+  background: #ffffff;
+  border: var(--pop-border);
+  border-radius: 24px;
+  box-shadow: 5px 5px 0 var(--navy-deep);
+  transition: transform 240ms var(--bounce), box-shadow 180ms ease;
   overflow: hidden;
 }
 
@@ -689,22 +758,20 @@ main:not(.admin-main):not(.admin-signin-page):not(.admin-access-page) {
 }
 
 .commission-cover:hover {
-  background: #ffffff;
-  border-color: var(--sea-bright);
-  transform: translateY(-4px);
-  box-shadow: 0 10px 24px rgba(2, 132, 199, 0.16);
+  transform: translate(-3px, -5px) rotate(-0.8deg);
+  box-shadow: 8px 10px 0 var(--sea-core);
 }
 
 .commission-cover-art {
   position: relative;
-  height: 120px;
+  height: 118px;
   padding: 18px;
-  border-bottom: 1.5px solid #dcebfa;
+  border-bottom: var(--pop-border);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   overflow: hidden;
-  background: linear-gradient(135deg, #f0f7ff 0%, #e0f2fe 100%);
+  background: linear-gradient(135deg, #dff2ff 0%, #bae6fd 100%);
 }
 
 .commission-cover-bar {
@@ -712,8 +779,8 @@ main:not(.admin-main):not(.admin-signin-page):not(.admin-access-page) {
   top: 0;
   left: 0;
   right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, #06142e 0%, #0ea5e9 100%);
+  height: 5px;
+  background: var(--navy-deep);
 }
 
 .commission-cover-roman {
@@ -721,27 +788,27 @@ main:not(.admin-main):not(.admin-signin-page):not(.admin-access-page) {
   top: 8px;
   right: 16px;
   font-family: var(--serif-font);
-  font-size: 56px;
+  font-size: 58px;
   font-weight: 700;
   line-height: 1;
-  color: rgba(2, 132, 199, 0.12);
+  color: rgba(6, 20, 46, 0.12);
   pointer-events: none;
   user-select: none;
-  transition: transform 300ms var(--bounce), color 300ms ease;
+  transition: transform 280ms var(--bounce), color 280ms ease;
 }
 
 .commission-cover:hover .commission-cover-roman {
-  transform: translateY(-3px) scale(1.06);
-  color: rgba(2, 132, 199, 0.22);
+  transform: translateY(-3px) scale(1.08);
+  color: rgba(2, 132, 199, 0.28);
 }
 
 .commission-cover-kicker {
   font-family: var(--serif-font);
   font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--sea-core);
+  color: var(--navy-deep);
 }
 
 .commission-cover-body {
@@ -761,12 +828,12 @@ main:not(.admin-main):not(.admin-signin-page):not(.admin-access-page) {
 .commission-cover-count {
   font-size: 12px;
   font-weight: 700;
-  color: var(--mono-muted);
+  color: var(--sea-core);
 }
 
 .commission-cover-body h2 {
   font-family: var(--serif-font);
-  font-size: 19px;
+  font-size: 20px;
   font-weight: 700;
   margin: 0;
   line-height: 1.25;
@@ -780,14 +847,14 @@ main:not(.admin-main):not(.admin-signin-page):not(.admin-access-page) {
   flex: 1;
 }
 
-/* Komite Detay Kapağı */
 .commission-detail-cover {
   position: relative;
-  background: rgba(255, 255, 255, 0.96);
-  border: 2px solid #cce2f7;
-  border-radius: 26px;
-  padding: 40px 32px 36px;
-  margin-bottom: 16px;
+  background: #ffffff;
+  border: var(--pop-border);
+  border-radius: 28px;
+  padding: 38px 32px;
+  margin-bottom: 18px;
+  box-shadow: var(--pop-shadow-blue);
   overflow: hidden;
   display: flex;
   justify-content: space-between;
@@ -821,12 +888,19 @@ main:not(.admin-main):not(.admin-signin-page):not(.admin-access-page) {
   font-size: clamp(76px, 12vw, 128px);
   font-weight: 700;
   line-height: 0.78;
-  color: rgba(2, 132, 199, 0.1);
+  color: rgba(2, 132, 199, 0.14);
   user-select: none;
   flex-shrink: 0;
 }
 
-/* Footer Sosyal ve İletişim */
+/* =========================================================
+   FOOTER & FORMLAR & ADMİN PANELİ
+   ========================================================= */
+.site-footer {
+  background: #ffffff;
+  border-top: var(--pop-border);
+}
+
 .footer-contact-meta {
   display: flex;
   flex-direction: column;
@@ -857,7 +931,52 @@ main:not(.admin-main):not(.admin-signin-page):not(.admin-access-page) {
   color: var(--sea-core);
 }
 
-/* Mobil Uyumluluk */
+.home-page-shell .team-application-form,
+.apply-page .team-application-form {
+  background: #ffffff;
+  border: var(--pop-border);
+  border-radius: 24px;
+  box-shadow: var(--pop-shadow-blue);
+}
+
+/* Admin paneli daha sade, yüksek okunurluklu */
+.admin-shell,
+.admin-signin-page,
+.admin-access-page {
+  background: transparent !important;
+}
+
+.admin-sidebar {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-right: 1.5px solid #cfe3f7;
+}
+
+.admin-panel-box,
+.admin-stat-card,
+.admin-card {
+  background: #ffffff !important;
+  border: 1.5px solid #cfe3f7;
+  border-radius: 16px;
+}
+
+.admin-topbar h1 {
+  font-family: var(--serif-font);
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--navy-deep);
+}
+
+.admin-kpi strong {
+  font-family: var(--serif-font);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--sea-core);
+}
+
+/* =========================================================
+   MOBİL UYUMLULUK
+   ========================================================= */
 @media (max-width: 960px) {
   .commission-cover-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -870,32 +989,36 @@ main:not(.admin-main):not(.admin-signin-page):not(.admin-access-page) {
     padding-left: 0;
     padding-top: 20px;
     border-left: none;
-    border-top: 2px dashed var(--mono-line-strong);
+    border-top: 2px dashed rgba(255, 255, 255, 0.5);
   }
 }
 
 @media (max-width: 768px) {
   .mobile-top-bar,
   .bottom-nav {
-    background: rgba(255, 255, 255, 0.94);
-    backdrop-filter: blur(12px);
+    background: #ffffff;
+    border-color: var(--navy-deep);
   }
 }
 
 @media (max-width: 640px) {
   .home-hero {
-    padding: 28px 22px;
+    padding: 26px 20px;
     border-radius: 24px;
+    box-shadow: 5px 5px 0 var(--navy-deep);
+  }
+  .countdown-strip {
+    grid-template-columns: repeat(2, 1fr);
   }
   .commission-cover-grid {
     grid-template-columns: 1fr;
   }
   .stats-highlight-primary {
     grid-template-columns: 1fr;
-    gap: 18px;
+    gap: 16px;
   }
   .commission-detail-cover {
-    padding: 28px 20px 24px;
+    padding: 26px 20px;
   }
   .commission-detail-roman {
     display: none;
