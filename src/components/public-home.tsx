@@ -140,7 +140,7 @@ export default function PublicHome() {
           <div className="home-hero-layout">
             {/* Hero (Left) */}
             <section className="home-hero">
-              <span className="eyebrow eyebrow-accent">2027 Teması · Europe</span>
+              <span className="eyebrow eyebrow-accent">2027 Teması · Sorgulama</span>
 
               <h1 className="brand-display-title">
                 <span className="brand-display-main">ELİS</span>
@@ -289,7 +289,7 @@ export default function PublicHome() {
           {/* Clean Navigation Grid */}
           <section className="section-block">
             <span className="eyebrow">Keşfet</span>
-            <h2 className="section-heading">Forum Bölümleri</h2>
+            <h2 className="section-heading">Çalıştay Bölümleri</h2>
             <p className="section-desc">Tüm sayfalara ve etkinlik araçlarına tek noktadan ulaşın.</p>
             <div className="quick-links-grid">
               {quickLinks.map((item) => (
