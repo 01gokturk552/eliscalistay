@@ -268,6 +268,104 @@ export default function AdminPanel({
     canManageContent || department === dept;
 
   const [activeTab, setActiveTab] = useState<AdminTab>("overview");
+  const [customizeMode, setCustomizeMode] = useState(false);
+  const DEFAULT_MENU_ORDER: AdminTab[] = [
+    "overview",
+    "applications",
+    "announcements",
+    "feedback",
+    "gossip",
+    "commissions",
+    "program",
+    "team",
+    "content",
+    "settings",
+  ];
+  const DEFAULT_WIDGET_ORDER = ["kpis", "quickActions", "activity", "rolesCard"] as const;
+  type DashboardWidgetId = (typeof DEFAULT_WIDGET_ORDER)[number];
+  type AccentThemeId = "sea" | "navy" | "sky" | "teal";
+
+  const [menuOrder, setMenuOrder] = useState<AdminTab[]>(DEFAULT_MENU_ORDER);
+  const [pinnedTabs, setPinnedTabs] = useState<AdminTab[]>(["applications", "announcements", "commissions"]);
+  const [widgetOrder, setWidgetOrder] = useState<DashboardWidgetId[]>([...DEFAULT_WIDGET_ORDER]);
+  const [hiddenWidgets, setHiddenWidgets] = useState<DashboardWidgetId[]>([]);
+  const [accentTheme, setAccentTheme] = useState<AccentThemeId>("sea");
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem("elis_admin_studio_prefs_v1");
+      if (!saved) return;
+      const parsed = JSON.parse(saved) as Partial<{
+        menuOrder: AdminTab[];
+        pinnedTabs: AdminTab[];
+        widgetOrder: DashboardWidgetId[];
+        hiddenWidgets: DashboardWidgetId[];
+        accentTheme: AccentThemeId;
+      }>;
+      if (Array.isArray(parsed.menuOrder) && parsed.menuOrder.length) setMenuOrder(parsed.menuOrder);
+      if (Array.isArray(parsed.pinnedTabs)) setPinnedTabs(parsed.pinnedTabs);
+      if (Array.isArray(parsed.widgetOrder) && parsed.widgetOrder.length) setWidgetOrder(parsed.widgetOrder);
+      if (Array.isArray(parsed.hiddenWidgets)) setHiddenWidgets(parsed.hiddenWidgets);
+      if (parsed.accentTheme) setAccentTheme(parsed.accentTheme);
+    } catch {
+      // Varsayılan düzenle devam et
+    }
+  }, []);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(
+        "elis_admin_studio_prefs_v1",
+        JSON.stringify({ menuOrder, pinnedTabs, widgetOrder, hiddenWidgets, accentTheme }),
+      );
+    } catch {
+      // localStorage erişilemiyorsa sessizce geç
+    }
+  }, [menuOrder, pinnedTabs, widgetOrder, hiddenWidgets, accentTheme]);
+
+  function moveMenuTab(tabId: AdminTab, dir: -1 | 1) {
+    setMenuOrder((prev) => {
+      const full = [...prev, ...DEFAULT_MENU_ORDER.filter((t) => !prev.includes(t))];
+      const idx = full.indexOf(tabId);
+      const next = idx + dir;
+      if (idx === -1 || next < 0 || next >= full.length) return full;
+      const copy = [...full];
+      [copy[idx], copy[next]] = [copy[next], copy[idx]];
+      return copy;
+    });
+  }
+
+  function togglePinTab(tabId: AdminTab) {
+    setPinnedTabs((prev) =>
+      prev.includes(tabId) ? prev.filter((id) => id !== tabId) : [...prev, tabId],
+    );
+  }
+
+  function moveWidget(widgetId: DashboardWidgetId, dir: -1 | 1) {
+    setWidgetOrder((prev) => {
+      const idx = prev.indexOf(widgetId);
+      const next = idx + dir;
+      if (idx === -1 || next < 0 || next >= prev.length) return prev;
+      const copy = [...prev];
+      [copy[idx], copy[next]] = [copy[next], copy[idx]];
+      return copy;
+    });
+  }
+
+  function toggleWidgetVisibility(widgetId: DashboardWidgetId) {
+    setHiddenWidgets((prev) =>
+      prev.includes(widgetId) ? prev.filter((id) => id !== widgetId) : [...prev, widgetId],
+    );
+  }
+
+  function resetAdminStudioPrefs() {
+    setMenuOrder(DEFAULT_MENU_ORDER);
+    setPinnedTabs(["applications", "announcements", "commissions"]);
+    setWidgetOrder([...DEFAULT_WIDGET_ORDER]);
+    setHiddenWidgets([]);
+    setAccentTheme("sea");
+  }
+
   const [appSubtab, setAppSubtab] = useState<"team" | "delegate" | "delegation">("team");
   const [teamSubtab, setTeamSubtab] = useState<"team" | "leaders" | "speaker">("team");
   const [contentSubtab, setContentSubtab] = useState<"announcements" | "sponsors" | "legal">("announcements");
@@ -638,7 +736,11 @@ export default function AdminPanel({
     { id: "settings", label: "Ayarlar", show: true },
   ];
 
-  const visibleTabs = tabs.filter((t) => t.show);
+  const orderedTabIds = [...menuOrder, ...DEFAULT_MENU_ORDER.filter((id) => !menuOrder.includes(id))];
+  const visibleTabs = orderedTabIds
+    .map((id) => tabs.find((t) => t.id === id))
+    .filter((t): t is NonNullable<typeof t> => Boolean(t && t.show));
+  const pinnedVisibleTabs = visibleTabs.filter((t) => pinnedTabs.includes(t.id));
 
   const effectiveDepartmentFilter = isScoped
     ? (department ?? "all")
@@ -658,7 +760,7 @@ export default function AdminPanel({
     gossipFilter === "all" ? gossip : gossip.filter((g) => g.status === gossipFilter);
 
   const tabTitles: Record<AdminTab, { title: string; desc: string }> = {
-    overview: { title: "Genel Bakış", desc: "Organizasyon özeti ve son hareketler." },
+    overview: { title: "Genel Bakış", desc: "Organizasyon özeti, modüler widgetlar ve hızlı erişim." },
     applications: { title: "Başvurular", desc: "Ekip, delege ve okul delegasyonu başvurularını yönetin." },
     announcements: { title: "Duyuru Yönetimi", desc: "Çoklu kategori desteğiyle duyuru oluşturun, düzenleyin ve yayımlayın." },
     feedback: { title: "Feedback", desc: "Katılımcı puanlamaları, öneri ve şikâyetler." },
@@ -670,92 +772,190 @@ export default function AdminPanel({
     settings: { title: "Ayarlar", desc: "Etkinlik bilgileri, yetkililer ve departman modülleri." },
   };
 
-  return (
-    <div className="admin-shell">
-      {/* Desktop Compact Sidebar */}
-      <aside className="admin-sidebar" aria-label="Yönetim menüsü">
-        <Link href="/" className="admin-brand">
-          <Image src="/elis-calistay-logo.png" alt="ELİS ÇALIŞTAY" width={32} height={32} />
-          <div className="admin-brand-text">
-            <strong>ELİS Admin</strong>
-            <span>{roleLabel}</span>
-          </div>
-        </Link>
+  const widgetLabels: Record<DashboardWidgetId, string> = {
+    kpis: "İstatistik Kutuları",
+    quickActions: "Hızlı Tuşlar Dock'u",
+    activity: "Son Aktiviteler",
+    rolesCard: "Rol & Sistem Kartı",
+  };
 
-        <div className="admin-nav-group">
-          <span className="admin-nav-group-label">Yönetim</span>
-          {visibleTabs.map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              className={`admin-nav-btn ${activeTab === tab.id ? "active" : ""}`}
-              onClick={() => {
-                setActiveTab(tab.id);
-                setError("");
-                setNotice("");
-              }}
-            >
-              <span>{tab.label}</span>
-              {tab.badge !== undefined && tab.badge > 0 && (
-                <span className="admin-nav-badge">{tab.badge}</span>
-              )}
-            </button>
-          ))}
+  return (
+    <div className={`admin-shell studio-shell studio-theme-${accentTheme}`}>
+      {/* Üst Oyuncak/Pop Komuta Barı */}
+      <header className="studio-topbar" aria-label="Admin üst çubuk">
+        <div className="studio-brand-wrap">
+          <Link href="/" className="studio-brand">
+            <Image src="/elis-calistay-logo.png" alt="ELİS ÇALIŞTAY" width={36} height={36} />
+            <div>
+              <strong>ELİS Studio</strong>
+              <span className="studio-role-chip">{roleLabel}</span>
+            </div>
+          </Link>
+
+          {pinnedVisibleTabs.length > 0 && (
+            <div className="studio-pinned-bar" aria-label="Sabitlenen kısayollar">
+              {pinnedVisibleTabs.map((tab) => (
+                <button
+                  key={`pin-${tab.id}`}
+                  type="button"
+                  className={`studio-pin-pill ${activeTab === tab.id ? "active" : ""}`}
+                  onClick={() => {
+                    setActiveTab(tab.id);
+                    setError("");
+                    setNotice("");
+                  }}
+                >
+                  <span>📌 {tab.label}</span>
+                  {tab.badge !== undefined && tab.badge > 0 && (
+                    <span className="studio-badge">{tab.badge}</span>
+                  )}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
-        <div className="admin-sidebar-footer">
-          <div className="admin-user-email" title={email}>{email}</div>
-          <Link href="/" className="btn btn-secondary btn-sm" style={{ width: "100%" }}>
+        <div className="studio-top-actions">
+          <button
+            type="button"
+            className={`studio-action-btn ${customizeMode ? "is-active" : ""}`}
+            onClick={() => setCustomizeMode((v) => !v)}
+          >
+            {customizeMode ? "✓ Bitti" : "🎨 Kişiselleştir"}
+          </button>
+          <button
+            type="button"
+            className="studio-action-btn"
+            onClick={() => void loadPanel()}
+            disabled={loading || saving}
+          >
+            {loading ? "…" : "↻ Yenile"}
+          </button>
+          <Link href="/" className="studio-action-btn">
             Siteye Dön
           </Link>
           <SignOutButton redirectUrl="/admin/sign-in">
-            <button type="button" className="btn btn-ghost btn-sm" style={{ width: "100%" }}>
-              Çıkış Yap
+            <button type="button" className="studio-action-btn is-danger">
+              Çıkış
             </button>
           </SignOutButton>
         </div>
-      </aside>
+      </header>
 
-      {/* Mobile Top Bar + Tab Strip */}
-      <div className="admin-mobile-bar">
-        <Link href="/" className="mobile-brand">
-          <Image src="/elis-calistay-logo.png" alt="ELİS" width={24} height={24} />
-          <span>ELİS Admin</span>
-        </Link>
-        <SignOutButton redirectUrl="/admin/sign-in">
-          <button type="button" className="btn btn-ghost btn-sm">Çıkış</button>
-        </SignOutButton>
-      </div>
-      <nav className="admin-mobile-tabs" aria-label="Mobil yönetim sekmeleri">
-        {visibleTabs.map((tab) => (
-          <button
-            key={tab.id}
-            type="button"
-            className={`pill-btn ${activeTab === tab.id ? "active" : ""}`}
-            onClick={() => setActiveTab(tab.id)}
-            style={{ whiteSpace: "nowrap" }}
-          >
-            {tab.label}
-            {tab.badge ? ` (${tab.badge})` : ""}
-          </button>
-        ))}
+      {/* Kişiselleştirme Araç Çubuğu */}
+      {customizeMode && (
+        <section className="studio-customize-bar" aria-label="Panel kişiselleştirme">
+          <div className="studio-customize-row">
+            <strong>🎛️ Menü Düzeni & Tema:</strong>
+            <div className="studio-theme-swatches">
+              {(
+                [
+                  { id: "sea", label: "Deniz Mavisi", color: "#0284c7" },
+                  { id: "navy", label: "Gece Laciverti", color: "#06142e" },
+                  { id: "sky", label: "Gökyüzü", color: "#38bdf8" },
+                  { id: "teal", label: "Turkuaz", color: "#0d9488" },
+                ] as const
+              ).map((sw) => (
+                <button
+                  key={sw.id}
+                  type="button"
+                  className={`studio-swatch ${accentTheme === sw.id ? "active" : ""}`}
+                  style={{ background: sw.color }}
+                  title={sw.label}
+                  onClick={() => setAccentTheme(sw.id)}
+                >
+                  {accentTheme === sw.id ? "✓" : ""}
+                </button>
+              ))}
+            </div>
+            <div className="studio-widget-toggles">
+              {DEFAULT_WIDGET_ORDER.map((wid) => {
+                const isHidden = hiddenWidgets.includes(wid);
+                return (
+                  <button
+                    key={wid}
+                    type="button"
+                    className={`studio-toggle-chip ${isHidden ? "is-off" : "is-on"}`}
+                    onClick={() => toggleWidgetVisibility(wid)}
+                  >
+                    {isHidden ? "＋" : "✓"} {widgetLabels[wid]}
+                  </button>
+                );
+              })}
+            </div>
+            <button type="button" className="studio-reset-btn" onClick={resetAdminStudioPrefs}>
+              ↺ Varsayılana Sıfırla
+            </button>
+          </div>
+          <p className="studio-customize-hint">
+            İpucu: Menüdeki butonlarda <strong>◀ / ▶</strong> tuşlarıyla yerlerini değiştir, <strong>📌</strong> ile üst çubuğa sabitle. Genel Bakış&apos;ta widgetları <strong>↑ / ↓</strong> ile sırala.
+          </p>
+        </section>
+      )}
+
+      {/* Yatay Oyuncak Pill Menü */}
+      <nav className={`studio-dock ${customizeMode ? "is-editing" : ""}`} aria-label="Yönetim menüsü">
+        {visibleTabs.map((tab) => {
+          const isPinned = pinnedTabs.includes(tab.id);
+          return (
+            <div key={tab.id} className="studio-dock-item">
+              {customizeMode && (
+                <button
+                  type="button"
+                  className="studio-mini-ctrl"
+                  title="Sola taşı"
+                  onClick={() => moveMenuTab(tab.id, -1)}
+                >
+                  ◀
+                </button>
+              )}
+              <button
+                type="button"
+                className={`studio-dock-btn ${activeTab === tab.id ? "active" : ""}`}
+                onClick={() => {
+                  setActiveTab(tab.id);
+                  setError("");
+                  setNotice("");
+                }}
+              >
+                <span>{tab.label}</span>
+                {tab.badge !== undefined && tab.badge > 0 && (
+                  <span className="studio-badge">{tab.badge}</span>
+                )}
+              </button>
+              {customizeMode && (
+                <>
+                  <button
+                    type="button"
+                    className={`studio-mini-ctrl ${isPinned ? "is-pinned" : ""}`}
+                    title={isPinned ? "Sabitlemeyi kaldır" : "Üst çubuğa sabitle"}
+                    onClick={() => togglePinTab(tab.id)}
+                  >
+                    📌
+                  </button>
+                  <button
+                    type="button"
+                    className="studio-mini-ctrl"
+                    title="Sağa taşı"
+                    onClick={() => moveMenuTab(tab.id, 1)}
+                  >
+                    ▶
+                  </button>
+                </>
+              )}
+            </div>
+          );
+        })}
       </nav>
 
       {/* Main Content */}
-      <main className="admin-main" style={{ marginRight: 0 }}>
-        <header className="admin-topbar">
+      <main className="admin-main studio-main" style={{ marginRight: 0 }}>
+        <header className="studio-page-head">
           <div>
             <h1>{tabTitles[activeTab].title}</h1>
             <p>{tabTitles[activeTab].desc}</p>
           </div>
-          <button
-            type="button"
-            className="btn btn-secondary btn-sm"
-            onClick={() => void loadPanel()}
-            disabled={loading || saving}
-          >
-            {loading ? "Yükleniyor..." : "Yenile"}
-          </button>
+          <span className="studio-user-pill" title={email}>{email}</span>
         </header>
 
         {error && <p className="alert alert-error" style={{ marginBottom: 16 }} role="alert">{error}</p>}
@@ -792,53 +992,167 @@ export default function AdminPanel({
           </div>
         )}
 
-        {/* TAB 1: GENEL BAKIŞ */}
+        {/* TAB 1: GENEL BAKIŞ (Modüler & Kişiselleştirilebilir Widget Panosu) */}
         {activeTab === "overview" && (
-          <div>
-            <div className="admin-kpi-grid">
-              <div className="admin-kpi">
-                <span>Toplam Delege</span>
-                <strong>{delegateCount}</strong>
-              </div>
-              <div className="admin-kpi">
-                <span>Toplam Delegasyon</span>
-                <strong>{delegationCount}</strong>
-              </div>
-              <div className="admin-kpi">
-                <span>Ekip Başvurusu</span>
-                <strong>{teamAppCount}</strong>
-              </div>
-              <div className="admin-kpi">
-                <span>Feedback Sayısı</span>
-                <strong>{feedback.length}</strong>
-              </div>
-              <div className="admin-kpi">
-                <span>Onay Bekleyen Gossip</span>
-                <strong>{pendingGossipCount}</strong>
-              </div>
-            </div>
+          <div className="studio-widgets-stack">
+            {widgetOrder.map((widgetId) => {
+              if (hiddenWidgets.includes(widgetId)) return null;
 
-            <div className="admin-panel-box">
-              <h2>Son Aktiviteler</h2>
-              <div className="admin-list">
-                {applications.items.slice(0, 5).map((app) => (
-                  <div key={app.id} className="admin-record">
-                    <div className="admin-record-header">
-                      <div>
-                        <p className="admin-record-title">{app.fullName}</p>
-                        <p className="admin-record-meta">
-                          {app.department || "Genel"} · {app.schoolOrWorkplace} · {formatDate(app.createdAt)}
-                        </p>
-                      </div>
-                      <span className="tag">{statusLabels[app.status]}</span>
-                    </div>
+              const widgetControls = customizeMode ? (
+                <div className="studio-widget-controls">
+                  <span className="studio-widget-tag">{widgetLabels[widgetId]}</span>
+                  <div>
+                    <button
+                      type="button"
+                      className="studio-mini-ctrl"
+                      title="Yukarı taşı"
+                      onClick={() => moveWidget(widgetId, -1)}
+                    >
+                      ↑
+                    </button>
+                    <button
+                      type="button"
+                      className="studio-mini-ctrl"
+                      title="Aşağı taşı"
+                      onClick={() => moveWidget(widgetId, 1)}
+                    >
+                      ↓
+                    </button>
+                    <button
+                      type="button"
+                      className="studio-mini-ctrl"
+                      title="Gizle"
+                      onClick={() => toggleWidgetVisibility(widgetId)}
+                    >
+                      ✕
+                    </button>
                   </div>
-                ))}
-                {applications.items.length === 0 && (
-                  <p style={{ fontSize: 14, color: "var(--muted-light)" }}>Henüz kayıtlı başvuru bulunmuyor.</p>
-                )}
-              </div>
-            </div>
+                </div>
+              ) : null;
+
+              if (widgetId === "kpis") {
+                return (
+                  <section key={widgetId} className={`studio-widget ${customizeMode ? "is-editing" : ""}`}>
+                    {widgetControls}
+                    <div className="studio-kpi-grid">
+                      <div className="studio-kpi-card tone-blue">
+                        <span>Toplam Delege</span>
+                        <strong>{delegateCount}</strong>
+                      </div>
+                      <div className="studio-kpi-card tone-navy">
+                        <span>Toplam Delegasyon</span>
+                        <strong>{delegationCount}</strong>
+                      </div>
+                      <div className="studio-kpi-card tone-sky">
+                        <span>Ekip Başvurusu</span>
+                        <strong>{teamAppCount}</strong>
+                      </div>
+                      <div className="studio-kpi-card tone-white">
+                        <span>Feedback</span>
+                        <strong>{feedback.length}</strong>
+                      </div>
+                      <div className="studio-kpi-card tone-ice">
+                        <span>Bekleyen Gossip</span>
+                        <strong>{pendingGossipCount}</strong>
+                      </div>
+                    </div>
+                  </section>
+                );
+              }
+
+              if (widgetId === "quickActions") {
+                return (
+                  <section key={widgetId} className={`studio-widget studio-card ${customizeMode ? "is-editing" : ""}`}>
+                    {widgetControls}
+                    <h2 className="studio-card-title">Hızlı Tuşlar</h2>
+                    <div className="studio-shortcuts">
+                      <button type="button" className="studio-shortcut-btn" onClick={() => setActiveTab("applications")}>
+                        <span>📋</span>
+                        <strong>Başvurular</strong>
+                      </button>
+                      {(canManageContent || canPostAnnouncements) && (
+                        <button type="button" className="studio-shortcut-btn" onClick={() => setActiveTab("announcements")}>
+                          <span>📢</span>
+                          <strong>Duyuru Ekle</strong>
+                        </button>
+                      )}
+                      {canManageContent && (
+                        <button type="button" className="studio-shortcut-btn" onClick={() => setActiveTab("commissions")}>
+                          <span>🧩</span>
+                          <strong>Komiteler</strong>
+                        </button>
+                      )}
+                      {canManageContent && (
+                        <button type="button" className="studio-shortcut-btn" onClick={() => setActiveTab("program")}>
+                          <span>🗓️</span>
+                          <strong>Program</strong>
+                        </button>
+                      )}
+                      <Link href="/admin/roller" className="studio-shortcut-btn">
+                        <span>🎭</span>
+                        <strong>Roller & Yetkiler</strong>
+                      </Link>
+                      <button type="button" className="studio-shortcut-btn" onClick={() => setActiveTab("settings")}>
+                        <span>⚙️</span>
+                        <strong>Ayarlar</strong>
+                      </button>
+                    </div>
+                  </section>
+                );
+              }
+
+              if (widgetId === "activity") {
+                return (
+                  <section key={widgetId} className={`studio-widget studio-card ${customizeMode ? "is-editing" : ""}`}>
+                    {widgetControls}
+                    <h2 className="studio-card-title">Son Aktiviteler</h2>
+                    <div className="admin-list">
+                      {applications.items.slice(0, 5).map((app) => (
+                        <div key={app.id} className="admin-record studio-record">
+                          <div className="admin-record-header">
+                            <div>
+                              <p className="admin-record-title">{app.fullName}</p>
+                              <p className="admin-record-meta">
+                                {app.department || "Genel"} · {app.schoolOrWorkplace} · {formatDate(app.createdAt)}
+                              </p>
+                            </div>
+                            <span className="tag">{statusLabels[app.status]}</span>
+                          </div>
+                        </div>
+                      ))}
+                      {applications.items.length === 0 && (
+                        <p style={{ fontSize: 14, color: "var(--muted-light)" }}>Henüz kayıtlı başvuru bulunmuyor.</p>
+                      )}
+                    </div>
+                  </section>
+                );
+              }
+
+              if (widgetId === "rolesCard") {
+                return (
+                  <section key={widgetId} className={`studio-widget studio-card studio-system-card ${customizeMode ? "is-editing" : ""}`}>
+                    {widgetControls}
+                    <div className="studio-system-grid">
+                      <div>
+                        <span className="studio-mini-label">Aktif Rolünüz</span>
+                        <h3 className="studio-system-title">{roleLabel}</h3>
+                        <p className="studio-system-desc">Menüyü ve widgetları üstteki <strong>🎨 Kişiselleştir</strong> tuşuyla dilediğin gibi sıralayabilir ve sabitleyebilirsin.</p>
+                      </div>
+                      <div className="studio-system-actions">
+                        <Link href="/admin/roller" className="studio-action-btn is-active">
+                          🎭 Rol Panelini Aç
+                        </Link>
+                        <button type="button" className="studio-action-btn" onClick={() => setCustomizeMode(true)}>
+                          🎨 Düzeni Değiştir
+                        </button>
+                      </div>
+                    </div>
+                  </section>
+                );
+              }
+
+              return null;
+            })}
           </div>
         )}
 

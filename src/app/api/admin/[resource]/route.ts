@@ -361,7 +361,9 @@ export async function GET(request: Request, context: RouteContext) {
   } catch (error) {
     outcome = "error";
     console.error("Failed to load admin content.", error);
-    return jsonError("Yönetim içeriği yüklenemedi.", 500);
+    const rawMsg = error instanceof Error ? error.message : "";
+    const detail = rawMsg.replace(/postgresql:\/\/\S+/gi, "[db-url]").slice(0, 140);
+    return jsonError(detail ? `Yönetim içeriği yüklenemedi: ${detail}` : "Yönetim içeriği yüklenemedi.", 500);
   } finally {
     metric("admin_content.read", 1, {
       resource: safeResource,
