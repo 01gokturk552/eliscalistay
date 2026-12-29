@@ -1,9 +1,36 @@
 import { getSql } from "@/lib/db";
 
 let coreTablesReady = false;
+let coreTablesPromise: Promise<void> | null = null;
+
+function isSchemaRaceError(err: unknown): boolean {
+  const msg = err instanceof Error ? err.message : String(err ?? "");
+  return /pg_type_typname_nsp_index|already exists|duplicate key/i.test(msg);
+}
 
 export async function ensureCoreTables() {
   if (coreTablesReady) return;
+  if (coreTablesPromise) return coreTablesPromise;
+
+  coreTablesPromise = (async () => {
+    try {
+      await runEnsureCoreTables();
+      coreTablesReady = true;
+    } catch (err) {
+      if (isSchemaRaceError(err)) {
+        coreTablesReady = true;
+        return;
+      }
+      throw err;
+    } finally {
+      coreTablesPromise = null;
+    }
+  })();
+
+  return coreTablesPromise;
+}
+
+async function runEnsureCoreTables() {
   const sql = getSql();
 
   await sql`CREATE EXTENSION IF NOT EXISTS pgcrypto`.catch(() => {});
@@ -236,6 +263,4 @@ export async function ensureCoreTables() {
       created_at timestamptz NOT NULL DEFAULT now()
     )
   `;
-
-  coreTablesReady = true;
 }
