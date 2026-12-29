@@ -480,6 +480,18 @@ body {
   background: #06142e;
 }
 
+/* Tüm sayfa içeriklerinin arka planın üstünde görünmesini garanti et */
+main,
+footer,
+.home-page-shell,
+.home-foreground,
+.page-shell,
+.site-footer,
+.app-container {
+  position: relative;
+  z-index: 1;
+}
+
 .site-bg-img {
   position: absolute;
   inset: 0;
@@ -516,4 +528,376 @@ body {
     rgba(234, 242, 250, 0.86) 50%,
     rgba(244, 248, 252, 0.92) 100%
   );
+}
+
+/* Ön plan katman sıralaması (arka planın daima üstünde) */
+main:not(.admin-main):not(.admin-signin-page):not(.admin-access-page) {
+  position: relative;
+  z-index: 1;
+}
+
+.admin-shell,
+.admin-signin-page,
+.admin-access-page {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+}
+
+.admin-sidebar {
+  background: rgba(255, 255, 255, 0.9) !important;
+  backdrop-filter: blur(10px);
+}
+
+.admin-panel-box,
+.admin-stat-card,
+.admin-card {
+  background: rgba(255, 255, 255, 0.94) !important;
+  backdrop-filter: blur(8px);
+  border-color: var(--mono-line);
+  border-radius: 14px;
+}
+
+.admin-topbar h1 {
+  font-family: var(--serif-font);
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--navy-deep);
+}
+
+.admin-kpi strong {
+  font-family: var(--serif-font);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--sea-core);
+}
+
+.site-footer {
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border-top: 2px solid #cce2f7;
+}
+
+.home-page-shell .team-application-form,
+.apply-page .team-application-form {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border-radius: 22px;
+}
+
+/* İstatistikler Yerleşimi */
+.stats-highlight {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.stats-highlight-primary {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+
+.stat-feature {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 18px;
+  border-left: 3px solid var(--sea-bright);
+}
+
+.stat-feature-num {
+  font-family: var(--serif-font);
+  font-size: clamp(42px, 5.5vw, 58px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: var(--sea-core);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-feature-title {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--navy-deep);
+}
+
+.stat-feature-sub {
+  display: block;
+  font-size: 13px;
+  color: var(--mono-muted);
+}
+
+.stats-highlight-secondary {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  padding-left: 28px;
+  border-left: 2px dashed var(--mono-line-strong);
+}
+
+.stat-value {
+  font-family: var(--serif-font);
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--sea-core);
+}
+
+.quick-link-arrow {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sea-core);
+  display: inline-block;
+  transition: transform 200ms var(--bounce), opacity 180ms ease;
+}
+
+.quick-link-cell:hover .quick-link-arrow,
+.commission-cover:hover .quick-link-arrow {
+  transform: translateX(5px);
+}
+
+/* Komite Kapak Grid'i */
+.commission-cover-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  background: transparent;
+  border: none;
+}
+
+.commission-cover {
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.95);
+  border: 2px solid #cce2f7;
+  border-radius: 22px;
+  transition: transform 240ms var(--bounce), border-color 180ms ease, box-shadow 200ms ease;
+  overflow: hidden;
+}
+
+@media (min-width: 961px) {
+  .commission-cover-centered {
+    grid-column: 2;
+  }
+}
+
+.commission-cover:hover {
+  background: #ffffff;
+  border-color: var(--sea-bright);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(2, 132, 199, 0.16);
+}
+
+.commission-cover-art {
+  position: relative;
+  height: 120px;
+  padding: 18px;
+  border-bottom: 1.5px solid #dcebfa;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f0f7ff 0%, #e0f2fe 100%);
+}
+
+.commission-cover-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #06142e 0%, #0ea5e9 100%);
+}
+
+.commission-cover-roman {
+  position: absolute;
+  top: 8px;
+  right: 16px;
+  font-family: var(--serif-font);
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(2, 132, 199, 0.12);
+  pointer-events: none;
+  user-select: none;
+  transition: transform 300ms var(--bounce), color 300ms ease;
+}
+
+.commission-cover:hover .commission-cover-roman {
+  transform: translateY(-3px) scale(1.06);
+  color: rgba(2, 132, 199, 0.22);
+}
+
+.commission-cover-kicker {
+  font-family: var(--serif-font);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sea-core);
+}
+
+.commission-cover-body {
+  padding: 20px 18px 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 8px;
+}
+
+.commission-cover-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.commission-cover-count {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mono-muted);
+}
+
+.commission-cover-body h2 {
+  font-family: var(--serif-font);
+  font-size: 19px;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.25;
+  color: var(--navy-deep);
+}
+
+.commission-cover-body p {
+  font-size: 13.5px;
+  color: var(--mono-slate);
+  margin: 0 0 10px;
+  flex: 1;
+}
+
+/* Komite Detay Kapağı */
+.commission-detail-cover {
+  position: relative;
+  background: rgba(255, 255, 255, 0.96);
+  border: 2px solid #cce2f7;
+  border-radius: 26px;
+  padding: 40px 32px 36px;
+  margin-bottom: 16px;
+  overflow: hidden;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.commission-detail-cover-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 560px;
+}
+
+.commission-detail-cover h1 {
+  font-family: var(--serif-font);
+  font-size: clamp(34px, 5vw, 48px);
+  font-weight: 700;
+  line-height: 1.06;
+  margin: 10px 0 12px;
+  color: var(--navy-deep);
+}
+
+.commission-detail-cover p {
+  font-size: 15.5px;
+  color: var(--mono-slate);
+  margin: 0;
+}
+
+.commission-detail-roman {
+  font-family: var(--serif-font);
+  font-size: clamp(76px, 12vw, 128px);
+  font-weight: 700;
+  line-height: 0.78;
+  color: rgba(2, 132, 199, 0.1);
+  user-select: none;
+  flex-shrink: 0;
+}
+
+/* Footer Sosyal ve İletişim */
+.footer-contact-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12.5px;
+  color: var(--mono-slate);
+  margin-top: 4px;
+}
+
+.footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy-deep);
+  transition: color 180ms ease;
+}
+
+.footer-social-link:hover {
+  color: var(--sea-core);
+}
+
+/* Mobil Uyumluluk */
+@media (max-width: 960px) {
+  .commission-cover-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .stats-highlight {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .stats-highlight-secondary {
+    padding-left: 0;
+    padding-top: 20px;
+    border-left: none;
+    border-top: 2px dashed var(--mono-line-strong);
+  }
+}
+
+@media (max-width: 768px) {
+  .mobile-top-bar,
+  .bottom-nav {
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+  }
+}
+
+@media (max-width: 640px) {
+  .home-hero {
+    padding: 28px 22px;
+    border-radius: 24px;
+  }
+  .commission-cover-grid {
+    grid-template-columns: 1fr;
+  }
+  .stats-highlight-primary {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .commission-detail-cover {
+    padding: 28px 20px 24px;
+  }
+  .commission-detail-roman {
+    display: none;
+  }
 }

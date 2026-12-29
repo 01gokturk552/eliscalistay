@@ -16,11 +16,11 @@ export const metadata: Metadata = {
   openGraph: {
     title: "ELİS “SORGULAMA” ÇALIŞTAYI 2027",
     description: "Sorgulama - Akademik Tartışma, Araştırma ve Çalıştay Platformu",
-    images: ["/images/elis-logo.png"],
+    images: ["/elis-calistay-logo.png"],
     locale: "tr_TR",
     type: "website",
   },
-  icons: { icon: "/images/elis-logo.png" },
+  icons: { icon: "/elis-calistay-logo.png" },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
