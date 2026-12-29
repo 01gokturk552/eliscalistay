@@ -1,5 +1,6 @@
 import { metric, waitUntil } from "@vercel/functions";
 import { parseAnnouncementCategories } from "@/lib/announcements";
+import { ensureCoreTables } from "@/lib/ensure-schema";
 import {
   ensureApplicationControlsSchema,
   getControlsFromSettingsRow,
@@ -110,6 +111,7 @@ export async function GET(request: Request, context: RouteContext) {
     waitUntil(processDueJobs().catch(() => {}));
 
     const sql = getSql();
+    await ensureCoreTables();
     if (resource === "legal-pages") {
       if (!access.canManageContent) return jsonError("Bu bölüme erişim izniniz yok.", 403);
       const rows = await sql`SELECT slug, title, body, updated_at FROM legal_pages ORDER BY title`;
