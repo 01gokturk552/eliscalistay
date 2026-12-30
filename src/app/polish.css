@@ -1,35 +1,30 @@
-/* ELİS Çalıştay — Playful Neo-Editorial Festival / Pop Studio Tasarımı
+/* ELİS Çalıştay — Playful Pop / Sticker Etkinlik Tasarımı
    Font: Fredoka (başlıklar & rozetler) + Nunito (okunaklı gövde metni)
-   Palet: Sıcak Krem (#fffaf2), Erik Mürekkep (#1e1b2e), Mercan (#ff5e3a),
-          Güneş Sarısı (#ffb703), Stüdyo Moru (#6c5ce7), Taze Nane (#00b894) */
+   Palet: Koyu Lacivert (#06142e), Deniz Mavisi (#0284c7 / #0ea5e9 / #38bdf8), Beyaz (#ffffff) */
 
 @import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap");
 
 :root {
-  --mono-ink: #1e1b2e;
-  --mono-charcoal: #2e294e;
-  --mono-slate: #4f4668;
-  --mono-muted: #6c6287;
-  --mono-subtle: #9b92b5;
-  --mono-line: #1e1b2e;
-  --mono-line-strong: #1e1b2e;
-  --mono-off: #fff5e8;
+  --mono-ink: #06142e;
+  --mono-charcoal: #0c2650;
+  --mono-slate: #2b4a70;
+  --mono-muted: #4b6b91;
+  --mono-subtle: #7fa2c8;
+  --mono-line: #06142e;
+  --mono-line-strong: #06142e;
+  --mono-off: #f0f8ff;
   --mono-white: #ffffff;
-  --navy-deep: #1e1b2e;
-  --navy-mid: #2e294e;
-  --sea-core: #ff5e3a;
-  --sea-bright: #ffb703;
-  --sea-glow: #00b894;
-  --sea-soft: #fff0e2;
-  --sea-ice: #fff8f0;
-  --studio-violet: #6c5ce7;
-  --studio-coral: #ff5e3a;
-  --studio-sun: #ffb703;
-  --studio-mint: #00b894;
-  --pop-border: 2.5px solid #1e1b2e;
-  --pop-shadow: 6px 6px 0 #1e1b2e;
-  --pop-shadow-sm: 4px 4px 0 #1e1b2e;
-  --pop-shadow-blue: 6px 6px 0 #ff5e3a;
+  --navy-deep: #06142e;
+  --navy-mid: #0c2650;
+  --sea-core: #0284c7;
+  --sea-bright: #0ea5e9;
+  --sea-glow: #38bdf8;
+  --sea-soft: #dff2ff;
+  --sea-ice: #eef8ff;
+  --pop-border: 2.5px solid #06142e;
+  --pop-shadow: 6px 6px 0 #06142e;
+  --pop-shadow-sm: 4px 4px 0 #06142e;
+  --pop-shadow-blue: 6px 6px 0 #0284c7;
   --font: "Nunito", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --serif-font: "Fredoka", "Nunito", -apple-system, BlinkMacSystemFont, sans-serif;
   --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -39,11 +34,10 @@ body {
   font-family: var(--font);
   font-weight: 600;
   color: var(--navy-deep);
-  background: #fffaf2;
 }
 
 /* =========================================================
-   SABİT ARKA PLAN (Heykel + Sıcak Festival Halftone Doku)
+   SABİT ARKA PLAN (Heykel + Enerjik Noktalı Deniz Mavisi Doku)
    ========================================================= */
 .site-bg-layer {
   position: fixed;
@@ -53,7 +47,7 @@ body {
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
-  background: #fff6ea;
+  background: #e6f4ff;
 }
 
 .site-bg-img {
@@ -68,23 +62,22 @@ body {
 }
 
 .site-bg-img.is-active {
-  opacity: 0.52;
-  filter: saturate(1.12) contrast(1.06) sepia(0.08);
+  opacity: 0.56;
+  filter: saturate(1.18) contrast(1.08);
 }
 
 .site-bg-overlay {
   position: absolute;
   inset: 0;
-  background-color: rgba(255, 248, 236, 0.34);
+  background-color: rgba(235, 246, 255, 0.28);
   background-image:
-    radial-gradient(circle at 12% 18%, rgba(255, 183, 3, 0.24) 0%, transparent 42%),
-    radial-gradient(circle at 86% 24%, rgba(255, 94, 58, 0.16) 0%, transparent 40%),
-    radial-gradient(circle at 75% 84%, rgba(108, 92, 231, 0.16) 0%, transparent 44%),
-    radial-gradient(rgba(30, 27, 46, 0.085) 1.35px, transparent 1.35px);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+    radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.22) 0%, transparent 40%),
+    radial-gradient(circle at 86% 78%, rgba(2, 132, 199, 0.18) 0%, transparent 42%),
+    radial-gradient(rgba(6, 20, 46, 0.09) 1.3px, transparent 1.3px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
 }
 
-/* Admin Paneli — Sıcak, Temiz ve Yaratıcı */
+/* Admin Paneli — Temiz ve Sakin */
 .site-bg-layer.is-admin .site-bg-img.is-active {
   opacity: 0.08;
 }
@@ -92,8 +85,8 @@ body {
 .site-bg-layer.is-admin .site-bg-overlay {
   background: linear-gradient(
     180deg,
-    rgba(255, 250, 242, 0.94) 0%,
-    rgba(248, 242, 255, 0.94) 100%
+    rgba(244, 248, 252, 0.92) 0%,
+    rgba(234, 242, 250, 0.94) 100%
   );
 }
 
@@ -2765,205 +2758,4 @@ footer,
   .zine-bottom-split {
     grid-template-columns: 1fr;
   }
-}
-
-/* =========================================================
-   FESTİVAL POP STUDIO — SICAK, EĞLENCELİ & MODERN RENK SİSTEMİ
-   Mercan (#ff5e3a) • Sarı (#ffb703) • Mor (#6c5ce7) • Nane (#00b894)
-   ========================================================= */
-.zine-ticket-tape {
-  background: rgba(255, 183, 3, 0.88) !important;
-  border-color: #1e1b2e !important;
-}
-
-.zine-ticket-stub {
-  background: #fff6e8 !important;
-  border-color: rgba(30, 27, 46, 0.16) !important;
-}
-
-.zine-display-title .brand-display-main {
-  color: #1e1b2e !important;
-  text-shadow:
-    3px 3px 0 #ffffff,
-    6px 6px 0 #ffb703 !important;
-}
-
-.zine-display-title .brand-display-sub {
-  background: #ff5e3a !important;
-  color: #ffffff !important;
-  border-color: #1e1b2e !important;
-  box-shadow: 6px 6px 0 #1e1b2e !important;
-}
-
-.zine-mini-badge {
-  background: #6c5ce7 !important;
-  color: #ffffff !important;
-  border-color: #1e1b2e !important;
-  box-shadow: 3px 3px 0 #ffb703 !important;
-}
-
-.zine-marquee-wrap {
-  background: #1e1b2e !important;
-  box-shadow: 0 7px 0 #ff5e3a !important;
-}
-
-.zine-marquee-group span:nth-child(even) {
-  color: #ffb703 !important;
-}
-
-.zine-stat-sticker.tone-blue {
-  background: #ff5e3a !important;
-  color: #ffffff !important;
-}
-
-.zine-stat-sticker.tone-navy {
-  background: #6c5ce7 !important;
-  color: #ffffff !important;
-}
-
-.zine-stat-sticker.tone-sky {
-  background: #ffb703 !important;
-  color: #1e1b2e !important;
-}
-
-.zine-stat-sticker.tone-white {
-  background: #00b894 !important;
-  color: #ffffff !important;
-}
-
-.zine-tile.tile-sky {
-  background: #fff0cc !important;
-  color: #1e1b2e !important;
-}
-
-.zine-tile.tile-blue {
-  background: #ff5e3a !important;
-  color: #ffffff !important;
-}
-
-.zine-tile.tile-navy {
-  background: #6c5ce7 !important;
-  color: #ffffff !important;
-}
-
-.zine-comm-card {
-  background: #fffaf2 !important;
-  border-color: #1e1b2e !important;
-}
-
-.zine-comm-card:hover {
-  background: #ffffff !important;
-  box-shadow: 7px 9px 0 #ff5e3a !important;
-}
-
-.zine-comm-num {
-  background: #6c5ce7 !important;
-  color: #ffffff !important;
-}
-
-.zine-comm-topics span {
-  background: #fff0cc !important;
-  border-color: #1e1b2e !important;
-  color: #1e1b2e !important;
-}
-
-.zine-roadmap-card {
-  background: #fff5e6 !important;
-}
-
-.zine-roadmap-card:nth-child(2) {
-  background: #f3efff !important;
-}
-
-.zine-roadmap-card:nth-child(3) {
-  background: #1e1b2e !important;
-  color: #ffffff !important;
-}
-
-.zine-roadmap-time {
-  background: #ffb703 !important;
-  color: #1e1b2e !important;
-}
-
-.zine-day-btn {
-  background: #fff5e6 !important;
-}
-
-.zine-day-btn.active {
-  background: #ff5e3a !important;
-  color: #ffffff !important;
-  box-shadow: 4px 4px 0 #1e1b2e !important;
-}
-
-.zine-faq-item {
-  background: #fff8ee !important;
-}
-
-.zine-cta-banner {
-  background: linear-gradient(145deg, #6c5ce7 0%, #ff5e3a 100%) !important;
-  box-shadow: 8px 8px 0 #1e1b2e !important;
-}
-
-.home-announcements-panel {
-  background: #1e1b2e !important;
-  box-shadow: 8px 8px 0 #ffb703 !important;
-}
-
-/* ELİS Studio Admin Panel — Sıcak & Eğlenceli Renk Uyumu */
-.studio-shell {
-  --studio-accent: #ff5e3a;
-  --studio-accent-soft: #fff0e2;
-}
-
-.studio-dock-btn {
-  background: #fff5e6 !important;
-  color: #1e1b2e !important;
-}
-
-.studio-dock-btn.active {
-  background: #ff5e3a !important;
-  color: #ffffff !important;
-}
-
-.studio-kpi-card.tone-blue { background: #ff5e3a !important; color: #ffffff !important; }
-.studio-kpi-card.tone-navy { background: #6c5ce7 !important; color: #ffffff !important; }
-.studio-kpi-card.tone-sky { background: #ffb703 !important; color: #1e1b2e !important; }
-.studio-kpi-card.tone-ice { background: #00b894 !important; color: #ffffff !important; }
-
-.studio-shortcut-btn {
-  background: #fff8ee !important;
-}
-
-.studio-shortcut-btn:hover {
-  background: #ffb703 !important;
-}
-
-.studio-system-card {
-  background: linear-gradient(135deg, #1e1b2e 0%, #6c5ce7 100%) !important;
-}
-
-.studio-mini-label {
-  color: #ffb703 !important;
-}
-
-.studio-main .checkbox-row {
-  background: #fff6e8 !important;
-  border-color: #ffb703 !important;
-}
-
-.studio-main .admin-record {
-  background: #fffaf2 !important;
-  border-color: #e6d8c8 !important;
-}
-
-.studio-main .pill-btn.active {
-  background: #ff5e3a !important;
-  color: #ffffff !important;
-}
-
-.studio-main .admin-form input:focus,
-.studio-main .admin-form select:focus,
-.studio-main .admin-form textarea:focus {
-  border-color: #ff5e3a !important;
-  box-shadow: 0 0 0 4px rgba(255, 94, 58, 0.22) !important;
 }
