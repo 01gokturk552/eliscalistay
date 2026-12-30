@@ -166,7 +166,7 @@ export async function GET(request: Request, context: RouteContext) {
       const controls = getControlsFromSettingsRow(rows[0]);
       return Response.json({
         eventDate: String(rows[0].event_date),
-        eventDurationDays: Number(rows[0].event_duration_days ?? 3),
+        eventDurationDays: Number(rows[0].event_duration_days ?? 2),
         venue: String(rows[0].venue),
         instagramUrl: String(rows[0].instagram_url),
         contactEmail: String(rows[0].contact_email ?? ""),

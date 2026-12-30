@@ -34,11 +34,11 @@ export default function IletisimPage() {
               <div className="contact-info-list">
                 <div className="contact-info-row">
                   <span>Tarih</span>
-                  <strong>{site.settings.eventDate || "23–25 Haziran 2027"}</strong>
+                  <strong>{site.settings.eventDate || "2–3 Ekim 2027"}</strong>
                 </div>
                 <div className="contact-info-row">
                   <span>Mekân</span>
-                  <strong>{site.settings.venue || "Bağcılar Belediyesi Başkanlık Salonu (Yeni Hizmet Binası)"}</strong>
+                  <strong>{site.settings.venue || "Yakında"}</strong>
                 </div>
                 <div className="contact-info-row">
                   <span>Instagram</span>

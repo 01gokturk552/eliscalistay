@@ -38,9 +38,9 @@ async function runEnsureCoreTables() {
   await sql`
     CREATE TABLE IF NOT EXISTS event_settings (
       id integer PRIMARY KEY CHECK (id = 1),
-      event_date text NOT NULL DEFAULT '23–25 Haziran 2027',
-      event_duration_days integer NOT NULL DEFAULT 3,
-      venue text NOT NULL DEFAULT 'İstanbul, Türkiye',
+      event_date text NOT NULL DEFAULT '2–3 Ekim 2027',
+      event_duration_days integer NOT NULL DEFAULT 2,
+      venue text NOT NULL DEFAULT 'Yakında',
       instagram_url text NOT NULL DEFAULT 'https://www.instagram.com/eliscalistay/',
       contact_email text NOT NULL DEFAULT '',
       application_deadline timestamptz,
@@ -66,9 +66,17 @@ async function runEnsureCoreTables() {
   `;
 
   await sql`
-    INSERT INTO event_settings (id, event_date, venue, instagram_url)
-    VALUES (1, '23–25 Haziran 2027', 'İstanbul, Türkiye', 'https://www.instagram.com/eliscalistay/')
+    INSERT INTO event_settings (id, event_date, event_duration_days, venue, instagram_url)
+    VALUES (1, '2–3 Ekim 2027', 2, 'Yakında', 'https://www.instagram.com/eliscalistay/')
     ON CONFLICT (id) DO NOTHING
+  `;
+
+  await sql`
+    UPDATE event_settings
+    SET event_date = '2–3 Ekim 2027',
+        event_duration_days = 2,
+        venue = 'Yakında'
+    WHERE id = 1 AND event_date = '23–25 Haziran 2027'
   `;
 
   await sql`

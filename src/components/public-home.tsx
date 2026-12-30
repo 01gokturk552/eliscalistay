@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { usePublicSiteData } from "@/components/use-public-site";
 
-const DEFAULT_TARGET = new Date("2027-06-23T09:00:00+03:00").getTime();
+const DEFAULT_TARGET = new Date("2027-10-02T09:00:00+03:00").getTime();
 
 const TR_MONTHS: Record<string, number> = {
   ocak: 0,
@@ -178,15 +178,15 @@ export default function PublicHome() {
             <div className="home-meta-row bento-hero-meta">
               <div className="meta-item">
                 <span className="meta-label">Tarih</span>
-                <span className="meta-value">{site.settings.eventDate || "23–25 Haziran 2027"}</span>
+                <span className="meta-value">{site.settings.eventDate || "2–3 Ekim 2027"}</span>
               </div>
               <div className="meta-item">
                 <span className="meta-label">Konum</span>
-                <span className="meta-value">{site.settings.venue || "İstanbul, Türkiye"}</span>
+                <span className="meta-value">{site.settings.venue || "Yakında"}</span>
               </div>
               <div className="meta-item">
                 <span className="meta-label">Süre</span>
-                <span className="meta-value">{site.settings.eventDurationDays || 3} Gün</span>
+                <span className="meta-value">{site.settings.eventDurationDays || 2} Gün</span>
               </div>
             </div>
 
@@ -236,7 +236,7 @@ export default function PublicHome() {
               <span className="bento-stat-sub">Farklı gündem başlıkları</span>
             </div>
             <div className="bento-stat-card tone-white">
-              <span className="bento-stat-num">{site.settings.eventDurationDays || 3}</span>
+              <span className="bento-stat-num">{site.settings.eventDurationDays || 2}</span>
               <span className="bento-stat-lbl">Gün</span>
               <span className="bento-stat-sub">Dolu dolu program</span>
             </div>

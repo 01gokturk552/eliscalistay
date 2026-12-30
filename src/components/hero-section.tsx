@@ -39,7 +39,7 @@ export default function HeroSection() {
         <div className="hero-info">
           <div className="hero-info-item">
             <div className="hero-info-label">TARİH</div>
-            <div className="hero-info-value">23–25 Haziran 2027</div>
+            <div className="hero-info-value">2–3 Ekim 2027</div>
           </div>
           <div className="hero-info-item">
             <div className="hero-info-label">LOKASYON</div>
@@ -47,7 +47,7 @@ export default function HeroSection() {
           </div>
           <div className="hero-info-item">
             <div className="hero-info-label">SÜRE</div>
-            <div className="hero-info-value">3 Gün</div>
+            <div className="hero-info-value">2 Gün</div>
           </div>
         </div>
 

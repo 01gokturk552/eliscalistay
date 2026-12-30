@@ -328,8 +328,8 @@ export function SiteFooter() {
           </div>
           <p>Gençleri akademik tartışma, araştırma ve diplomasi etrafında bir araya getiren çalıştay.</p>
           <div className="footer-contact-meta">
-            <span>{site.settings.eventDate || "23–25 Haziran 2027"}</span>
-            <span>{site.settings.venue || "İstanbul, Türkiye"}</span>
+            <span>{site.settings.eventDate || "2–3 Ekim 2027"}</span>
+            <span>{site.settings.venue || "Yakında"}</span>
           </div>
           <div className="footer-social">
             <a href={instagramUrl} target="_blank" rel="noreferrer" className="footer-social-link">
@@ -381,7 +381,7 @@ export function SiteFooter() {
 
       <div className="footer-bottom">
         <span>© 2027 ELİS ÇALIŞTAY · Sorgulama</span>
-        <span>İstanbul, Türkiye</span>
+        <span>{site.settings.venue || "Yakında"}</span>
       </div>
     </footer>
   );

@@ -488,7 +488,7 @@ export default function AdminPanel({
     const formData = new FormData(event.currentTarget);
     const nextSettings = {
       eventDate: String(formData.get("eventDate") ?? ""),
-      eventDurationDays: Number(formData.get("eventDurationDays") ?? 3),
+      eventDurationDays: Number(formData.get("eventDurationDays") ?? 2),
       venue: String(formData.get("venue") ?? ""),
       instagramUrl: String(formData.get("instagramUrl") ?? ""),
       contactEmail: String(formData.get("contactEmail") ?? ""),

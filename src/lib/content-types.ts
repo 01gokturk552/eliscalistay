@@ -262,8 +262,8 @@ export type PublicSiteData = {
 };
 
 export const defaultSiteSettings: SiteSettings = {
-  eventDate: "23–25 Haziran 2027",
-  eventDurationDays: 3,
+  eventDate: "2–3 Ekim 2027",
+  eventDurationDays: 2,
   venue: "Yakında",
   instagramUrl: "https://www.instagram.com/eliscalistay/",
   contactEmail: "",
