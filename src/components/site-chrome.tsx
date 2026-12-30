@@ -314,7 +314,7 @@ export function SiteHeader() {
 export function SiteFooter() {
   const { site, siteLoading } = usePublicSiteData();
   const instagramUrl = site.settings.instagramUrl || "https://www.instagram.com/eliscalistay/";
-  const contactEmail = "info@elisulusalforum.com.tr";
+  const contactEmail = "eliscalistay@gmail.com";
   const delegateOpen = !siteLoading && isApplicationTypeOpen(site.settings, "delegate");
   const teamOpen = !siteLoading && isApplicationTypeOpen(site.settings, "team");
 
