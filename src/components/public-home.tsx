@@ -321,7 +321,7 @@ export default function PublicHome() {
               <span className="bento-stat-sub">Organizasyon & saha</span>
             </div>
             <div className="zine-stat-sticker tone-sky tilt-c">
-              <span className="bento-stat-num">{site.commissions.length || 9}</span>
+              <span className="bento-stat-num">{site.commissions.length || 12}</span>
               <span className="bento-stat-lbl">Komite</span>
               <span className="bento-stat-sub">Farklı gündem başlıkları</span>
             </div>

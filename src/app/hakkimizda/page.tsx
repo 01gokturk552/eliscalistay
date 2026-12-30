@@ -71,7 +71,7 @@ export default function HakkimizdaPage() {
               <span>Ekip Üyesi</span>
             </div>
             <div className="inner-stat-pill tone-sky">
-              <strong>9</strong>
+              <strong>12</strong>
               <span>Akademik Komite</span>
             </div>
             <div className="inner-stat-pill tone-white">

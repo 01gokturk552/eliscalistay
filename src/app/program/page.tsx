@@ -76,7 +76,7 @@ export default async function ProgramPage() {
                 <span>🧩</span>
               </div>
               <h2>Komite Oturumları</h2>
-              <p>9 akademik masada derinlemesine tartışma, raporlama ve çözüm üretimi.</p>
+              <p>12 akademik masada derinlemesine tartışma, raporlama ve çözüm üretimi.</p>
             </div>
             <div className="inner-sticker-card tone-navy">
               <div className="inner-card-top">

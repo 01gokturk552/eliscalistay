@@ -3,11 +3,11 @@ import type { Commission } from "@/lib/content-types";
 export const defaultCommissions: Commission[] = [
   {
     id: "1",
-    slug: "ab-turkiye-iliskileri",
-    name: "Avrupa Birliği ve Türkiye İlişkileri Komitesi",
-    description: "Avrupa Birliği ve Türkiye arasındaki diplomatik, siyasi ve ekonomik ilişkiler",
+    slug: "kriminoloji",
+    name: "Kriminoloji",
+    description: "Suç olgusu, toplumsal nedenleri, adli analiz ve ceza politikaları üzerine sorgulayıcı tartışmalar.",
     presidentName: "",
-    topics: ["AB Müktesebatı", "Diplomasi", "Dış Politika"],
+    topics: ["Suç Sosyolojisi", "Adli Analiz", "Ceza Politikaları"],
     sortOrder: 1,
     visible: true,
     createdAt: "",
@@ -15,11 +15,11 @@ export const defaultCommissions: Commission[] = [
   },
   {
     id: "2",
-    slug: "adalet-ve-yargi-bagimsizligi",
-    name: "Adalet Sistemleri ve Yargı Bağımsızlığı Komitesi",
-    description: "Adalet sistemleri, hukuk devleti ve yargı bağımsızlığı ilkeleri",
+    slug: "felsefe",
+    name: "Felsefe",
+    description: "Bilgi, varlık, etik ve insan aklının sınırlarını eleştirel bakış açısıyla yeniden sorgulayan masa.",
     presidentName: "",
-    topics: ["Hukuk Devleti", "Yargı Bağımsızlığı", "Adalet Reformu"],
+    topics: ["Epistemoloji", "Etik", "Varlık Felsefesi"],
     sortOrder: 2,
     visible: true,
     createdAt: "",
@@ -27,11 +27,11 @@ export const defaultCommissions: Commission[] = [
   },
   {
     id: "3",
-    slug: "hukuk-ve-anayasal-duzen",
-    name: "Hukuk ve Anayasal Düzen Komitesi",
-    description: "Anayasa hukuku, temel haklar ve kurumsal denge mekanizmaları",
+    slug: "noropsikoloji",
+    name: "Nöropsikoloji",
+    description: "Beyin, biliş, karar alma süreçleri ve insan davranışlarının biyolojik temelleri.",
     presidentName: "",
-    topics: ["Anayasa Hukuku", "Temel Haklar", "Kuvvetler Ayrılığı"],
+    topics: ["Bilişsel Süreçler", "Karar Alma", "Bilinç"],
     sortOrder: 3,
     visible: true,
     createdAt: "",
@@ -39,11 +39,11 @@ export const defaultCommissions: Commission[] = [
   },
   {
     id: "4",
-    slug: "guvenlik-ve-savunma-politikalari",
-    name: "Güvenlik ve Savunma Politikaları Komitesi",
-    description: "Ulusal ve uluslararası güvenlik, savunma stratejileri ve kriz yönetimi",
+    slug: "sosyoloji",
+    name: "Sosyoloji",
+    description: "Toplumsal yapılar, kimlik, eşitsizlik ve modern dünyadaki kültürel dönüşümler.",
     presidentName: "",
-    topics: ["Uluslararası Güvenlik", "Savunma Stratejileri", "Kriz Yönetimi"],
+    topics: ["Toplumsal Yapı", "Kimlik", "Modernleşme"],
     sortOrder: 4,
     visible: true,
     createdAt: "",
@@ -51,11 +51,11 @@ export const defaultCommissions: Commission[] = [
   },
   {
     id: "5",
-    slug: "siyasi-ekonomi-ve-ideolojik-akimlar",
-    name: "Siyasi Ekonomisi ve İdeolojik Akımlar Komitesi",
-    description: "Siyasal iktisat, kamu politikaları ve çağdaş ideolojik akımlar",
+    slug: "siyaset",
+    name: "Siyaset",
+    description: "İktidar, temsil, demokrasi, devlet teorileri ve çağdaş siyaset gündeminin analizi.",
     presidentName: "",
-    topics: ["Siyasal İktisat", "İdeolojiler", "Kamu Politikaları"],
+    topics: ["İktidar & Temsil", "Demokrasi", "Siyaset Teorisi"],
     sortOrder: 5,
     visible: true,
     createdAt: "",
@@ -63,11 +63,11 @@ export const defaultCommissions: Commission[] = [
   },
   {
     id: "6",
-    slug: "iklim-politikalari-ve-cevre-hukuku",
-    name: "İklim Politikaları ve Çevre Hukuku Komitesi",
-    description: "İklim değişikliğiyle mücadele, sürdürülebilirlik ve çevre hukuku",
+    slug: "hukuk",
+    name: "Hukuk",
+    description: "Adalet kavramı, hukuk devleti, temel hak ve özgürlükler ile normların sorgulanması.",
     presidentName: "",
-    topics: ["İklim Krizi", "Çevre Hukuku", "Sürdürülebilirlik"],
+    topics: ["Hukuk Felsefesi", "Temel Haklar", "Adalet"],
     sortOrder: 6,
     visible: true,
     createdAt: "",
@@ -75,11 +75,11 @@ export const defaultCommissions: Commission[] = [
   },
   {
     id: "7",
-    slug: "dijital-hukuk-ve-yapay-zeka",
-    name: "Dijital Hukuk ve Yapay Zekâ Komitesi",
-    description: "Yapay zekâ regülasyonu, veri güvenliği ve dijital haklar",
+    slug: "teoloji",
+    name: "Teoloji",
+    description: "İnanç sistemleri, kutsal metin yorumları, din-toplum ilişkisi ve anlam arayışı.",
     presidentName: "",
-    topics: ["Yapay Zekâ Etiği", "Veri Güvenliği", "Dijital Haklar"],
+    topics: ["Din Felsefesi", "İnanç Sistemleri", "Hermeneutik"],
     sortOrder: 7,
     visible: true,
     createdAt: "",
@@ -87,11 +87,11 @@ export const defaultCommissions: Commission[] = [
   },
   {
     id: "8",
-    slug: "bilim-arastirma-ve-yenilik-politikalari",
-    name: "Bilim, Araştırma ve Yenilik Politikaları Komitesi",
-    description: "Bilim politikaları, Ar-Ge ekosistemleri ve teknolojik yenilik",
+    slug: "sanat",
+    name: "Sanat",
+    description: "Estetik, yaratıcılık, sanatın toplumsal işlevi ve çağdaş ifade biçimleri.",
     presidentName: "",
-    topics: ["Bilim Politikaları", "Ar-Ge", "Teknolojik Yenilik"],
+    topics: ["Estetik", "Sanat Eleştirisi", "Çağdaş Sanat"],
     sortOrder: 8,
     visible: true,
     createdAt: "",
@@ -99,12 +99,48 @@ export const defaultCommissions: Commission[] = [
   },
   {
     id: "9",
-    slug: "turizm-ekonomisi-ve-bolgesel-kalkinma",
-    name: "Turizm Ekonomisi ve Bölgesel Kalkınma Komitesi",
-    description: "Sürdürülebilir turizm ekonomisi, yerel potansiyel ve bölgesel kalkınma",
+    slug: "medya",
+    name: "Medya",
+    description: "Dijital kültür, algoritma etkisi, bilgi kirliliği ve modern iletişim pratikleri.",
     presidentName: "",
-    topics: ["Turizm Ekonomisi", "Bölgesel Kalkınma", "Kültürel Miras"],
+    topics: ["Dijital Medya", "Algoritmalar", "Hakikat Sonrası"],
     sortOrder: 9,
+    visible: true,
+    createdAt: "",
+    updatedAt: "",
+  },
+  {
+    id: "10",
+    slug: "antropoloji",
+    name: "Antropoloji",
+    description: "İnsan kültürleri, topluluk pratikleri, evrimsel süreçler ve kültürel çeşitlilik.",
+    presidentName: "",
+    topics: ["Kültürel Çeşitlilik", "Etnografi", "İnsan & Kültür"],
+    sortOrder: 10,
+    visible: true,
+    createdAt: "",
+    updatedAt: "",
+  },
+  {
+    id: "11",
+    slug: "ekonomi",
+    name: "Ekonomi",
+    description: "Piyasalar, gelir dağılımı, kalkınma modelleri ve ekonomik kararların toplumsal etkileri.",
+    presidentName: "",
+    topics: ["Davranışsal Ekonomi", "Eşitsizlik", "Kalkınma"],
+    sortOrder: 11,
+    visible: true,
+    createdAt: "",
+    updatedAt: "",
+  },
+  {
+    id: "12",
+    slug: "tarih",
+    name: "Tarih",
+    description: "Tarihsel kırılma anları, kolektif hafıza ve geçmişin günümüzü şekillendirme biçimi.",
+    presidentName: "",
+    topics: ["Tarih Yazımı", "Kolektif Hafıza", "Kırılma Noktaları"],
+    sortOrder: 12,
     visible: true,
     createdAt: "",
     updatedAt: "",
@@ -113,28 +149,23 @@ export const defaultCommissions: Commission[] = [
 
 export const defaultCommissionNames = defaultCommissions.map((c) => c.name);
 
-const legacySlugs = [
+const oldPlaceholderSlugs = [
+  "ab-turkiye-iliskileri",
+  "adalet-ve-yargi-bagimsizligi",
+  "hukuk-ve-anayasal-duzen",
+  "guvenlik-ve-savunma-politikalari",
+  "siyasi-ekonomi-ve-ideolojik-akimlar",
+  "iklim-politikalari-ve-cevre-hukuku",
+  "dijital-hukuk-ve-yapay-zeka",
+  "bilim-arastirma-ve-yenilik-politikalari",
+  "turizm-ekonomisi-ve-bolgesel-kalkinma",
   "mars-2050",
   "matrix",
   "uluslararasi",
-  "siyaset",
-  "hukuk",
-  "ekonomi",
   "black-mirror",
   "toplum",
   "kultur",
-];
-
-const legacyNames = [
-  "Mars 2050 Komisyonu",
-  "Matrix Komisyonu",
-  "Uluslararası İlişkiler Komisyonu",
-  "Siyaset Komisyonu",
-  "Hukuk ve İnsan Hakları Komisyonu",
-  "Ekonomi Komisyonu",
-  "Bilim ve Teknoloji Komisyonu",
-  "Toplum ve Psikoloji Komisyonu",
-  "Kültür ve Sanat Komisyonu",
+  "soguk-savas",
 ];
 
 let commissionsSynced = false;
@@ -155,7 +186,7 @@ export async function ensureCurrentCommissions(
           '[]'::jsonb,
           ${JSON.stringify(c.topics)}::jsonb,
           ${c.sortOrder},
-          ${c.visible !== false}
+          true
         )
         ON CONFLICT (slug) DO NOTHING
       `;
@@ -163,58 +194,10 @@ export async function ensureCurrentCommissions(
 
     await sql`
       UPDATE commissions
-      SET
-        slug = CASE sort_order
-          WHEN 1 THEN 'ab-turkiye-iliskileri'
-          WHEN 2 THEN 'adalet-ve-yargi-bagimsizligi'
-          WHEN 3 THEN 'hukuk-ve-anayasal-duzen'
-          WHEN 4 THEN 'guvenlik-ve-savunma-politikalari'
-          WHEN 5 THEN 'siyasi-ekonomi-ve-ideolojik-akimlar'
-          WHEN 6 THEN 'iklim-politikalari-ve-cevre-hukuku'
-          WHEN 7 THEN 'dijital-hukuk-ve-yapay-zeka'
-          WHEN 8 THEN 'bilim-arastirma-ve-yenilik-politikalari'
-          WHEN 9 THEN 'turizm-ekonomisi-ve-bolgesel-kalkinma'
-          ELSE slug
-        END,
-        name = CASE sort_order
-          WHEN 1 THEN 'Avrupa Birliği ve Türkiye İlişkileri Komitesi'
-          WHEN 2 THEN 'Adalet Sistemleri ve Yargı Bağımsızlığı Komitesi'
-          WHEN 3 THEN 'Hukuk ve Anayasal Düzen Komitesi'
-          WHEN 4 THEN 'Güvenlik ve Savunma Politikaları Komitesi'
-          WHEN 5 THEN 'Siyasi Ekonomisi ve İdeolojik Akımlar Komitesi'
-          WHEN 6 THEN 'İklim Politikaları ve Çevre Hukuku Komitesi'
-          WHEN 7 THEN 'Dijital Hukuk ve Yapay Zekâ Komitesi'
-          WHEN 8 THEN 'Bilim, Araştırma ve Yenilik Politikaları Komitesi'
-          WHEN 9 THEN 'Turizm Ekonomisi ve Bölgesel Kalkınma Komitesi'
-          ELSE name
-        END,
-        description = CASE sort_order
-          WHEN 1 THEN 'Avrupa Birliği ve Türkiye arasındaki diplomatik, siyasi ve ekonomik ilişkiler'
-          WHEN 2 THEN 'Adalet sistemleri, hukuk devleti ve yargı bağımsızlığı ilkeleri'
-          WHEN 3 THEN 'Anayasa hukuku, temel haklar ve kurumsal denge mekanizmaları'
-          WHEN 4 THEN 'Ulusal ve uluslararası güvenlik, savunma stratejileri ve kriz yönetimi'
-          WHEN 5 THEN 'Siyasal iktisat, kamu politikaları ve çağdaş ideolojik akımlar'
-          WHEN 6 THEN 'İklim değişikliğiyle mücadele, sürdürülebilirlik ve çevre hukuku'
-          WHEN 7 THEN 'Yapay zekâ regülasyonu, veri güvenliği ve dijital haklar'
-          WHEN 8 THEN 'Bilim politikaları, Ar-Ge ekosistemleri ve teknolojik yenilik'
-          WHEN 9 THEN 'Sürdürülebilir turizm ekonomisi, yerel potansiyel ve bölgesel kalkınma'
-          ELSE description
-        END,
-        topics = CASE sort_order
-          WHEN 1 THEN '["AB Müktesebatı", "Diplomasi", "Dış Politika"]'::jsonb
-          WHEN 2 THEN '["Hukuk Devleti", "Yargı Bağımsızlığı", "Adalet Reformu"]'::jsonb
-          WHEN 3 THEN '["Anayasa Hukuku", "Temel Haklar", "Kuvvetler Ayrılığı"]'::jsonb
-          WHEN 4 THEN '["Uluslararası Güvenlik", "Savunma Stratejileri", "Kriz Yönetimi"]'::jsonb
-          WHEN 5 THEN '["Siyasal İktisat", "İdeolojiler", "Kamu Politikaları"]'::jsonb
-          WHEN 6 THEN '["İklim Krizi", "Çevre Hukuku", "Sürdürülebilirlik"]'::jsonb
-          WHEN 7 THEN '["Yapay Zekâ Etiği", "Veri Güvenliği", "Dijital Haklar"]'::jsonb
-          WHEN 8 THEN '["Bilim Politikaları", "Ar-Ge", "Teknolojik Yenilik"]'::jsonb
-          WHEN 9 THEN '["Turizm Ekonomisi", "Bölgesel Kalkınma", "Kültürel Miras"]'::jsonb
-          ELSE topics
-        END,
-        updated_at = now()
-      WHERE slug = ANY(${legacySlugs}) OR name = ANY(${legacyNames})
+      SET visible = false, updated_at = now()
+      WHERE slug = ANY(${oldPlaceholderSlugs}) AND visible = true
     `;
+
     commissionsSynced = true;
   } catch (error) {
     console.error("Failed to sync updated commission names.", error);

@@ -6,65 +6,23 @@ export type CommissionCover = {
 };
 
 const coverMap: Record<string, CommissionCover> = {
-  "mars-2050": {
-    tone: "#f5f5f5",
-    accent: "#171717",
-    kicker: "Gelecek & Uzay",
-    roman: "I",
-  },
-  matrix: {
-    tone: "#f2f2f3",
-    accent: "#262626",
-    kicker: "Felsefe & Yapay Zekâ",
-    roman: "II",
-  },
-  uluslararasi: {
-    tone: "#f7f7f7",
-    accent: "#0a0a0a",
-    kicker: "Diplomasi & Küresel Düzen",
-    roman: "III",
-  },
-  siyaset: {
-    tone: "#f4f4f5",
-    accent: "#3f3f46",
-    kicker: "Siyaset & Yönetişim",
-    roman: "IV",
-  },
-  hukuk: {
-    tone: "#f1f1f2",
-    accent: "#171717",
-    kicker: "Adalet & İnsan Hakları",
-    roman: "V",
-  },
-  ekonomi: {
-    tone: "#f6f6f6",
-    accent: "#27272a",
-    kicker: "Finans & Politikalar",
-    roman: "VI",
-  },
-  "black-mirror": {
-    tone: "#efefef",
-    accent: "#0a0a0a",
-    kicker: "Bilim & İnovasyon",
-    roman: "VII",
-  },
-  toplum: {
-    tone: "#f5f5f6",
-    accent: "#404040",
-    kicker: "Sosyoloji & Psikoloji",
-    roman: "VIII",
-  },
-  kultur: {
-    tone: "#f3f3f3",
-    accent: "#18181b",
-    kicker: "Sanat & Entelektüel Miras",
-    roman: "IX",
-  },
+  kriminoloji: { tone: "#eef6ff", accent: "#06142e", kicker: "Suç & Adli Analiz", roman: "I" },
+  felsefe: { tone: "#e0f2fe", accent: "#0284c7", kicker: "Akıl & Etik", roman: "II" },
+  noropsikoloji: { tone: "#f0f9ff", accent: "#0ea5e9", kicker: "Beyin & Biliş", roman: "III" },
+  sosyoloji: { tone: "#e6f4ff", accent: "#0c2650", kicker: "Toplum & Kimlik", roman: "IV" },
+  siyaset: { tone: "#eef6ff", accent: "#06142e", kicker: "İktidar & Temsil", roman: "V" },
+  hukuk: { tone: "#dff2ff", accent: "#0284c7", kicker: "Adalet & Norm", roman: "VI" },
+  teoloji: { tone: "#f0f8ff", accent: "#0c2650", kicker: "İnanç & Anlam", roman: "VII" },
+  sanat: { tone: "#e0f2fe", accent: "#0ea5e9", kicker: "Estetik & İfade", roman: "VIII" },
+  medya: { tone: "#eef8ff", accent: "#0284c7", kicker: "Dijital Kültür", roman: "IX" },
+  antropoloji: { tone: "#e6f4ff", accent: "#06142e", kicker: "İnsan & Kültür", roman: "X" },
+  ekonomi: { tone: "#dff2ff", accent: "#0c2650", kicker: "Piyasa & Toplum", roman: "XI" },
+  tarih: { tone: "#f0f9ff", accent: "#0284c7", kicker: "Hafıza & Zaman", roman: "XII" },
 };
 
 const fallbackCover: CommissionCover = {
-  tone: "#f5f5f5",
-  accent: "#171717",
+  tone: "#eef8ff",
+  accent: "#06142e",
   kicker: "Akademik Komite",
   roman: "·",
 };
