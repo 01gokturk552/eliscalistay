@@ -28,37 +28,40 @@ export default async function SssPage() {
     <>
       <SiteHeader />
       <main>
-        <div className="app-container-narrow">
-          <header className="page-header">
-            <span className="eyebrow">Yardım</span>
-            <h1>Sıkça Sorulan Sorular</h1>
-            <p className="page-lead">
-              Başvuru, ödeme, delegasyon ve etkinlik akışıyla ilgili en çok sorulan soruların yanıtları.
-            </p>
-          </header>
+        <div className="app-container inner-bento-page">
+          <div className="inner-help-layout">
+            <aside className="inner-poster-card tone-navy inner-help-sticky">
+              <span className="inner-poster-badge">Yardım Merkezi</span>
+              <h1>Sıkça Sorulan Sorular</h1>
+              <p>
+                Başvuru, ödeme, delegasyon ve 2 günlük çalıştay akışıyla ilgili en çok merak edilen yanıtları burada topladık.
+              </p>
+              <div className="inner-poster-chips">
+                <span>{settings.eventDate || "2–3 Ekim 2027"}</span>
+                <span>{settings.venue || "Yakında"}</span>
+                <span>eliscalistay@gmail.com</span>
+              </div>
+              <div className="inner-cta-btns" style={{ marginTop: 8 }}>
+                <Link href="/iletisim" className="btn btn-primary btn-sm">İletişime Geç</Link>
+                <Link href="/basvuru" className="btn btn-secondary btn-sm">Başvurular</Link>
+              </div>
+            </aside>
 
-          <div className="faq-list">
-            {faq.map(([q, a], index) => (
-              <details key={q}>
-                <summary>
-                  <span className="faq-summary-left">
-                    <span className="row-index">{String(index + 1).padStart(2, "0")}</span>
-                    <span>{q}</span>
-                  </span>
-                  <span className="faq-plus" aria-hidden="true">+</span>
-                </summary>
-                <p>{a}</p>
-              </details>
-            ))}
-          </div>
-
-          <section className="section-block" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 16 }}>
-            <div>
-              <h2 className="section-heading" style={{ marginBottom: 4 }}>Yanıtınızı bulamadınız mı?</h2>
-              <p style={{ margin: 0, fontSize: 14 }}>Ekibimizle doğrudan iletişime geçebilirsiniz.</p>
+            <div className="faq-list inner-faq-grid">
+              {faq.map(([q, a], index) => (
+                <details key={q} className="inner-faq-card">
+                  <summary>
+                    <span className="faq-summary-left">
+                      <span className="row-index">{String(index + 1).padStart(2, "0")}</span>
+                      <span>{q}</span>
+                    </span>
+                    <span className="faq-plus" aria-hidden="true">+</span>
+                  </summary>
+                  <p>{a}</p>
+                </details>
+              ))}
             </div>
-            <Link href="/iletisim" className="btn btn-primary">İletişime Geç</Link>
-          </section>
+          </div>
         </div>
       </main>
       <SiteFooter />

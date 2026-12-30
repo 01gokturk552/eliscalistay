@@ -9,7 +9,7 @@ import { getPresidentFullName, parseCommissionPresidents } from "@/lib/commissio
 
 export const metadata: Metadata = {
   title: "Komiteler",
-  description: "ELİS “SORGULAMA” ÇALIŞTAYI 2027 akademik komisyonları ve çalışma başlıkları.",
+  description: "ELİS “SORGULAMA” ÇALIŞTAYI 2027 akademik komiteleri ve çalışma başlıkları.",
 };
 export const dynamic = "force-dynamic";
 
@@ -55,17 +55,17 @@ export default async function KomisyonlarPage() {
       <main>
         <div className="app-container">
           <header className="page-header">
-            <span className="eyebrow eyebrow-accent">Komisyonlar</span>
+            <span className="eyebrow eyebrow-accent">Komiteler</span>
             <h1>{commissions.length} Akademik Komite</h1>
             <p className="page-lead">
-              Her komisyonun çalışma başlıklarını, konusunu ve gündem maddelerini görmek için ilgili kapağa tıklayın.
+              Her komitenin çalışma başlıklarını, konusunu ve gündem maddelerini görmek için ilgili kapağa tıklayın.
             </p>
           </header>
 
           <div className="commission-cover-grid">
             {commissions.map((commission, index) => {
               const cover = getCommissionCover(commission.slug);
-              const numberLabel = `${index + 1}. Komisyon`;
+              const numberLabel = `${index + 1}. Komite`;
               const isCenteredLast =
                 commissions.length > 1 &&
                 commissions.length % 3 === 1 &&
