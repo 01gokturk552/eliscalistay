@@ -62,18 +62,18 @@ body {
 }
 
 .site-bg-img.is-active {
-  opacity: 0.22;
-  filter: saturate(1.15) contrast(1.05);
+  opacity: 0.56;
+  filter: saturate(1.18) contrast(1.08);
 }
 
 .site-bg-overlay {
   position: absolute;
   inset: 0;
-  background-color: rgba(235, 246, 255, 0.56);
+  background-color: rgba(235, 246, 255, 0.28);
   background-image:
-    radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.28) 0%, transparent 42%),
-    radial-gradient(circle at 85% 75%, rgba(2, 132, 199, 0.22) 0%, transparent 45%),
-    radial-gradient(rgba(6, 20, 46, 0.14) 1.4px, transparent 1.4px);
+    radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.22) 0%, transparent 40%),
+    radial-gradient(circle at 86% 78%, rgba(2, 132, 199, 0.18) 0%, transparent 42%),
+    radial-gradient(rgba(6, 20, 46, 0.09) 1.3px, transparent 1.3px);
   background-size: 100% 100%, 100% 100%, 24px 24px;
 }
 
@@ -1234,98 +1234,339 @@ footer,
   }
 }
 
-/* Bento Ana Sayfa Yerleşimi */
-.bento-home {
+/* =========================================================
+   POP ZINE / STICKER SCRAPBOOK ANA SAYFA DÜZENİ
+   ========================================================= */
+.pop-zine-home {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  padding-bottom: 48px;
+  gap: 32px;
+  padding-top: 10px;
+  padding-bottom: 56px;
 }
 
-.bento-hero {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 46px 36px 38px;
-}
-
-.bento-hero-title {
-  align-items: center;
-  margin: 18px 0 16px;
-}
-
-.bento-hero-lead {
-  max-width: 58ch;
-  margin: 0 auto 22px;
-}
-
-.bento-hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 14px;
-  margin-bottom: 24px;
-}
-
-.bento-hero-meta {
-  justify-content: center;
-  margin: 0 0 22px !important;
-}
-
-.bento-countdown {
-  width: 100%;
-  max-width: 760px;
-  margin: 0 auto !important;
-}
-
-/* 4'lü Renkli Bento İstatistik Şeridi */
-.bento-stats-row {
+.zine-hero-stage {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.9fr);
+  gap: 32px;
+  align-items: center;
+  padding: 20px 4px 12px;
+}
+
+.zine-hero-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 18px;
 }
 
-.bento-stat-card {
+.zine-sticker-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.zine-tilt-left {
+  transform: rotate(-2deg);
+}
+
+.zine-tilt-right {
+  transform: rotate(1.8deg);
+}
+
+.zine-mini-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--navy-deep);
+  color: #ffffff;
+  font-family: var(--serif-font);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border: var(--pop-border);
+  box-shadow: 3px 3px 0 var(--sea-bright);
+  transform: rotate(2.5deg);
+}
+
+.zine-display-title {
+  margin: 0 !important;
+  align-items: flex-start;
+  filter: drop-shadow(0 6px 24px rgba(255, 255, 255, 0.9));
+}
+
+.zine-display-title .brand-display-main {
+  text-shadow:
+    3px 3px 0 #ffffff,
+    6px 6px 0 var(--sea-bright);
+}
+
+.zine-display-title .brand-display-sub {
+  display: inline-block;
+  padding: 4px 18px 8px;
+  border-radius: 18px;
+  background: var(--navy-deep);
+  color: #ffffff !important;
+  border: var(--pop-border);
+  box-shadow: 6px 6px 0 var(--sea-glow);
+  transform: rotate(-1.5deg);
+  margin-top: 6px;
+}
+
+.zine-lead-pill {
+  margin: 0;
+  max-width: 46ch;
+  padding: 14px 20px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  border: var(--pop-border);
+  box-shadow: 4px 4px 0 var(--navy-deep);
+  color: var(--navy-deep);
+  font-size: 16.5px;
+  line-height: 1.5;
+  font-weight: 700;
+}
+
+.zine-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 2px;
+}
+
+/* Sağ: Festival Bileti Geri Sayım Kartı */
+.zine-ticket-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border: var(--pop-border);
+  border-radius: 28px;
+  padding: 26px 22px 22px;
+  box-shadow: 9px 9px 0 var(--navy-deep);
+  transform: rotate(1.6deg);
+  transition: transform 260ms var(--bounce), box-shadow 220ms ease;
+}
+
+.zine-ticket-card:hover {
+  transform: rotate(0deg) translate(-2px, -4px);
+  box-shadow: 11px 13px 0 var(--sea-core);
+}
+
+.zine-ticket-tape {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  width: 86px;
+  height: 22px;
+  border-radius: 4px;
+  background: rgba(56, 189, 248, 0.72);
+  border: 2px solid var(--navy-deep);
+  box-shadow: 2px 2px 0 rgba(6, 20, 46, 0.25);
+}
+
+.zine-ticket-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.zine-ticket-kicker {
+  font-family: var(--serif-font);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--sea-core);
+}
+
+.zine-ticket-year {
+  font-family: var(--serif-font);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--sea-soft);
+  color: var(--navy-deep);
+  border: 2px solid var(--navy-deep);
+}
+
+.zine-countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.zine-cd-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 4px;
+  border-radius: 16px;
+  background: var(--navy-deep);
+  color: #ffffff;
+  border: 2px solid var(--navy-deep);
+  box-shadow: 3px 3px 0 var(--sea-bright);
+}
+
+.zine-cd-num {
+  font-family: var(--serif-font);
+  font-size: clamp(22px, 2.6vw, 28px);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.zine-cd-lbl {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--sea-glow);
+  margin-top: 4px;
+}
+
+.zine-ticket-divider {
+  border-top: 2.5px dashed rgba(6, 20, 46, 0.3);
+  margin: 18px 0 14px;
+}
+
+.zine-ticket-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.zine-ticket-stub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--sea-ice);
+  border: 2px solid rgba(6, 20, 46, 0.14);
+  font-size: 13.5px;
+}
+
+.zine-stub-lbl {
+  font-weight: 800;
+  color: var(--mono-slate);
+}
+
+/* 2. Eğik Kayan Şerit (Marquee Ribbon) */
+.zine-marquee-wrap {
+  position: relative;
+  overflow: hidden;
+  width: calc(100% + 16px);
+  margin-left: -8px;
+  padding: 12px 0;
+  border-radius: 18px;
+  background: var(--navy-deep);
+  border: var(--pop-border);
+  box-shadow: 0 7px 0 var(--sea-core);
+  transform: rotate(-1.1deg);
+}
+
+.zine-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: zine-marquee 26s linear infinite;
+}
+
+.zine-marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+  font-family: var(--serif-font);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.zine-marquee-group span:nth-child(even) {
+  color: var(--sea-glow);
+}
+
+@keyframes zine-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zine-marquee-track {
+    animation: none;
+  }
+}
+
+/* 3. Açılı Oyuncak İstatistik Sticker'ları */
+.zine-stats-scatter {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding: 6px 4px;
+}
+
+.zine-stat-sticker {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
   padding: 24px 18px;
   border: var(--pop-border);
-  border-radius: 24px;
-  box-shadow: 5px 5px 0 var(--navy-deep);
-  transition: transform 220ms var(--bounce), box-shadow 180ms ease;
+  border-radius: 26px;
+  box-shadow: 6px 6px 0 var(--navy-deep);
+  transition: transform 240ms var(--bounce), box-shadow 200ms ease;
 }
 
-.bento-stat-card:hover {
-  transform: translate(-2px, -4px) rotate(-1deg);
-  box-shadow: 7px 9px 0 var(--navy-deep);
+.zine-stat-sticker.tilt-a {
+  transform: rotate(-2deg) translateY(4px);
+}
+.zine-stat-sticker.tilt-b {
+  transform: rotate(1.6deg) translateY(-6px);
+}
+.zine-stat-sticker.tilt-c {
+  transform: rotate(-1.4deg) translateY(2px);
+}
+.zine-stat-sticker.tilt-d {
+  transform: rotate(2.1deg) translateY(-4px);
 }
 
-.bento-stat-card.tone-blue {
+.zine-stat-sticker:hover {
+  transform: rotate(0deg) translateY(-8px) scale(1.03);
+  box-shadow: 8px 11px 0 var(--navy-deep);
+}
+
+.zine-stat-sticker.tone-blue {
   background: var(--sea-core);
   color: #ffffff;
 }
-
-.bento-stat-card.tone-navy {
+.zine-stat-sticker.tone-navy {
   background: var(--navy-deep);
   color: #ffffff;
 }
-
-.bento-stat-card.tone-sky {
+.zine-stat-sticker.tone-sky {
   background: var(--sea-glow);
   color: var(--navy-deep);
 }
-
-.bento-stat-card.tone-white {
-  background: #ffffff;
+.zine-stat-sticker.tone-white {
+  background: rgba(255, 255, 255, 0.96);
   color: var(--navy-deep);
 }
 
 .bento-stat-num {
   font-family: var(--serif-font);
-  font-size: clamp(38px, 4.5vw, 50px);
+  font-size: clamp(38px, 4.5vw, 52px);
   font-weight: 700;
   line-height: 1;
 }
@@ -1340,44 +1581,185 @@ footer,
 .bento-stat-sub {
   font-size: 12.5px;
   font-weight: 700;
-  opacity: 0.85;
+  opacity: 0.86;
   margin-top: 2px;
 }
 
-/* Split Bento Alt Bölüm: Sol Keşfet + Sağ Duyurular */
-.bento-split-grid {
+/* 4. Scrapbook Alt Grid: Sol İğneli Duyuru Panosu + Sağ Renkli Keşfet Kartları */
+.zine-collage-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
-  gap: 24px;
+  grid-template-columns: minmax(300px, 0.95fr) minmax(0, 1.55fr);
+  gap: 28px;
   align-items: start;
 }
 
-.bento-quick-grid {
+.zine-board-card {
+  position: relative;
+  transform: rotate(-0.8deg);
+  transition: transform 240ms var(--bounce);
+}
+
+.zine-board-card:hover {
+  transform: rotate(0deg);
+}
+
+.zine-board-pin {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 26px;
+  line-height: 1;
+  filter: drop-shadow(0 3px 3px rgba(6, 20, 46, 0.35));
+}
+
+.zine-explore-zone {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.zine-explore-head {
+  padding: 20px 24px;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border: var(--pop-border);
+  box-shadow: 6px 6px 0 var(--navy-deep);
+}
+
+.zine-explore-head .section-heading {
+  margin: 10px 0 4px;
+}
+
+.zine-explore-head .section-desc {
+  margin: 0;
+}
+
+.zine-tiles-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 16px;
-  margin-top: 18px;
+}
+
+.zine-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 18px;
+  border-radius: 24px;
+  border: var(--pop-border);
+  box-shadow: 5px 5px 0 var(--navy-deep);
+  text-decoration: none;
+  transition: transform 220ms var(--bounce), box-shadow 180ms ease;
+}
+
+.zine-tile:hover {
+  transform: translate(-2px, -5px) rotate(-1deg);
+  box-shadow: 8px 10px 0 var(--navy-deep);
+}
+
+.zine-tile.tile-white {
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--navy-deep);
+}
+.zine-tile.tile-sky {
+  background: #dff2ff;
+  color: var(--navy-deep);
+}
+.zine-tile.tile-blue {
+  background: var(--sea-core);
+  color: #ffffff;
+}
+.zine-tile.tile-navy {
+  background: var(--navy-deep);
+  color: #ffffff;
+}
+
+.zine-tile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.zine-tile-emoji {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 2px solid var(--navy-deep);
+  font-size: 20px;
+  box-shadow: 2px 2px 0 var(--navy-deep);
+}
+
+.zine-tile-arrow {
+  font-family: var(--serif-font);
+  font-size: 20px;
+  font-weight: 700;
+  opacity: 0.78;
+}
+
+.zine-tile h3 {
+  font-family: var(--serif-font);
+  font-size: 19px;
+  font-weight: 700;
+  margin: 4px 0 0;
+  color: inherit;
+}
+
+.zine-tile p {
+  font-size: 13.5px;
+  line-height: 1.45;
+  margin: 0;
+  opacity: 0.88;
+  color: inherit;
 }
 
 @media (max-width: 980px) {
-  .bento-stats-row {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .bento-split-grid {
+  .zine-hero-stage,
+  .zine-collage-grid {
     grid-template-columns: 1fr;
+  }
+  .zine-ticket-card,
+  .zine-board-card {
+    transform: none;
+  }
+  .zine-stats-scatter {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 640px) {
-  .bento-hero {
-    padding: 32px 20px 26px;
+  .zine-hero-left {
+    align-items: center;
+    text-align: center;
   }
-  .bento-quick-grid {
+  .zine-display-title {
+    align-items: center;
+  }
+  .zine-sticker-row,
+  .zine-actions {
+    justify-content: center;
+  }
+  .zine-tiles-grid {
     grid-template-columns: 1fr;
   }
-  .bento-stats-row {
+  .zine-stats-scatter {
     grid-template-columns: repeat(2, 1fr);
     gap: 12px;
+  }
+  .zine-stat-sticker.tilt-a,
+  .zine-stat-sticker.tilt-b,
+  .zine-stat-sticker.tilt-c,
+  .zine-stat-sticker.tilt-d {
+    transform: none;
+  }
+  .zine-marquee-wrap {
+    width: 100%;
+    margin-left: 0;
   }
 }
 

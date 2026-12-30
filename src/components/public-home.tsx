@@ -75,31 +75,43 @@ const quickLinks = [
     href: "/hakkimizda",
     title: "Hakkımızda",
     desc: "Biz kimiz, ne amaçlıyoruz, vizyon ve misyon.",
+    badge: "✨",
+    tone: "tile-sky",
   },
   {
     href: "/program",
     title: "Program",
-    desc: "Günlere ve oturumlara göre etkinlik takvimi.",
+    desc: "2 günlük etkinlik takvimi ve oturum akışı.",
+    badge: "📅",
+    tone: "tile-white",
   },
   {
     href: "/komisyonlar",
     title: "Komiteler",
-    desc: "9 akademik komite, kapaklar ve gündem başlıkları.",
+    desc: "Akademik komiteler, kapaklar ve gündem başlıkları.",
+    badge: "🧩",
+    tone: "tile-navy",
   },
   {
     href: "/ekip",
     title: "Ekibimiz",
     desc: "Yönetim ve organizasyon ekibi üyeleri.",
+    badge: "🙌",
+    tone: "tile-blue",
   },
   {
     href: "/anagossip",
     title: "AnaGossipKutusu",
     desc: "Moderasyonlu, anonim etkinlik paylaşım alanı.",
+    badge: "💬",
+    tone: "tile-white",
   },
   {
     href: "/feedback",
     title: "Feedback",
     desc: "Etkinliği puanla, öneri ve şikâyetlerini ilet.",
+    badge: "⭐",
+    tone: "tile-sky",
   },
 ];
 
@@ -133,135 +145,158 @@ export default function PublicHome() {
       .slice(0, 4);
   }, [site.announcements]);
 
+  const durationDays = site.settings.eventDurationDays || 2;
+  const eventDateText = site.settings.eventDate || "2–3 Ekim 2027";
+  const venueText = site.settings.venue || "Yakında";
+
   return (
     <>
       <SiteHeader />
 
       <main className="home-page-shell">
-        <div className="app-container home-foreground bento-home">
-          {/* 1. Tam Genişlik Odaklı Hero Banner */}
-          <section className="home-hero bento-hero">
-            <span className="eyebrow eyebrow-accent">2027 Teması · Sorgulama</span>
-
-            <h1 className="brand-display-title bento-hero-title">
-              <span className="brand-display-main">ELİS</span>
-              <span className="brand-display-sub">ÇALIŞTAY</span>
-            </h1>
-
-            <p className="page-lead bento-hero-lead">
-              Tartışma, araştırma, yeni fikirler ve eğlenceli etkinliklerle dolu 3 günlük gençlik çalıştayı.
-            </p>
-
-            <div className="home-actions bento-hero-actions">
-              {delegateOpen ? (
-                <Link href="/basvuru/delege" className="btn btn-primary btn-arrow">
-                  <span>Delege Başvurusu</span>
-                  <span className="btn-arrow-icon" aria-hidden="true">→</span>
-                </Link>
-              ) : (
-                <span className="btn is-closed" aria-disabled="true">
-                  <span>{siteLoading ? "Delege Başvurusu" : "Delege Başvurusu (Kapalı)"}</span>
+        <div className="app-container home-foreground pop-zine-home">
+          {/* 1. Asimetrik Açık Sahne — Heykel arkadan nefes alır */}
+          <section className="zine-hero-stage">
+            <div className="zine-hero-left">
+              <div className="zine-sticker-row">
+                <span className="eyebrow eyebrow-accent zine-tilt-left">
+                  2027 Teması · Sorgulama
                 </span>
-              )}
-              {teamOpen ? (
-                <Link href="/basvuru/ekip" className="btn btn-secondary btn-arrow">
-                  <span>Ekip Başvurusu</span>
-                  <span className="btn-arrow-icon" aria-hidden="true">→</span>
-                </Link>
-              ) : (
-                <span className="btn is-closed" aria-disabled="true">
-                  <span>{siteLoading ? "Ekip Başvurusu" : "Ekip Başvurusu (Kapalı)"}</span>
-                </span>
-              )}
+                <span className="zine-mini-badge">✦ {durationDays} Gün</span>
+              </div>
+
+              <h1 className="brand-display-title zine-display-title">
+                <span className="brand-display-main">ELİS</span>
+                <span className="brand-display-sub">ÇALIŞTAY</span>
+              </h1>
+
+              <p className="zine-lead-pill">
+                Tartışma, araştırma, yeni fikirler ve eğlenceli etkinliklerle dolu{" "}
+                <strong>{durationDays} günlük</strong> gençlik çalıştayı.
+              </p>
+
+              <div className="home-actions zine-actions">
+                {delegateOpen ? (
+                  <Link href="/basvuru/delege" className="btn btn-primary btn-arrow">
+                    <span>Delege Başvurusu</span>
+                    <span className="btn-arrow-icon" aria-hidden="true">→</span>
+                  </Link>
+                ) : (
+                  <span className="btn is-closed" aria-disabled="true">
+                    <span>{siteLoading ? "Delege Başvurusu" : "Delege Başvurusu (Kapalı)"}</span>
+                  </span>
+                )}
+                {teamOpen ? (
+                  <Link href="/basvuru/ekip" className="btn btn-secondary btn-arrow">
+                    <span>Ekip Başvurusu</span>
+                    <span className="btn-arrow-icon" aria-hidden="true">→</span>
+                  </Link>
+                ) : (
+                  <span className="btn is-closed" aria-disabled="true">
+                    <span>{siteLoading ? "Ekip Başvurusu" : "Ekip Başvurusu (Kapalı)"}</span>
+                  </span>
+                )}
+              </div>
             </div>
 
-            <div className="home-meta-row bento-hero-meta">
-              <div className="meta-item">
-                <span className="meta-label">Tarih</span>
-                <span className="meta-value">{site.settings.eventDate || "2–3 Ekim 2027"}</span>
+            {/* Sağ: Festival Bileti Tarzı Yüzen Geri Sayım Kartı */}
+            <aside className="zine-ticket-card" aria-label="Etkinlik bileti ve geri sayım">
+              <div className="zine-ticket-tape" aria-hidden="true" />
+              <div className="zine-ticket-top">
+                <span className="zine-ticket-kicker">GERİ SAYIM</span>
+                <span className="zine-ticket-year">2027</span>
               </div>
-              <div className="meta-item">
-                <span className="meta-label">Konum</span>
-                <span className="meta-value">{site.settings.venue || "Yakında"}</span>
-              </div>
-              <div className="meta-item">
-                <span className="meta-label">Süre</span>
-                <span className="meta-value">{site.settings.eventDurationDays || 2} Gün</span>
-              </div>
-            </div>
 
-            <div className="countdown-strip bento-countdown" aria-label="Etkinliğe kalan süre">
-              <div className="countdown-cell">
-                <div className="countdown-num">
-                  {countdown.ready ? String(countdown.days).padStart(2, "0") : "—"}
+              <div className="zine-countdown-grid" aria-label="Etkinliğe kalan süre">
+                <div className="zine-cd-cell">
+                  <span className="zine-cd-num">
+                    {countdown.ready ? String(countdown.days).padStart(2, "0") : "—"}
+                  </span>
+                  <span className="zine-cd-lbl">Gün</span>
                 </div>
-                <div className="countdown-lbl">Gün</div>
-              </div>
-              <div className="countdown-cell">
-                <div className="countdown-num">
-                  {countdown.ready ? String(countdown.hours).padStart(2, "0") : "—"}
+                <div className="zine-cd-cell">
+                  <span className="zine-cd-num">
+                    {countdown.ready ? String(countdown.hours).padStart(2, "0") : "—"}
+                  </span>
+                  <span className="zine-cd-lbl">Saat</span>
                 </div>
-                <div className="countdown-lbl">Saat</div>
-              </div>
-              <div className="countdown-cell">
-                <div className="countdown-num">
-                  {countdown.ready ? String(countdown.minutes).padStart(2, "0") : "—"}
+                <div className="zine-cd-cell">
+                  <span className="zine-cd-num">
+                    {countdown.ready ? String(countdown.minutes).padStart(2, "0") : "—"}
+                  </span>
+                  <span className="zine-cd-lbl">Dk</span>
                 </div>
-                <div className="countdown-lbl">Dakika</div>
-              </div>
-              <div className="countdown-cell">
-                <div className="countdown-num">
-                  {countdown.ready ? String(countdown.seconds).padStart(2, "0") : "—"}
+                <div className="zine-cd-cell">
+                  <span className="zine-cd-num">
+                    {countdown.ready ? String(countdown.seconds).padStart(2, "0") : "—"}
+                  </span>
+                  <span className="zine-cd-lbl">Sn</span>
                 </div>
-                <div className="countdown-lbl">Saniye</div>
               </div>
-            </div>
+
+              <div className="zine-ticket-divider" aria-hidden="true" />
+
+              <div className="zine-ticket-meta">
+                <div className="zine-ticket-stub">
+                  <span className="zine-stub-lbl">📅 Tarih</span>
+                  <strong>{eventDateText}</strong>
+                </div>
+                <div className="zine-ticket-stub">
+                  <span className="zine-stub-lbl">📍 Konum</span>
+                  <strong>{venueText}</strong>
+                </div>
+                <div className="zine-ticket-stub">
+                  <span className="zine-stub-lbl">⏳ Süre</span>
+                  <strong>{durationDays} Gün</strong>
+                </div>
+              </div>
+            </aside>
           </section>
 
-          {/* 2. Dörtlü Renkli Bento İstatistik Şeridi */}
-          <section className="bento-stats-row" aria-label="Organizasyon istatistikleri">
-            <div className="bento-stat-card tone-blue">
+          {/* 2. Eğik Kayan Festival Şeridi */}
+          <div className="zine-marquee-wrap" aria-hidden="true">
+            <div className="zine-marquee-track">
+              {Array.from({ length: 2 }).map((_, idx) => (
+                <div key={idx} className="zine-marquee-group">
+                  <span>✦ ELİS ÇALIŞTAY 2027</span>
+                  <span>• TEMA: SORGULAMA</span>
+                  <span>• {eventDateText.toUpperCase()}</span>
+                  <span>• {durationDays} GÜN DOLU DOLU</span>
+                  <span>• KONUM: {venueText.toUpperCase()}</span>
+                  <span>• 300+ DELEGE</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* 3. Eğlenceli Açılı Oyuncak İstatistik Sticker'ları */}
+          <section className="zine-stats-scatter" aria-label="Organizasyon istatistikleri">
+            <div className="zine-stat-sticker tone-blue tilt-a">
               <span className="bento-stat-num">300+</span>
               <span className="bento-stat-lbl">Delege</span>
               <span className="bento-stat-sub">Türkiye genelinden</span>
             </div>
-            <div className="bento-stat-card tone-navy">
+            <div className="zine-stat-sticker tone-navy tilt-b">
               <span className="bento-stat-num">100</span>
               <span className="bento-stat-lbl">Ekip Üyesi</span>
               <span className="bento-stat-sub">Organizasyon & saha</span>
             </div>
-            <div className="bento-stat-card tone-sky">
+            <div className="zine-stat-sticker tone-sky tilt-c">
               <span className="bento-stat-num">{site.commissions.length || 9}</span>
               <span className="bento-stat-lbl">Komite</span>
               <span className="bento-stat-sub">Farklı gündem başlıkları</span>
             </div>
-            <div className="bento-stat-card tone-white">
-              <span className="bento-stat-num">{site.settings.eventDurationDays || 2}</span>
+            <div className="zine-stat-sticker tone-white tilt-d">
+              <span className="bento-stat-num">{durationDays}</span>
               <span className="bento-stat-lbl">Gün</span>
               <span className="bento-stat-sub">Dolu dolu program</span>
             </div>
           </section>
 
-          {/* 3. Alt Bölümler: Sol Bento Keşfet Grid'i + Sağ Duyurular Panosu */}
-          <div className="bento-split-grid">
-            <section className="section-block bento-explore">
-              <span className="eyebrow">Keşfet</span>
-              <h2 className="section-heading">Çalıştay Bölümleri</h2>
-              <p className="section-desc">Tüm sayfalara ve etkinlik araçlarına tek noktadan ulaşın.</p>
-              <div className="quick-links-grid bento-quick-grid">
-                {quickLinks.map((item) => (
-                  <Link key={item.href} href={item.href} className="quick-link-cell">
-                    <div>
-                      <h3>{item.title}</h3>
-                      <p>{item.desc}</p>
-                    </div>
-                    <span className="quick-link-arrow">Görüntüle →</span>
-                  </Link>
-                ))}
-              </div>
-            </section>
-
-            <aside className="home-announcements-panel bento-announcements" aria-label="Duyurular">
+          {/* 4. Scrapbook Alt Grid: Sol İğneli Duyuru Panosu + Sağ Renkli Keşfet Kartları */}
+          <div className="zine-collage-grid">
+            <aside className="home-announcements-panel zine-board-card" aria-label="Duyurular">
+              <div className="zine-board-pin" aria-hidden="true">📌</div>
               <div className="home-announcements-header">
                 <h2 className="home-announcements-title">Duyurular</h2>
                 <span className="home-announcements-count">
@@ -305,6 +340,30 @@ export default function PublicHome() {
                 <span aria-hidden="true">→</span>
               </Link>
             </aside>
+
+            <section className="zine-explore-zone">
+              <div className="zine-explore-head">
+                <span className="eyebrow zine-tilt-right">Keşfet</span>
+                <h2 className="section-heading">Çalıştay Bölümleri</h2>
+                <p className="section-desc">Tüm sayfalara ve etkinlik araçlarına tek noktadan atla.</p>
+              </div>
+              <div className="zine-tiles-grid">
+                {quickLinks.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`zine-tile ${item.tone}`}
+                  >
+                    <div className="zine-tile-top">
+                      <span className="zine-tile-emoji" aria-hidden="true">{item.badge}</span>
+                      <span className="zine-tile-arrow" aria-hidden="true">↗</span>
+                    </div>
+                    <h3>{item.title}</h3>
+                    <p>{item.desc}</p>
+                  </Link>
+                ))}
+              </div>
+            </section>
           </div>
         </div>
       </main>
