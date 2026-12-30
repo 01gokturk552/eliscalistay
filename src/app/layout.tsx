@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Providers from "@/components/providers";
 import GlobalBackground from "@/components/global-background";
+import VennyAdPopup from "@/components/venny-ad-popup";
 import "./globals.css";
 import "./site.css";
 import "./polish.css";
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Providers>
           <GlobalBackground />
           {children}
+          <VennyAdPopup />
         </Providers>
       </body>
     </html>
