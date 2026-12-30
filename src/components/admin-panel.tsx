@@ -1512,7 +1512,7 @@ export default function AdminPanel({
                       <div>
                         <p className="admin-record-title">{c.name}</p>
                         <p className="admin-record-meta">
-                          /komisyonlar/{c.slug} · Başkanlar: {parseCommissionPresidents(c.presidents, c.presidentName).map((p) => `${p.firstName} ${p.lastName}`.trim()).filter(Boolean).join(", ") || "Belirtilmedi"}
+                          /komiteler/{c.slug} · Başkanlar: {parseCommissionPresidents(c.presidents, c.presidentName).map((p) => `${p.firstName} ${p.lastName}`.trim()).filter(Boolean).join(", ") || "Belirtilmedi"}
                         </p>
                       </div>
                       <div className="admin-record-actions">

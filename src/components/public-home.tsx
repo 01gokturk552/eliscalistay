@@ -86,7 +86,7 @@ const quickLinks = [
     tone: "tile-white",
   },
   {
-    href: "/komisyonlar",
+    href: "/komiteler",
     title: "Komiteler",
     desc: "Akademik komiteler, kapaklar ve gündem başlıkları.",
     badge: "🧩",
@@ -413,13 +413,13 @@ export default function PublicHome() {
                 <h2>Komitelerimiz ({showcasedCommissions.length})</h2>
                 <p>Sorgulama teması altında farklı disiplinleri bir araya getiren masalarımız.</p>
               </div>
-              <Link href="/komisyonlar" className="btn btn-secondary btn-sm">
+              <Link href="/komiteler" className="btn btn-secondary btn-sm">
                 Tüm Komiteleri Gör →
               </Link>
             </div>
             <div className="zine-commissions-grid">
               {showcasedCommissions.map((comm, idx) => (
-                <Link key={comm.slug || comm.id} href="/komisyonlar" className="zine-comm-card">
+                <Link key={comm.slug || comm.id} href="/komiteler" className="zine-comm-card">
                   <div className="zine-comm-top">
                     <span className="zine-comm-num">{String(idx + 1).padStart(2, "0")}</span>
                     <span aria-hidden="true">↗</span>

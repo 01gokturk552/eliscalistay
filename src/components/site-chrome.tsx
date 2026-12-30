@@ -118,7 +118,7 @@ const primaryNav: NavItem[] = [
     ),
   },
   { href: "/program", label: "Program", shortLabel: "Program", icon: icons.program },
-  { href: "/komisyonlar", label: "Komiteler", shortLabel: "Komite", icon: icons.commissions },
+  { href: "/komiteler", label: "Komiteler", shortLabel: "Komite", icon: icons.commissions },
   { href: "/ekip", label: "Ekibimiz", shortLabel: "Ekip", icon: icons.team },
   {
     href: "/sponsorlar",
@@ -347,7 +347,7 @@ export function SiteFooter() {
             <span className="footer-col-title">Çalıştay</span>
             <Link href="/hakkimizda">Hakkımızda</Link>
             <Link href="/program">Program</Link>
-            <Link href="/komisyonlar">Komiteler</Link>
+            <Link href="/komiteler">Komiteler</Link>
             <Link href="/ekip">Ekibimiz</Link>
           </div>
           <div className="footer-col">

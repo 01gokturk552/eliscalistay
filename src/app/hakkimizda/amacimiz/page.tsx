@@ -8,89 +8,65 @@ export const metadata: Metadata = {
   description: "ELİS ÇALIŞTAY'ın temel amaçları ve katılımcılara sunduğu değer.",
 };
 
+const goals = [
+  { num: "01", emoji: "🧠", tone: "tone-white", text: "Gençlerin araştırma, analiz ve eleştirel düşünme becerilerini geliştirmeyi," },
+  { num: "02", emoji: "🌐", tone: "tone-sky", text: "Güncel siyasi, ekonomik, hukuki ve toplumsal gelişmeleri sorgulayıcı ve akademik bir çerçevede ele almayı," },
+  { num: "03", emoji: "💬", tone: "tone-blue", text: "Farklı düşünce ve bakış açıları arasında yapıcı bir diyalog ortamı oluşturmayı," },
+  { num: "04", emoji: "🤝", tone: "tone-navy", text: "Müzakere, temsil, savunma ve diplomasi becerilerini güçlendirmeyi," },
+  { num: "05", emoji: "💡", tone: "tone-white", text: "Gençlerin güncel sorunlara yönelik çözüm önerileri geliştirmelerine imkân sağlamayı," },
+  { num: "06", emoji: "📚", tone: "tone-sky", text: "Akademik bilgi ile gençlerin düşünsel üretimini bir araya getirmeyi amaçlıyoruz." },
+];
+
 export default function AmacimizPage() {
   return (
     <>
       <SiteHeader />
       <main>
-        <div className="app-container-narrow">
-          <header className="page-header">
-            <span className="eyebrow">Hakkımızda / 02</span>
-            <h1>Ne Amaçlıyoruz?</h1>
-            <p className="page-lead">
-              Fikirlerin yalnızca konuşulduğu değil; araştırıldığı, sorgulandığı ve yapılandırıldığı bir ortam oluşturmak.
-            </p>
-          </header>
+        <div className="app-container inner-bento-page">
+          <section className="inner-hero-split">
+            <div className="inner-hero-copy">
+              <span className="eyebrow eyebrow-accent">Hakkımızda / 02</span>
+              <h1>Ne Amaçlıyoruz?</h1>
+              <p className="page-lead">
+                Fikirlerin yalnızca konuşulduğu değil; araştırıldığı, sorgulandığı ve yapılandırıldığı bir ortam oluşturmak.
+              </p>
+              <HakkimizdaTabs />
+            </div>
 
-          <HakkimizdaTabs />
-
-          <section className="section-block">
-            <p>
-              ELİS Çalıştay olarak temel amacımız; gençlerin düşünsel gelişimlerine katkı sağlamak, akademik tartışma kültürünü yaygınlaştırmak ve onları ulusal ve uluslararası meseleler üzerine bilinçli değerlendirmeler yapmaya teşvik etmektir.
-            </p>
-            <p>Bu doğrultuda;</p>
+            <aside className="inner-poster-card tone-blue">
+              <span className="inner-poster-badge">Temel Hedef</span>
+              <h2>Sorgula, Üret, Paylaş</h2>
+              <p>
+                ELİS Çalıştay, gençlerin yalnızca dünyayı takip ettiği değil; anlamlandırdığı, sorguladığı ve geleceğe dair fikirler geliştirdiği bir platform olmayı hedefler.
+              </p>
+              <div className="inner-poster-chips">
+                <span>6 Temel Amaç</span>
+                <span>Akademik Derinlik</span>
+              </div>
+            </aside>
           </section>
 
-          <div className="clean-list">
-            <div className="clean-row">
-              <div className="clean-row-meta">
-                <span className="row-index">01</span>
-                <div>
-                  <p className="clean-row-sub">Gençlerin araştırma, analiz ve eleştirel düşünme becerilerini geliştirmeyi,</p>
+          <section className="inner-cards-3" aria-label="Temel amaçlarımız">
+            {goals.map((item) => (
+              <article key={item.num} className={`inner-sticker-card ${item.tone}`}>
+                <div className="inner-card-top">
+                  <span className="row-index">{item.num}</span>
+                  <span aria-hidden="true">{item.emoji}</span>
                 </div>
-              </div>
-            </div>
-            <div className="clean-row">
-              <div className="clean-row-meta">
-                <span className="row-index">02</span>
-                <div>
-                  <p className="clean-row-sub">Güncel siyasi, ekonomik, hukuki ve toplumsal gelişmeleri sorgulayıcı ve akademik bir çerçevede ele almayı,</p>
-                </div>
-              </div>
-            </div>
-            <div className="clean-row">
-              <div className="clean-row-meta">
-                <span className="row-index">03</span>
-                <div>
-                  <p className="clean-row-sub">Farklı düşünce ve bakış açıları arasında yapıcı bir diyalog ortamı oluşturmayı,</p>
-                </div>
-              </div>
-            </div>
-            <div className="clean-row">
-              <div className="clean-row-meta">
-                <span className="row-index">04</span>
-                <div>
-                  <p className="clean-row-sub">Müzakere, temsil, savunma ve diplomasi becerilerini güçlendirmeyi,</p>
-                </div>
-              </div>
-            </div>
-            <div className="clean-row">
-              <div className="clean-row-meta">
-                <span className="row-index">05</span>
-                <div>
-                  <p className="clean-row-sub">Gençlerin güncel sorunlara yönelik çözüm önerileri geliştirmelerine imkân sağlamayı,</p>
-                </div>
-              </div>
-            </div>
-            <div className="clean-row">
-              <div className="clean-row-meta">
-                <span className="row-index">06</span>
-                <div>
-                  <p className="clean-row-sub">Akademik bilgi ile gençlerin düşünsel üretimini bir araya getirmeyi amaçlıyoruz.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <section className="section-block">
-            <p>
-              ELİS Çalıştay, gençlerin yalnızca dünyayı takip ettiği değil, dünyayı anlamlandırdığı, sorguladığı ve geleceğe dair fikirler geliştirdiği bir platform olmayı hedefler.
-            </p>
+                <p style={{ fontSize: 15, fontWeight: 700, margin: "6px 0 0" }}>{item.text}</p>
+              </article>
+            ))}
           </section>
 
-          <section className="section-block" style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
-            <Link href="/hakkimizda/biz-kimiz" className="btn btn-secondary">← Biz Kimiz?</Link>
-            <Link href="/hakkimizda/vizyon-misyon" className="btn btn-primary">Vizyon ve Misyon →</Link>
+          <section className="inner-cta-strip">
+            <div>
+              <h2>Vizyonumuzu Keşfet</h2>
+              <p>Uzun vadeli hedeflerimiz ve kurumsal ilkelerimiz için devam edin.</p>
+            </div>
+            <div className="inner-cta-btns">
+              <Link href="/hakkimizda/biz-kimiz" className="btn btn-secondary">← Biz Kimiz?</Link>
+              <Link href="/hakkimizda/vizyon-misyon" className="btn btn-primary">Vizyon ve Misyon →</Link>
+            </div>
           </section>
         </div>
       </main>

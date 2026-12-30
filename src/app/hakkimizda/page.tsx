@@ -107,7 +107,7 @@ export default function HakkimizdaPage() {
             </div>
             <div className="inner-cta-btns">
               <Link href="/basvuru" className="btn btn-primary">Başvuru Yap</Link>
-              <Link href="/komisyonlar" className="btn btn-secondary">Komiteleri İncele</Link>
+              <Link href="/komiteler" className="btn btn-secondary">Komiteleri İncele</Link>
               <Link href="/program" className="btn btn-secondary">Programı Gör</Link>
             </div>
           </section>

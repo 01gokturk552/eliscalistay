@@ -233,7 +233,7 @@ export default function EkipPage() {
                     <div className="org-branch-stem" aria-hidden="true" />
                     <div className="org-commission-box">
                       <Link
-                        href={commission.slug ? `/komisyonlar/${commission.slug}` : "/komisyonlar"}
+                        href={commission.slug ? `/komiteler/${commission.slug}` : "/komiteler"}
                         className="org-commission-title"
                       >
                         {commission.name}

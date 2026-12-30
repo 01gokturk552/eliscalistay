@@ -24,7 +24,7 @@ const categoryLabels: Record<string, string> = {
 };
 
 export default function ProgramView({ schedule }: { schedule: ProgramEntry[] }) {
-  const days = [1, 2, 3];
+  const days = [1, 2];
   const [activeDay, setActiveDay] = useState<number>(1);
   const entries = schedule.filter((item) => item.day === activeDay);
 
