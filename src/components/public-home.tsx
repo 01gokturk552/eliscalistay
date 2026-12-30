@@ -121,11 +121,50 @@ import {
   isRecentAnnouncement,
 } from "@/lib/announcements";
 import { isApplicationTypeOpen } from "@/lib/application-controls";
+import { defaultCommissions } from "@/lib/commissions";
+
+const ROADMAP_DAYS: Record<1 | 2, { date: string; title: string; items: { time: string; label: string; desc: string }[] }> = {
+  1: {
+    date: "2 Ekim 2027 · Cumartesi",
+    title: "Açılış, Tanışma & İlk Oturumlar",
+    items: [
+      { time: "Sabah", label: "Kayıt & Açılış Töreni", desc: "Yaka kartı teslimi, tanışma ve 2027 Sorgulama açılış konuşmaları." },
+      { time: "Öğle", label: "1. & 2. Komite Oturumları", desc: "Gündem başlıklarına giriş, temel sorular ve grup tartışmaları." },
+      { time: "Öğleden Sonra", label: "Atölye & Sosyal Alan", desc: "Etkileşimli mini oturumlar, kahve molası ve AnaGossipKutusu." },
+    ],
+  },
+  2: {
+    date: "3 Ekim 2027 · Pazar",
+    title: "Derinleşme, Çözüm & Kapanış",
+    items: [
+      { time: "Sabah", label: "3. & 4. Komite Oturumları", desc: "Karşıt argümanların sınanması, raporlama ve öneri taslakları." },
+      { time: "Öğle", label: "Genel Kurul & Sunumlar", desc: "Tüm komitelerin sonuç bildirgelerini paylaştığı ortak oturum." },
+      { time: "Kapanış", label: "Sertifika & Kapanış Töreni", desc: "Katılım sertifikaları, fotoğraf çekimi ve vedalaşma." },
+    ],
+  },
+};
+
+const QUICK_FAQS = [
+  {
+    q: "2027 yılının teması nedir?",
+    a: "2027 temamız Sorgulama. Tarih, hukuk, diplomasi, teknoloji ve toplum alanındaki yerleşik kabulleri kanıta dayalı biçimde yeniden ele alıyoruz.",
+  },
+  {
+    q: "Etkinlik kaç gün sürecek ve nerede?",
+    a: "Çalıştayımız 2–3 Ekim 2027 tarihlerinde toplam 2 gün sürecek. Mekân bilgisi kesinleştiğinde sitede ve duyurularda paylaşılacak.",
+  },
+  {
+    q: "Başvurular kapalıysa nasıl haberdar olurum?",
+    a: "Admin panelden başvurular açıldığı anda ana sayfadaki ve footer'daki butonlar otomatik aktifleşir. Ayrıca Duyurular bölümünü ve @eliscalistay hesabını takip edebilirsin.",
+  },
+];
 
 export default function PublicHome() {
   const { site, siteLoading } = usePublicSiteData();
+  const [activeDay, setActiveDay] = useState<1 | 2>(1);
   const delegateOpen = !siteLoading && isApplicationTypeOpen(site.settings, "delegate");
   const teamOpen = !siteLoading && isApplicationTypeOpen(site.settings, "team");
+  const showcasedCommissions = site.commissions.length > 0 ? site.commissions : defaultCommissions;
   const targetMs = useMemo(
     () => parseEventTimestamp(site.settings.eventDate),
     [site.settings.eventDate],
@@ -364,6 +403,129 @@ export default function PublicHome() {
                 ))}
               </div>
             </section>
+          </div>
+
+          {/* 5. Canlı Komiteler Vitrini */}
+          <section className="zine-section-card" aria-label="Komiteler vitrini">
+            <div className="zine-section-head">
+              <div>
+                <span className="eyebrow">Akademik Masalar</span>
+                <h2>Komitelerimiz ({showcasedCommissions.length})</h2>
+                <p>Sorgulama teması altında farklı disiplinleri bir araya getiren masalarımız.</p>
+              </div>
+              <Link href="/komisyonlar" className="btn btn-secondary btn-sm">
+                Tüm Komiteleri Gör →
+              </Link>
+            </div>
+            <div className="zine-commissions-grid">
+              {showcasedCommissions.map((comm, idx) => (
+                <Link key={comm.slug || comm.id} href="/komisyonlar" className="zine-comm-card">
+                  <div className="zine-comm-top">
+                    <span className="zine-comm-num">{String(idx + 1).padStart(2, "0")}</span>
+                    <span aria-hidden="true">↗</span>
+                  </div>
+                  <h3>{comm.name}</h3>
+                  <p>{comm.description}</p>
+                  {Array.isArray(comm.topics) && comm.topics.length > 0 && (
+                    <div className="zine-comm-topics">
+                      {comm.topics.slice(0, 3).map((t) => (
+                        <span key={t}>{t}</span>
+                      ))}
+                    </div>
+                  )}
+                </Link>
+              ))}
+            </div>
+          </section>
+
+          {/* 6. İnteraktif 2 Günlük Yol Haritası */}
+          <section className="zine-section-card" aria-label="2 günlük çalıştay yol haritası">
+            <div className="zine-section-head">
+              <div>
+                <span className="eyebrow">Akış</span>
+                <h2>2 Günlük Çalıştay Yol Haritası</h2>
+                <p>{eventDateText} için planlanan genel etkinlik temposu.</p>
+              </div>
+              <div className="zine-day-tabs" role="tablist" aria-label="Gün seçimi">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeDay === 1}
+                  className={`zine-day-btn ${activeDay === 1 ? "active" : ""}`}
+                  onClick={() => setActiveDay(1)}
+                >
+                  1. Gün · 2 Ekim
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeDay === 2}
+                  className={`zine-day-btn ${activeDay === 2 ? "active" : ""}`}
+                  onClick={() => setActiveDay(2)}
+                >
+                  2. Gün · 3 Ekim
+                </button>
+              </div>
+            </div>
+            <p className="zine-roadmap-sub">
+              {ROADMAP_DAYS[activeDay].date} — {ROADMAP_DAYS[activeDay].title}
+            </p>
+            <div className="zine-roadmap-grid">
+              {ROADMAP_DAYS[activeDay].items.map((step) => (
+                <div key={step.label} className="zine-roadmap-card">
+                  <span className="zine-roadmap-time">{step.time}</span>
+                  <h3>{step.label}</h3>
+                  <p>{step.desc}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* 7. Hızlı SSS & Topluluk Çağrı Bandı */}
+          <div className="zine-bottom-split">
+            <section className="zine-section-card">
+              <div className="zine-section-head" style={{ marginBottom: 14 }}>
+                <div>
+                  <span className="eyebrow">Merak Edilenler</span>
+                  <h2>Hızlı SSS</h2>
+                </div>
+                <Link href="/sss" className="btn btn-secondary btn-sm">
+                  Tümü →
+                </Link>
+              </div>
+              <div className="zine-faq-items">
+                {QUICK_FAQS.map((item) => (
+                  <details key={item.q} className="zine-faq-item">
+                    <summary>
+                      <span>{item.q}</span>
+                      <span aria-hidden="true">+</span>
+                    </summary>
+                    <p>{item.a}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
+
+            <aside className="zine-cta-banner">
+              <div>
+                <span className="eyebrow" style={{ background: "#38bdf8", color: "#06142e" }}>
+                  Topluluk
+                </span>
+                <h2>Sözü Sen Al, Gündeme Katıl!</h2>
+                <p>
+                  Anonim düşünceni AnaGossipKutusu&apos;na bırak, çalıştay hakkında geri bildirim paylaş
+                  ya da başvurunu takip et.
+                </p>
+              </div>
+              <div className="zine-cta-actions">
+                <Link href="/anagossip" className="btn btn-primary btn-sm">
+                  💬 AnaGossipKutusu
+                </Link>
+                <Link href="/feedback" className="btn btn-secondary btn-sm">
+                  ⭐ Feedback
+                </Link>
+              </div>
+            </aside>
           </div>
         </div>
       </main>

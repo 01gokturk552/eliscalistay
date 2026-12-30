@@ -2332,3 +2332,430 @@ footer,
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* =========================================================
+   ELİS STUDIO — İÇ SEKMELER & FORMLAR (PROGRAM, KOMİTELER, AYARLAR)
+   ========================================================= */
+.studio-main .admin-panel-box,
+.studio-main .admin-section {
+  background: #ffffff;
+  border: 2.5px solid #06142e;
+  border-radius: 24px;
+  padding: 24px;
+  margin-bottom: 18px;
+  box-shadow: 5px 5px 0 #06142e;
+}
+
+.studio-main .admin-panel-box h2,
+.studio-main .admin-section h2 {
+  font-family: var(--serif-font);
+  font-size: 21px;
+  color: #06142e;
+  margin: 0 0 14px;
+}
+
+.studio-main .admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.studio-main .form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.studio-main .admin-form label,
+.studio-main .admin-section label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--serif-font);
+  font-size: 13px;
+  font-weight: 700;
+  color: #0c2650;
+}
+
+.studio-main .admin-form input:not([type="checkbox"]):not([type="radio"]),
+.studio-main .admin-form select,
+.studio-main .admin-form textarea,
+.studio-main .admin-section input:not([type="checkbox"]):not([type="radio"]),
+.studio-main .admin-section select,
+.studio-main .admin-section textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 14px;
+  border: 2px solid #cbd5e1;
+  background: #f8fbff;
+  color: #06142e;
+  font-family: var(--font);
+  font-size: 14.5px;
+  font-weight: 600;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.studio-main .admin-form input:focus,
+.studio-main .admin-form select:focus,
+.studio-main .admin-form textarea:focus,
+.studio-main .admin-section input:focus,
+.studio-main .admin-section select:focus,
+.studio-main .admin-section textarea:focus {
+  outline: none;
+  border-color: var(--studio-accent);
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.22);
+}
+
+.studio-main .checkbox-row {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 10px !important;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #f0f8ff;
+  border: 2px solid #bae6fd;
+  cursor: pointer;
+}
+
+.studio-main .admin-subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.studio-main .pill-btn {
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 2px solid #06142e;
+  background: #ffffff;
+  color: #06142e;
+  font-family: var(--serif-font);
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 3px 3px 0 #06142e;
+  transition: transform 160ms var(--bounce), background 150ms ease;
+}
+
+.studio-main .pill-btn:hover {
+  background: #e0f2fe;
+  transform: translateY(-2px);
+}
+
+.studio-main .pill-btn.active {
+  background: var(--studio-accent);
+  color: #ffffff;
+}
+
+.studio-main .admin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.studio-main .admin-record {
+  padding: 16px 18px;
+  border-radius: 18px;
+  border: 2px solid #cbd5e1;
+  background: #f8fbff;
+  transition: border-color 150ms ease, transform 180ms var(--bounce);
+}
+
+.studio-main .admin-record:hover {
+  border-color: #06142e;
+  transform: translateY(-2px);
+}
+
+.studio-main .admin-alert {
+  padding: 14px 18px;
+  border-radius: 16px;
+  border: 2px solid #06142e;
+  font-weight: 700;
+  box-shadow: 3px 3px 0 rgba(6, 20, 46, 0.16);
+}
+
+@media (max-width: 760px) {
+  .studio-main .form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   POP ZINE — KOMİTELER VİTRİNİ, 2 GÜNLÜK YOL HARİTASI, SSS & CTA
+   ========================================================= */
+.zine-section-card {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border: var(--pop-border);
+  border-radius: 30px;
+  padding: 28px 26px;
+  box-shadow: 7px 7px 0 var(--navy-deep);
+}
+
+.zine-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.zine-section-head h2 {
+  font-family: var(--serif-font);
+  font-size: clamp(26px, 3.2vw, 34px);
+  margin: 10px 0 4px;
+  color: var(--navy-deep);
+}
+
+.zine-section-head p {
+  margin: 0;
+  color: var(--mono-slate);
+  font-size: 14.5px;
+}
+
+.zine-commissions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.zine-comm-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border-radius: 22px;
+  border: var(--pop-border);
+  background: #f4faff;
+  box-shadow: 4px 4px 0 var(--navy-deep);
+  text-decoration: none;
+  color: var(--navy-deep);
+  transition: transform 220ms var(--bounce), box-shadow 180ms ease;
+}
+
+.zine-comm-card:hover {
+  transform: translate(-2px, -5px) rotate(-0.8deg);
+  box-shadow: 7px 9px 0 var(--sea-core);
+  background: #ffffff;
+}
+
+.zine-comm-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.zine-comm-num {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--navy-deep);
+  color: #ffffff;
+  font-family: var(--serif-font);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.zine-comm-card h3 {
+  font-family: var(--serif-font);
+  font-size: 16.5px;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.zine-comm-card p {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--mono-slate);
+  margin: 0;
+}
+
+.zine-comm-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.zine-comm-topics span {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #dff2ff;
+  border: 1.5px solid var(--navy-deep);
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--navy-deep);
+}
+
+/* 2 Günlük Yol Haritası */
+.zine-day-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.zine-day-btn {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: var(--pop-border);
+  background: #eef8ff;
+  color: var(--navy-deep);
+  font-family: var(--serif-font);
+  font-size: 13.5px;
+  font-weight: 700;
+  box-shadow: 3px 3px 0 var(--navy-deep);
+  cursor: pointer;
+  transition: transform 180ms var(--bounce), background 150ms ease;
+}
+
+.zine-day-btn.active {
+  background: var(--navy-deep);
+  color: #ffffff;
+  box-shadow: 4px 4px 0 var(--sea-bright);
+}
+
+.zine-day-btn:hover {
+  transform: translateY(-2px);
+}
+
+.zine-roadmap-sub {
+  margin: 0 0 16px;
+  font-family: var(--serif-font);
+  font-size: 15px;
+  color: var(--sea-core);
+  font-weight: 700;
+}
+
+.zine-roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.zine-roadmap-card {
+  padding: 20px 18px;
+  border-radius: 22px;
+  border: var(--pop-border);
+  background: #eef8ff;
+  box-shadow: 4px 4px 0 var(--navy-deep);
+}
+
+.zine-roadmap-card:nth-child(2) {
+  background: #dff2ff;
+}
+
+.zine-roadmap-card:nth-child(3) {
+  background: var(--navy-deep);
+  color: #ffffff;
+}
+
+.zine-roadmap-time {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--sea-glow);
+  color: var(--navy-deep);
+  font-family: var(--serif-font);
+  font-size: 11.5px;
+  font-weight: 700;
+  border: 1.5px solid var(--navy-deep);
+  margin-bottom: 10px;
+}
+
+.zine-roadmap-card h3 {
+  font-family: var(--serif-font);
+  font-size: 18px;
+  margin: 0 0 6px;
+  color: inherit;
+}
+
+.zine-roadmap-card p {
+  font-size: 13.5px;
+  line-height: 1.45;
+  margin: 0;
+  opacity: 0.9;
+  color: inherit;
+}
+
+/* Alt SSS + Topluluk Çağrı Bandı */
+.zine-bottom-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.9fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.zine-faq-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.zine-faq-item {
+  border-radius: 18px;
+  border: var(--pop-border);
+  background: #f4faff;
+  padding: 12px 16px;
+}
+
+.zine-faq-item summary {
+  cursor: pointer;
+  font-family: var(--serif-font);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--navy-deep);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.zine-faq-item p {
+  margin: 10px 0 2px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--mono-slate);
+}
+
+.zine-cta-banner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 28px 24px;
+  border-radius: 30px;
+  border: var(--pop-border);
+  background: linear-gradient(145deg, #06142e 0%, #0b2a58 100%);
+  color: #ffffff;
+  box-shadow: 8px 8px 0 var(--sea-bright);
+}
+
+.zine-cta-banner h2 {
+  font-family: var(--serif-font);
+  font-size: clamp(24px, 2.8vw, 30px);
+  line-height: 1.15;
+  margin: 10px 0 8px;
+  color: #ffffff;
+}
+
+.zine-cta-banner p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(226, 240, 255, 0.9);
+}
+
+.zine-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 980px) {
+  .zine-commissions-grid,
+  .zine-roadmap-grid,
+  .zine-bottom-split {
+    grid-template-columns: 1fr;
+  }
+}

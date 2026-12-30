@@ -144,6 +144,23 @@ export async function ensureCurrentCommissions(
 ) {
   if (commissionsSynced) return;
   try {
+    for (const c of defaultCommissions) {
+      await sql`
+        INSERT INTO commissions (slug, name, description, president_name, presidents, topics, sort_order, visible)
+        VALUES (
+          ${c.slug},
+          ${c.name},
+          ${c.description},
+          ${c.presidentName || ""},
+          '[]'::jsonb,
+          ${JSON.stringify(c.topics)}::jsonb,
+          ${c.sortOrder},
+          ${c.visible !== false}
+        )
+        ON CONFLICT (slug) DO NOTHING
+      `;
+    }
+
     await sql`
       UPDATE commissions
       SET
@@ -160,15 +177,15 @@ export async function ensureCurrentCommissions(
           ELSE slug
         END,
         name = CASE sort_order
-          WHEN 1 THEN 'Avrupa Birliği ve Türkiye İlişkileri Komisyonu'
-          WHEN 2 THEN 'Adalet Sistemleri ve Yargı Bağımsızlığı Komisyonu'
-          WHEN 3 THEN 'Hukuk ve Anayasal Düzen Komisyonu'
-          WHEN 4 THEN 'Güvenlik ve Savunma Politikaları Komisyonu'
-          WHEN 5 THEN 'Siyasi Ekonomisi ve İdeolojik Akımlar Komisyonu'
-          WHEN 6 THEN 'İklim Politikaları ve Çevre Hukuku Komisyonu'
-          WHEN 7 THEN 'Dijital Hukuk ve Yapay Zekâ Komisyonu'
-          WHEN 8 THEN 'Bilim, Araştırma ve Yenilik Politikaları Komisyonu'
-          WHEN 9 THEN 'Turizm Ekonomisi ve Bölgesel Kalkınma Komisyonu'
+          WHEN 1 THEN 'Avrupa Birliği ve Türkiye İlişkileri Komitesi'
+          WHEN 2 THEN 'Adalet Sistemleri ve Yargı Bağımsızlığı Komitesi'
+          WHEN 3 THEN 'Hukuk ve Anayasal Düzen Komitesi'
+          WHEN 4 THEN 'Güvenlik ve Savunma Politikaları Komitesi'
+          WHEN 5 THEN 'Siyasi Ekonomisi ve İdeolojik Akımlar Komitesi'
+          WHEN 6 THEN 'İklim Politikaları ve Çevre Hukuku Komitesi'
+          WHEN 7 THEN 'Dijital Hukuk ve Yapay Zekâ Komitesi'
+          WHEN 8 THEN 'Bilim, Araştırma ve Yenilik Politikaları Komitesi'
+          WHEN 9 THEN 'Turizm Ekonomisi ve Bölgesel Kalkınma Komitesi'
           ELSE name
         END,
         description = CASE sort_order

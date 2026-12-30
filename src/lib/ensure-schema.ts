@@ -271,4 +271,38 @@ async function runEnsureCoreTables() {
       created_at timestamptz NOT NULL DEFAULT now()
     )
   `;
+
+  await sql`
+    CREATE TABLE IF NOT EXISTS event_schedule (
+      id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+      day_number integer NOT NULL DEFAULT 1,
+      start_time text NOT NULL DEFAULT '',
+      end_time text NOT NULL DEFAULT '',
+      title text NOT NULL,
+      category text NOT NULL DEFAULT 'oturum',
+      details text NOT NULL DEFAULT '',
+      sort_order integer NOT NULL DEFAULT 0,
+      visible boolean NOT NULL DEFAULT true,
+      created_at timestamptz NOT NULL DEFAULT now()
+    )
+  `;
+
+  await sql`
+    CREATE TABLE IF NOT EXISTS legal_pages (
+      slug text PRIMARY KEY,
+      title text NOT NULL,
+      body text NOT NULL DEFAULT '',
+      updated_at timestamptz NOT NULL DEFAULT now()
+    )
+  `;
+
+  await sql`
+    CREATE TABLE IF NOT EXISTS delegation_members (
+      id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+      application_id uuid NOT NULL REFERENCES applications(id) ON DELETE CASCADE,
+      full_name text NOT NULL,
+      checked_in_at timestamptz,
+      created_at timestamptz NOT NULL DEFAULT now()
+    )
+  `;
 }

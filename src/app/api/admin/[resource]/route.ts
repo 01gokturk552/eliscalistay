@@ -184,7 +184,7 @@ export async function GET(request: Request, context: RouteContext) {
         participationFee: String(rows[0].participation_fee ?? ""),
         delegateFee: Number(rows[0].delegate_fee ?? 850),
         delegationFee: Number(rows[0].delegation_fee ?? 800),
-        paymentDeadline: rows[0].payment_deadline ? String(rows[0].payment_deadline).slice(0,10) : "2027-06-19",
+        paymentDeadline: rows[0].payment_deadline ? String(rows[0].payment_deadline).slice(0,10) : "",
         includedServices: String(rows[0].included_services ?? ""),
         paymentMethods: String(rows[0].payment_methods ?? ""),
         refundPolicy: String(rows[0].refund_policy ?? ""),
