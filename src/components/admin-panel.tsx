@@ -1462,7 +1462,7 @@ export default function AdminPanel({
                   </label>
                   <label>
                     Slug (URL)
-                    <input name="slug" defaultValue={editingCommission?.slug || ""} required placeholder="ornek-komisyon" />
+                    <input name="slug" defaultValue={editingCommission?.slug || ""} required placeholder="ornek-komite" />
                   </label>
                   <label>
                     Sıra

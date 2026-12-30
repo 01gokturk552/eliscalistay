@@ -20,7 +20,7 @@ function validatePresidentsInput(raw: unknown): CommissionPresident[] | null {
     const role =
       typeof obj.role === "string" && obj.role.trim()
         ? obj.role.trim()
-        : "Komisyon Başkanı";
+        : "Komite Başkanı";
     const imageUrl = typeof obj.imageUrl === "string" ? obj.imageUrl.trim() : "";
 
     if (!firstName || firstName.length > 60 || lastName.length > 60 || role.length > 80) {
@@ -42,7 +42,7 @@ export async function PATCH(
   if (!access.ok) {
     return jsonError(access.message, access.status);
   }
-  if (!access.canManageContent) return jsonError("Komisyon yönetme yetkiniz yok.", 403);
+  if (!access.canManageContent) return jsonError("Komite yönetme yetkiniz yok.", 403);
 
   const { id } = await params;
   const body = await request.json();
@@ -70,7 +70,7 @@ export async function PATCH(
     parsedPresidents = validatePresidentsInput(presidents);
     if (parsedPresidents === null) {
       return NextResponse.json(
-        { error: "Komisyon başkanları geçersiz (en fazla 3 başkan eklenebilir)." },
+        { error: "Komite başkanları geçersiz (en fazla 3 başkan eklenebilir)." },
         { status: 400 },
       );
     }
@@ -144,7 +144,7 @@ export async function DELETE(
   if (!access.ok) {
     return jsonError(access.message, access.status);
   }
-  if (!access.canManageContent) return jsonError("Komisyon yönetme yetkiniz yok.", 403);
+  if (!access.canManageContent) return jsonError("Komite yönetme yetkiniz yok.", 403);
 
   const { id } = await params;
   const sql = neon(process.env.DATABASE_URL!);

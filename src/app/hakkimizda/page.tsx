@@ -70,7 +70,7 @@ export default function HakkimizdaPage() {
 
           <section className="section-block" style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
             <Link href="/basvuru" className="btn btn-primary">Başvuru Yap</Link>
-            <Link href="/komisyonlar" className="btn btn-secondary">Komisyonları İncele</Link>
+            <Link href="/komisyonlar" className="btn btn-secondary">Komiteleri İncele</Link>
           </section>
         </div>
       </main>

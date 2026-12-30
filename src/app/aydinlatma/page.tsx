@@ -34,7 +34,7 @@ export default function AydinlatmaPage() {
               Bu aydınlatma metni; gençleri akademik tartışma, araştırma,
               diplomasi ve müzakere etrafında bir araya getiren{" "}
               <strong>ELİS Çalıştay</strong> kapsamında yürütülen delege,
-              delegasyon ve ekip başvuruları, komisyon çalışmaları, etkinlik
+              delegasyon ve ekip başvuruları, komite çalışmaları, etkinlik
               katılımı ve giriş doğrulama işlemleri ile fotoğraf/video
               kayıtları, geri bildirim formu ve paylaşım alanı (
               <em>AnaGossipKutusu</em>) süreçlerinde işlenen kişisel veriler
@@ -79,14 +79,14 @@ export default function AydinlatmaPage() {
                 göstermek üzere:
                 <ul>
                   <li>
-                    <em>Delege Başvurusu:</em> 1. ve 2. komisyon tercihleri,
+                    <em>Delege Başvurusu:</em> 1. ve 2. komite tercihleri,
                     motivasyon metni, önceki deneyimler (varsa), referans
                     (varsa) ve ek notlar.
                   </li>
                   <li>
                     <em>Delegasyon Başvurusu:</em> Katılımcı sayısı (5–20 kişi),
                     delegasyon listesindeki her katılımcının ad-soyad, okul/kurum,
-                    sınıf, e-posta, telefon, komisyon tercihleri ve deneyim
+                    sınıf, e-posta, telefon, komite tercihleri ve deneyim
                     bilgileri; referans (varsa) ve ek notlar.
                   </li>
                   <li>
@@ -96,7 +96,7 @@ export default function AydinlatmaPage() {
                     <em>Press Ekibi</em>, <em>Akademi Ekibi</em>), motivasyon
                     metni ve departmana özgü yanıtlar (deneyim, müsaitlik,
                     teknik araçlar, ekip içi senaryo yanıtları, kamera bilgisi,
-                    örnek fotoğraf bağlantısı veya komisyon tercihleri).
+                    örnek fotoğraf bağlantısı veya komite tercihleri).
                   </li>
                 </ul>
               </li>
@@ -110,7 +110,7 @@ export default function AydinlatmaPage() {
                 <strong>Görsel ve İşitsel Kayıtlar:</strong> Etkinlik günü kapı
                 giriş doğrulama sürecinde görevli ekip tarafından başvuru
                 kaydıyla eşleştirilerek alınabilen referans doğrulama fotoğrafı;
-                çalıştay oturumları, komisyon çalışmaları ve etkinlik alanında
+                çalıştay oturumları, komite çalışmaları ve etkinlik alanında
                 çekilen fotoğraf ve video kayıtları.
               </li>
               <li>
@@ -168,7 +168,7 @@ export default function AydinlatmaPage() {
                 üyeleriyle bilgilendirme ve organizasyon iletişimi kurulması,
               </li>
               <li>
-                Komisyon atamalarının yapılması ve akademik program süreçlerinin
+                Komite atamalarının yapılması ve akademik program süreçlerinin
                 yürütülmesi,
               </li>
               <li>

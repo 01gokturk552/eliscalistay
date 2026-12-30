@@ -65,7 +65,7 @@ const coverMap: Record<string, CommissionCover> = {
 const fallbackCover: CommissionCover = {
   tone: "#f5f5f5",
   accent: "#171717",
-  kicker: "Akademik Komisyon",
+  kicker: "Akademik Komite",
   roman: "·",
 };
 

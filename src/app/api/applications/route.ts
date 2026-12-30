@@ -52,7 +52,7 @@ export async function POST(request: Request) {
       const delegationPreferences = delegationMembers.flatMap((member) => [member.firstCommission, member.secondCommission]).filter(Boolean);
       if ([...individualPreferences, ...delegationPreferences].some((name) => !allowedCommissionNames.has(name))) {
         outcome = "invalid";
-        return Response.json({ error: "Komisyon tercihlerinden biri güncel listede bulunmuyor. Lütfen tercihlerinizi yenileyip tekrar gönderin." }, { status: 400 });
+        return Response.json({ error: "Komite tercihlerinden biri güncel listede bulunmuyor. Lütfen tercihlerinizi yenileyip tekrar gönderin." }, { status: 400 });
       }
     }
     await ensureApplicationControlsSchema(sql);

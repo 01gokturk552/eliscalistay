@@ -125,7 +125,7 @@ export default async function CommissionPage({
                       </div>
                       <div className="commission-president-info">
                         <h3>{fullName}</h3>
-                        <span>{pres.role || "Komisyon Başkanı"}</span>
+                        <span>{pres.role || "Komite Başkanı"}</span>
                       </div>
                     </article>
                   );

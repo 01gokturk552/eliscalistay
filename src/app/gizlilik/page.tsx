@@ -100,7 +100,7 @@ export default function GizlilikPage() {
               <li>
                 <strong>Delegasyon Başvuru Bilgileri:</strong> Katılımcı
                 sayısı (5–20), delegasyon listesindeki üyelerin ad-soyad,
-                okul/kurum, sınıf, e-posta, telefon, komisyon tercihleri ve
+                okul/kurum, sınıf, e-posta, telefon, komite tercihleri ve
                 deneyim bilgileri ile isteğe bağlı besin alerjisi, referans ve
                 ek notlar.
               </li>
@@ -111,7 +111,7 @@ export default function GizlilikPage() {
                 <em>Press Ekibi</em>, <em>Akademi Ekibi</em>), motivasyon metni
                 ve departmana özgü yanıtlar (deneyim, müsaitlik, teknik araçlar,
                 ekip içi senaryo yanıtları, kamera bilgisi, örnek fotoğraf
-                bağlantısı veya komisyon tercihleri).
+                bağlantısı veya komite tercihleri).
               </li>
               <li>
                 <strong>Komisyon ve Etkinlik Katılım Bilgileri:</strong>{" "}
@@ -135,7 +135,7 @@ export default function GizlilikPage() {
               <li>
                 <strong>Fotoğraf ve Video Kayıtları:</strong> Etkinlik günü
                 giriş doğrulama için alınabilen referans fotoğrafı ile çalıştay
-                oturumları ve komisyon çalışmaları sırasında çekilen fotoğraf ve
+                oturumları ve komite çalışmaları sırasında çekilen fotoğraf ve
                 video kayıtları.
               </li>
             </ul>
@@ -163,7 +163,7 @@ export default function GizlilikPage() {
                 üyeleriyle iletişim kurulması,
               </li>
               <li>
-                Komisyon atamalarının ve akademik program süreçlerinin
+                Komite atamalarının ve akademik program süreçlerinin
                 yürütülmesi,
               </li>
               <li>

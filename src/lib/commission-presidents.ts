@@ -70,7 +70,7 @@ export function parseCommissionPresidents(
     const role =
       typeof obj.role === "string" && obj.role.trim()
         ? obj.role.trim()
-        : "Komisyon Başkanı";
+        : "Komite Başkanı";
     const imageUrl =
       typeof obj.imageUrl === "string" && isValidImageUrlOrData(obj.imageUrl.trim())
         ? obj.imageUrl.trim()
@@ -99,7 +99,7 @@ export function parseCommissionPresidents(
       return {
         firstName,
         lastName,
-        role: "Komisyon Başkanı",
+        role: "Komite Başkanı",
         imageUrl: "",
       };
     });

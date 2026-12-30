@@ -141,7 +141,7 @@ export default function AkademiPanel({ email, name }: AkademiPanelProps) {
             {!loading && (
               <div className="admin-record-list">
                 <h3>Komiteler ({commissions.length})</h3>
-                {commissions.length === 0 && <p>Henüz komisyon eklenmedi.</p>}
+                {commissions.length === 0 && <p>Henüz komite eklenmedi.</p>}
                 {commissions.map((item) => (
                   <article className="admin-record" key={item.id}>
                     <div className="application-record-main">

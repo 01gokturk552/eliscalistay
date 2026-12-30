@@ -91,7 +91,7 @@ export default function EkipPage() {
             <span className="eyebrow">Ekibimiz</span>
             <h1>Organizasyon Şeması</h1>
             <p className="page-lead">
-              ELİS ÇALIŞTAY yönetim kademeleri ve akademik komisyon başkanları.
+              ELİS ÇALIŞTAY yönetim kademeleri ve akademik komite başkanları.
               Ekibimize katılmak için{" "}
               <Link href="/basvuru/ekip" style={{ color: "var(--ink)", textDecoration: "underline", textUnderlineOffset: 3 }}>
                 ekip başvuru sayfasını

@@ -16,7 +16,7 @@ export type ProgramEntry = {
 const categoryLabels: Record<string, string> = {
   opening: "Açılış",
   conference: "Konferans",
-  committee: "Komisyon Çalışması",
+  committee: "Komite Çalışması",
   meal: "Yemek",
   break: "Mola",
   closing: "Kapanış",

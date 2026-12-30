@@ -176,12 +176,12 @@ export const applicationDepartments: Record<ApplicationDepartmentId, Application
   },
   DELEGE: {
     name: "Delege",
-    description: "Bireysel delege olarak komisyon tercihlerinle başvur.",
+    description: "Bireysel delege olarak komite tercihlerinle başvur.",
     fields: [
       { key: "phone", label: "Telefon numaranız? (05** *** ** ** formatında yazınız.)", type: "tel", required: true, maxLength: 20 },
       { key: "grade", label: "Kaçıncı sınıfsınız?", type: "select", required: true, maxLength: 30, options: ["Hazırlık", "9", "10", "11", "12", "Mezun"] },
-      { key: "firstCommission", label: "1. Komisyon Tercihiniz", type: "select", required: true, maxLength: 120, options: ["Avrupa Birliği ve Türkiye İlişkileri Komisyonu", "Adalet Sistemleri ve Yargı Bağımsızlığı Komisyonu", "Hukuk ve Anayasal Düzen Komisyonu", "Güvenlik ve Savunma Politikaları Komisyonu", "Siyasi Ekonomisi ve İdeolojik Akımlar Komisyonu", "İklim Politikaları ve Çevre Hukuku Komisyonu", "Dijital Hukuk ve Yapay Zekâ Komisyonu", "Bilim, Araştırma ve Yenilik Politikaları Komisyonu", "Turizm Ekonomisi ve Bölgesel Kalkınma Komisyonu"] },
-      { key: "secondCommission", label: "2. Komisyon Tercihiniz", type: "select", required: true, maxLength: 120, options: ["Avrupa Birliği ve Türkiye İlişkileri Komisyonu", "Adalet Sistemleri ve Yargı Bağımsızlığı Komisyonu", "Hukuk ve Anayasal Düzen Komisyonu", "Güvenlik ve Savunma Politikaları Komisyonu", "Siyasi Ekonomisi ve İdeolojik Akımlar Komisyonu", "İklim Politikaları ve Çevre Hukuku Komisyonu", "Dijital Hukuk ve Yapay Zekâ Komisyonu", "Bilim, Araştırma ve Yenilik Politikaları Komisyonu", "Turizm Ekonomisi ve Bölgesel Kalkınma Komisyonu"] },
+      { key: "firstCommission", label: "1. Komite Tercihiniz", type: "select", required: true, maxLength: 120, options: ["Avrupa Birliği ve Türkiye İlişkileri Komitesi", "Adalet Sistemleri ve Yargı Bağımsızlığı Komitesi", "Hukuk ve Anayasal Düzen Komitesi", "Güvenlik ve Savunma Politikaları Komitesi", "Siyasi Ekonomisi ve İdeolojik Akımlar Komitesi", "İklim Politikaları ve Çevre Hukuku Komitesi", "Dijital Hukuk ve Yapay Zekâ Komitesi", "Bilim, Araştırma ve Yenilik Politikaları Komitesi", "Turizm Ekonomisi ve Bölgesel Kalkınma Komitesi"] },
+      { key: "secondCommission", label: "2. Komite Tercihiniz", type: "select", required: true, maxLength: 120, options: ["Avrupa Birliği ve Türkiye İlişkileri Komitesi", "Adalet Sistemleri ve Yargı Bağımsızlığı Komitesi", "Hukuk ve Anayasal Düzen Komitesi", "Güvenlik ve Savunma Politikaları Komitesi", "Siyasi Ekonomisi ve İdeolojik Akımlar Komitesi", "İklim Politikaları ve Çevre Hukuku Komitesi", "Dijital Hukuk ve Yapay Zekâ Komitesi", "Bilim, Araştırma ve Yenilik Politikaları Komitesi", "Turizm Ekonomisi ve Bölgesel Kalkınma Komitesi"] },
       { key: "experience", label: "Daha önceki deneyimleriniz? (varsa)", type: "textarea", required: false, maxLength: 1200 },
       { key: "reference", label: "Referans (varsa)", type: "text", required: false, maxLength: 300 },
       { key: "allergy", label: "Herhangi bir alerjiniz var mı?", type: "textarea", required: false, maxLength: 500 },
@@ -235,11 +235,11 @@ export const applicationDepartments: Record<ApplicationDepartmentId, Application
   },
   AKADEMI: {
     name: "Akademi Ekibi",
-    description: "Komisyon tercihlerinde delege deneyimine katkı ver.",
+    description: "Komite tercihlerinde delege deneyimine katkı ver.",
     fields: [
       { key: "experience", label: "Deneyimleriniz nelerdir? (En az 2 adet)", type: "textarea", required: true, minLength: 10, maxLength: 1200 },
-      { key: "firstCommission", label: "1. Komisyon Tercihleriniz", type: "select", required: true, maxLength: 150, options: ["Avrupa Birliği ve Türkiye İlişkileri Komisyonu", "Adalet Sistemleri ve Yargı Bağımsızlığı Komisyonu", "Hukuk ve Anayasal Düzen Komisyonu", "Güvenlik ve Savunma Politikaları Komisyonu", "Siyasi Ekonomisi ve İdeolojik Akımlar Komisyonu", "İklim Politikaları ve Çevre Hukuku Komisyonu", "Dijital Hukuk ve Yapay Zekâ Komisyonu", "Bilim, Araştırma ve Yenilik Politikaları Komisyonu", "Turizm Ekonomisi ve Bölgesel Kalkınma Komisyonu"] },
-      { key: "secondCommission", label: "2. Komisyon Tercihleriniz", type: "select", required: true, maxLength: 150, options: ["Avrupa Birliği ve Türkiye İlişkileri Komisyonu", "Adalet Sistemleri ve Yargı Bağımsızlığı Komisyonu", "Hukuk ve Anayasal Düzen Komisyonu", "Güvenlik ve Savunma Politikaları Komisyonu", "Siyasi Ekonomisi ve İdeolojik Akımlar Komisyonu", "İklim Politikaları ve Çevre Hukuku Komisyonu", "Dijital Hukuk ve Yapay Zekâ Komisyonu", "Bilim, Araştırma ve Yenilik Politikaları Komisyonu", "Turizm Ekonomisi ve Bölgesel Kalkınma Komisyonu"] },
+      { key: "firstCommission", label: "1. Komite Tercihleriniz", type: "select", required: true, maxLength: 150, options: ["Avrupa Birliği ve Türkiye İlişkileri Komitesi", "Adalet Sistemleri ve Yargı Bağımsızlığı Komitesi", "Hukuk ve Anayasal Düzen Komitesi", "Güvenlik ve Savunma Politikaları Komitesi", "Siyasi Ekonomisi ve İdeolojik Akımlar Komitesi", "İklim Politikaları ve Çevre Hukuku Komitesi", "Dijital Hukuk ve Yapay Zekâ Komitesi", "Bilim, Araştırma ve Yenilik Politikaları Komitesi", "Turizm Ekonomisi ve Bölgesel Kalkınma Komitesi"] },
+      { key: "secondCommission", label: "2. Komite Tercihleriniz", type: "select", required: true, maxLength: 150, options: ["Avrupa Birliği ve Türkiye İlişkileri Komitesi", "Adalet Sistemleri ve Yargı Bağımsızlığı Komitesi", "Hukuk ve Anayasal Düzen Komitesi", "Güvenlik ve Savunma Politikaları Komitesi", "Siyasi Ekonomisi ve İdeolojik Akımlar Komitesi", "İklim Politikaları ve Çevre Hukuku Komitesi", "Dijital Hukuk ve Yapay Zekâ Komitesi", "Bilim, Araştırma ve Yenilik Politikaları Komitesi", "Turizm Ekonomisi ve Bölgesel Kalkınma Komitesi"] },
       { key: "extra", label: "Eklemek istedikleriniz?", type: "textarea", required: false, maxLength: 2000 },
     ],
   },

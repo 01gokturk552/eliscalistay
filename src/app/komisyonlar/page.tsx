@@ -8,7 +8,7 @@ import { getCommissionCover } from "@/lib/commission-covers";
 import { getPresidentFullName, parseCommissionPresidents } from "@/lib/commission-presidents";
 
 export const metadata: Metadata = {
-  title: "Komisyonlar",
+  title: "Komiteler",
   description: "ELİS “SORGULAMA” ÇALIŞTAYI 2027 akademik komisyonları ve çalışma başlıkları.",
 };
 export const dynamic = "force-dynamic";
@@ -56,7 +56,7 @@ export default async function KomisyonlarPage() {
         <div className="app-container">
           <header className="page-header">
             <span className="eyebrow eyebrow-accent">Komisyonlar</span>
-            <h1>{commissions.length} Akademik Komisyon</h1>
+            <h1>{commissions.length} Akademik Komite</h1>
             <p className="page-lead">
               Her komisyonun çalışma başlıklarını, konusunu ve gündem maddelerini görmek için ilgili kapağa tıklayın.
             </p>
@@ -111,7 +111,7 @@ export default async function KomisyonlarPage() {
                         {presidents.map(getPresidentFullName).filter(Boolean).join(", ")}
                       </p>
                     )}
-                    <span className="quick-link-arrow">Komisyonu İncele →</span>
+                    <span className="quick-link-arrow">Komitesi İncele →</span>
                   </div>
                 </Link>
               );

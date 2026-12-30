@@ -87,7 +87,7 @@ export function CommissionPresidentsEditor({
 
   function addPresident() {
     if (presidents.length >= 3) {
-      onError("Bir komisyona en fazla 3 başkan eklenebilir.");
+      onError("Bir komiteye en fazla 3 başkan eklenebilir.");
       return;
     }
     onChange([
@@ -95,7 +95,7 @@ export function CommissionPresidentsEditor({
       {
         firstName: "",
         lastName: "",
-        role: presidents.length === 0 ? "Komisyon Başkanı" : "Eş Başkan",
+        role: presidents.length === 0 ? "Komite Başkanı" : "Eş Başkan",
         imageUrl: "",
       },
     ]);
@@ -138,9 +138,9 @@ export function CommissionPresidentsEditor({
     <div className="admin-presidents-box">
       <div className="admin-presidents-header">
         <div>
-          <strong>Komisyon Başkanları ({presidents.length}/3)</strong>
+          <strong>Komite Başkanları ({presidents.length}/3)</strong>
           <p className="admin-record-meta" style={{ margin: "2px 0 0" }}>
-            Her komisyona 1, 2 veya en fazla 3 başkan atanabilir.
+            Her komiteye 1, 2 veya en fazla 3 başkan atanabilir.
           </p>
         </div>
         <button
@@ -227,7 +227,7 @@ export function CommissionPresidentsEditor({
                     <input
                       value={pres.role}
                       onChange={(e) => updateField(index, "role", e.target.value)}
-                      placeholder="Örn: Komisyon Başkanı"
+                      placeholder="Örn: Komite Başkanı"
                     />
                   </label>
                   <label>
@@ -276,7 +276,7 @@ export function CommissionPresidentsEditor({
 /* =========================================================
    2. DEDICATED "EKİP BAŞKANLARINI DÜZENLE" PANEL
    ========================================================= */
-const LEADER_PRESETS = ["GK", "Genel Sekreter", "Orga Başkanı", "Komisyonlar Koordinatörü"];
+const LEADER_PRESETS = ["GK", "Genel Sekreter", "Orga Başkanı", "Komiteler Koordinatörü"];
 
 export function TeamLeadersEditor({
   team,

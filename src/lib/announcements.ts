@@ -13,7 +13,7 @@ export const MAIN_ANNOUNCEMENT_CATEGORIES: AnnouncementCategoryOption[] = [
   { id: "delegasyon", label: "Delegasyon Duyuruları", shortLabel: "Delegasyon", group: "main" },
   { id: "ekip", label: "Ekip Duyuruları", shortLabel: "Ekip", group: "main" },
   { id: "akademik", label: "Akademik Kadro Duyuruları", shortLabel: "Akademik Kadro", group: "main" },
-  { id: "komisyon", label: "Komisyon Duyuruları", shortLabel: "Komisyonlar", group: "main" },
+  { id: "komisyon", label: "Komite Duyuruları", shortLabel: "Komiteler", group: "main" },
 ];
 
 const NON_DEPARTMENT_IDS = new Set(["DELEGE", "DELEGASYON"]);
