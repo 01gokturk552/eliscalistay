@@ -27,7 +27,7 @@ export default function HeroSection() {
       </div>
 
       <div className="hero-content">
-        <p className="hero-eyebrow">ELİS “SORGULAMA” ÇALIŞTAYI 2027</p>
+        <p className="hero-eyebrow">Elis Sorgulama Çalıştayı 2027</p>
         <h1>
           ELİS
           <span>ÇALIŞTAY</span>

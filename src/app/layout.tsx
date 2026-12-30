@@ -9,12 +9,12 @@ import "./org-chart.css";
 import "./announcements.css";
 
 export const metadata: Metadata = {
-  title: { default: "ELİS “SORGULAMA” ÇALIŞTAYI 2027", template: "%s | ELİS ÇALIŞTAY" },
+  title: { default: "Elis Sorgulama Çalıştayı 2027", template: "%s | Elis Sorgulama Çalıştayı 2027" },
   description:
-    "ELİS “SORGULAMA” ÇALIŞTAYI 2027, gençleri akademik tartışma, araştırma, sorgulama ve fikir üretimi etrafında bir araya getiren çalıştaydır.",
+    "Elis Sorgulama Çalıştayı 2027, gençleri akademik tartışma, araştırma, sorgulama ve fikir üretimi etrafında bir araya getiren çalıştaydır.",
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://eliscalistay.vercel.app"),
   openGraph: {
-    title: "ELİS “SORGULAMA” ÇALIŞTAYI 2027",
+    title: "Elis Sorgulama Çalıştayı 2027",
     description: "Sorgulama - Akademik Tartışma, Araştırma ve Çalıştay Platformu",
     images: ["/elis-calistay-logo.png"],
     locale: "tr_TR",

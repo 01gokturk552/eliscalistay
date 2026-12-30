@@ -21,7 +21,7 @@ export default async function KatilimPage() {
       <main className="section-wrap page-hero">
         <div className="section-label">
           <span>KATILIM</span>
-          <span>ELİS “SORGULAMA” ÇALIŞTAYI 2027</span>
+          <span>Elis Sorgulama Çalıştayı 2027</span>
         </div>
         <div className="page-heading">
           <div>
