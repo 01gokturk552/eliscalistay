@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { usePublicSiteData } from "@/components/use-public-site";
+import { isApplicationTypeOpen } from "@/lib/application-controls";
 
 type NavItem = {
   href: string;
@@ -311,9 +312,11 @@ export function SiteHeader() {
 }
 
 export function SiteFooter() {
-  const { site } = usePublicSiteData();
+  const { site, siteLoading } = usePublicSiteData();
   const instagramUrl = site.settings.instagramUrl || "https://www.instagram.com/eliscalistay/";
   const contactEmail = "info@elisulusalforum.com.tr";
+  const delegateOpen = !siteLoading && isApplicationTypeOpen(site.settings, "delegate");
+  const teamOpen = !siteLoading && isApplicationTypeOpen(site.settings, "team");
 
   return (
     <footer className="site-footer">
@@ -349,8 +352,20 @@ export function SiteFooter() {
           </div>
           <div className="footer-col">
             <span className="footer-col-title">Katılım</span>
-            <Link href="/basvuru/delege">Delege Başvurusu</Link>
-            <Link href="/basvuru/ekip">Ekip Başvurusu</Link>
+            {delegateOpen ? (
+              <Link href="/basvuru/delege">Delege Başvurusu</Link>
+            ) : (
+              <span className="footer-link-closed" aria-disabled="true">
+                {siteLoading ? "Delege Başvurusu" : "Delege Başvurusu (Kapalı)"}
+              </span>
+            )}
+            {teamOpen ? (
+              <Link href="/basvuru/ekip">Ekip Başvurusu</Link>
+            ) : (
+              <span className="footer-link-closed" aria-disabled="true">
+                {siteLoading ? "Ekip Başvurusu" : "Ekip Başvurusu (Kapalı)"}
+              </span>
+            )}
             <Link href="/feedback">Feedback</Link>
             <Link href="/anagossip">AnaGossipKutusu</Link>
           </div>

@@ -108,9 +108,12 @@ import {
   getAnnouncementExcerpt,
   isRecentAnnouncement,
 } from "@/lib/announcements";
+import { isApplicationTypeOpen } from "@/lib/application-controls";
 
 export default function PublicHome() {
-  const { site } = usePublicSiteData();
+  const { site, siteLoading } = usePublicSiteData();
+  const delegateOpen = !siteLoading && isApplicationTypeOpen(site.settings, "delegate");
+  const teamOpen = !siteLoading && isApplicationTypeOpen(site.settings, "team");
   const targetMs = useMemo(
     () => parseEventTimestamp(site.settings.eventDate),
     [site.settings.eventDate],
@@ -150,14 +153,26 @@ export default function PublicHome() {
             </p>
 
             <div className="home-actions bento-hero-actions">
-              <Link href="/basvuru/delege" className="btn btn-primary btn-arrow">
-                <span>Delege Başvurusu</span>
-                <span className="btn-arrow-icon" aria-hidden="true">→</span>
-              </Link>
-              <Link href="/basvuru/ekip" className="btn btn-secondary btn-arrow">
-                <span>Ekip Başvurusu</span>
-                <span className="btn-arrow-icon" aria-hidden="true">→</span>
-              </Link>
+              {delegateOpen ? (
+                <Link href="/basvuru/delege" className="btn btn-primary btn-arrow">
+                  <span>Delege Başvurusu</span>
+                  <span className="btn-arrow-icon" aria-hidden="true">→</span>
+                </Link>
+              ) : (
+                <span className="btn is-closed" aria-disabled="true">
+                  <span>{siteLoading ? "Delege Başvurusu" : "Delege Başvurusu (Kapalı)"}</span>
+                </span>
+              )}
+              {teamOpen ? (
+                <Link href="/basvuru/ekip" className="btn btn-secondary btn-arrow">
+                  <span>Ekip Başvurusu</span>
+                  <span className="btn-arrow-icon" aria-hidden="true">→</span>
+                </Link>
+              ) : (
+                <span className="btn is-closed" aria-disabled="true">
+                  <span>{siteLoading ? "Ekip Başvurusu" : "Ekip Başvurusu (Kapalı)"}</span>
+                </span>
+              )}
             </div>
 
             <div className="home-meta-row bento-hero-meta">
