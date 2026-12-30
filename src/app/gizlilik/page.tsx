@@ -134,7 +134,7 @@ export default function GizlilikPage() {
               </li>
               <li>
                 <strong>Fotoğraf ve Video Kayıtları:</strong> Etkinlik günü
-                giriş doğrulama için alınabilen referans fotoğrafı ile forum
+                giriş doğrulama için alınabilen referans fotoğrafı ile çalıştay
                 oturumları ve komisyon çalışmaları sırasında çekilen fotoğraf ve
                 video kayıtları.
               </li>
@@ -298,7 +298,7 @@ export default function GizlilikPage() {
           <div className="content-block">
             <h2>08 – Fotoğraf ve Video Kayıtları</h2>
             <p>
-              ELİS Çalıştay etkinliklerinde, forum atmosferini ve akademik
+              ELİS Çalıştay etkinliklerinde, çalıştay atmosferini ve akademik
               çalışmaları belgelemek amacıyla fotoğraf ve video çekimleri
               yapılabilir. Etkinlik günü kapı giriş doğrulama sürecinde
               alınabilen referans doğrulama fotoğrafları yalnızca güvenlik ve
@@ -329,14 +329,14 @@ export default function GizlilikPage() {
               <br />
               <strong>İnternet Sitesi:</strong>{" "}
               <a
-                href="https://www.elisulusalforum.com.tr/"
+                href="https://eliscalistay.vercel.app/"
                 target="_blank"
                 rel="noreferrer"
               >
-                https://www.elisulusalforum.com.tr/
+                https://eliscalistay.vercel.app/
               </a>
               <br />
-              <strong>Instagram:</strong> @elisulusalforum
+              <strong>Instagram:</strong> @eliscalistay
             </p>
             <p>
               6698 sayılı KVKK kapsamındaki haklarınız ve veri işleme

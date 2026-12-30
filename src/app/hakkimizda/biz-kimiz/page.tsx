@@ -18,7 +18,7 @@ export default function BizKimizPage() {
             <span className="eyebrow">Hakkımızda / 01</span>
             <h1>Biz Kimiz?</h1>
             <p className="page-lead">
-              Gençlerin akademik disiplin çerçevesinde bir araya geldiği, araştırmaya ve müzakereye dayalı ulusal bir forum.
+              Gençlerin akademik disiplin çerçevesinde bir araya geldiği, araştırmaya, sorgulamaya ve müzakereye dayalı bir çalıştay.
             </p>
           </header>
 

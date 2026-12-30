@@ -5,7 +5,7 @@ import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 
 export const metadata: Metadata = {
   title: "Sıkça Sorulan Sorular",
-  description: "ELİS ÇALIŞTAY başvuru ve forum hakkında sıkça sorulan sorular.",
+  description: "ELİS ÇALIŞTAY başvuru ve çalıştay hakkında sıkça sorulan sorular.",
 };
 export const dynamic = "force-dynamic";
 
@@ -13,10 +13,10 @@ export default async function SssPage() {
   const { settings } = await getPublicSiteData();
   const faq = [
     ["ELİS ÇALIŞTAY nedir?", "Gençleri akademik tartışma, araştırma, diplomasi, müzakere ve fikir üretimi etrafında bir araya getiren çalıştaydır."],
-    ["2027 teması nedir?", "Europe: Avrupa'yı tarih, kültür, diplomasi, hukuk, ekonomi, siyaset ve uluslararası ilişkiler açısından ele alıyoruz."],
-    ["Kimler başvurabilir?", "Forum delege katılımı akademik tartışma ve diplomasiye ilgi duyan gençlere yöneliktir. Ekip başvurularında departman koşullarını başvuru sayfasında görebilirsin."],
+    ["2027 teması nedir?", "Sorgulama: Tarih, kültür, diplomasi, hukuk, ekonomi, siyaset ve uluslararası ilişkiler alanındaki yerleşik kabulleri eleştirel bakış açısıyla ve kanıta dayalı olarak yeniden ele alıyoruz."],
+    ["Kimler başvurabilir?", "Çalıştay delege katılımı akademik tartışma, sorgulama ve diplomasiye ilgi duyan gençlere yöneliktir. Ekip başvurularında departman koşullarını başvuru sayfasında görebilirsin."],
     ["Etkinlik ne zaman ve nerede?", `${settings.eventDate} · ${settings.venue}`],
-    ["Delege ve delegasyon ücreti ne kadar?", `Bireysel delege ücreti ${settings.delegateFee} TL, okul/kurum delegasyon ücreti ${settings.delegationFee} TL'dir. Ücrete dahil olanlar: ${settings.includedServices || "Forum öncesinde duyurulacaktır."}`],
+    ["Delege ve delegasyon ücreti ne kadar?", `Bireysel delege ücreti ${settings.delegateFee} TL, okul/kurum delegasyon ücreti ${settings.delegationFee} TL'dir. Ücrete dahil olanlar: ${settings.includedServices || "Çalıştay öncesinde duyurulacaktır."}`],
     ["Ödemeyi ne zaman yapmalıyım?", `${settings.paymentDeadline || settings.paymentMethods || "Ödeme bilgileri kabul bildirimiyle paylaşılır."} Ödeme, başvuru kabul edildikten sonra yapılır.`],
     ["Başvurum kabul edilince nasıl haber alırım?", "Başvuruda verdiğin e-posta adresini takip et. Kabul bildirimi ve ödeme adımları bu adrese gönderilir."],
     ["İade koşulları nelerdir?", settings.refundPolicy || "İptal ve iade koşulları kabul bildirimiyle paylaşılır."],

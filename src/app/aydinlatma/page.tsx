@@ -5,7 +5,7 @@ import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 export const metadata: Metadata = {
   title: "KVKK Aydınlatma Metni | ELİS Çalıştay",
   description:
-    "ELİS Çalıştay delege, delegasyon ve ekip başvuruları, forum katılımı, geri bildirim ve paylaşım süreçleri kapsamında 6698 sayılı KVKK uyarınca hazırlanan aydınlatma metni taslağı.",
+    "ELİS Çalıştay delege, delegasyon ve ekip başvuruları, çalıştay katılımı, geri bildirim ve paylaşım süreçleri kapsamında 6698 sayılı KVKK uyarınca hazırlanan aydınlatma metni taslağı.",
 };
 
 export default function AydinlatmaPage() {
@@ -110,7 +110,7 @@ export default function AydinlatmaPage() {
                 <strong>Görsel ve İşitsel Kayıtlar:</strong> Etkinlik günü kapı
                 giriş doğrulama sürecinde görevli ekip tarafından başvuru
                 kaydıyla eşleştirilerek alınabilen referans doğrulama fotoğrafı;
-                forum oturumları, komisyon çalışmaları ve etkinlik alanında
+                çalıştay oturumları, komisyon çalışmaları ve etkinlik alanında
                 çekilen fotoğraf ve video kayıtları.
               </li>
               <li>
@@ -180,7 +180,7 @@ export default function AydinlatmaPage() {
               </li>
               <li>
                 Geri bildirimlerin ve paylaşım alanı moderasyonunun yürütülerek
-                forum kalitesinin geliştirilmesi,
+                çalıştay kalitesinin geliştirilmesi,
               </li>
               <li>
                 Bilgi güvenliği ve teknik altyapı süreçlerinin yürütülmesi ile
@@ -238,7 +238,7 @@ export default function AydinlatmaPage() {
               delegasyon ve ekip başvuru formları, geri bildirim formu,{" "}
               <Link href="/anagossip">AnaGossipKutusu</Link> paylaşım alanı,
               e-posta ve iletişim kanalları, etkinlik günü giriş doğrulama
-              ekranı ile forum alanındaki fotoğraf ve video kayıt araçları
+              ekranı ile çalıştay alanındaki fotoğraf ve video kayıt araçları
               vasıtasıyla elektronik veya fiziki ortamda otomatik ya da kısmen
               otomatik yollarla toplanmaktadır.
             </p>
@@ -251,7 +251,7 @@ export default function AydinlatmaPage() {
               <li>
                 <strong>KVKK m. 5/2-(c):</strong> Delege, delegasyon ve ekip
                 başvurularının alınması, katılım/görevlendirme ilişkisinin
-                kurulması ve forum programının yürütülmesiyle doğrudan doğruya
+                kurulması ve çalıştay programının yürütülmesiyle doğrudan doğruya
                 ilgili olması,
               </li>
               <li>

@@ -62,9 +62,9 @@ export default function HakkimizdaPage() {
 
           <section className="section-block">
             <span className="eyebrow">2027 Teması</span>
-            <h2 className="section-heading">Europe</h2>
+            <h2 className="section-heading">Sorgulama</h2>
             <p>
-              Avrupa’yı tarih, kültür, diplomasi, hukuk, ekonomi, siyaset ve uluslararası ilişkiler açısından ele alıyoruz. Prestijli akademik kurumların mirasını taşıyan bir forum olarak, Avrupa’nın zengin entelektüel geleneğini gençlerle buluşturuyoruz.
+              2027 yılında odağımıza sorgulamayı alıyoruz. Tarih, kültür, diplomasi, hukuk, ekonomi, siyaset ve uluslararası ilişkiler alanındaki yerleşik kabulleri yeniden düşünüyor; kanıta dayalı tartışma ve eleştirel bakış açısıyla gençleri ortak bir çalıştay zemininde buluşturuyoruz.
             </p>
           </section>
 

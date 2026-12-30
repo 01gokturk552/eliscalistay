@@ -45,7 +45,7 @@ export default async function ProgramPage() {
             <span className="eyebrow">Program</span>
             <h1>Etkinlik Akışı</h1>
             <p className="page-lead">
-              Günlere ve oturumlara göre güncel forum takvimi. Kesinleşen oturumlar doğrudan burada yayımlanır.
+              Günlere ve oturumlara göre güncel çalıştay takvimi. Kesinleşen oturumlar doğrudan burada yayımlanır.
             </p>
           </header>
 

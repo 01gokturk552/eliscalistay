@@ -344,7 +344,7 @@ export function SiteFooter() {
 
         <div className="footer-cols">
           <div className="footer-col">
-            <span className="footer-col-title">Forum</span>
+            <span className="footer-col-title">Çalıştay</span>
             <Link href="/hakkimizda">Hakkımızda</Link>
             <Link href="/program">Program</Link>
             <Link href="/komisyonlar">Komiteler</Link>
@@ -380,7 +380,7 @@ export function SiteFooter() {
       </div>
 
       <div className="footer-bottom">
-        <span>© 2027 ELİS ÇALIŞTAY · Europe</span>
+        <span>© 2027 ELİS ÇALIŞTAY · Sorgulama</span>
         <span>İstanbul, Türkiye</span>
       </div>
     </footer>

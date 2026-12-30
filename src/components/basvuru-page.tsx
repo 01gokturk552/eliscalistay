@@ -77,7 +77,7 @@ export function BasvuruIndexPage() {
               </div>
               <h3>Delege Başvurusu</h3>
               <p>
-                Forum delegesi olarak akademik komitelerde ve tartışmalarda yer almak için bireysel başvurunuzu tamamlayın.
+                Çalıştay delegesi olarak akademik komitelerde ve tartışmalarda yer almak için bireysel başvurunuzu tamamlayın.
               </p>
               <span className="card-link">{delegateOpen ? "Başvur →" : "Detayları Gör →"}</span>
             </Link>

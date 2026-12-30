@@ -26,7 +26,7 @@ export default function VizyonMisyonPage() {
 
           <section className="section-block">
             <span className="eyebrow">Vizyon</span>
-            <h2 className="section-heading">Prestijli akademik forum olmak.</h2>
+            <h2 className="section-heading">Prestijli akademik çalıştay olmak.</h2>
             <p>
               ELİS Çalıştay olarak vizyonumuz; gençlerin akademik birikimlerini, eleştirel düşünme becerilerini ve entelektüel perspektiflerini geliştirebildikleri, farklı görüşlerin bilimsel ve yapıcı bir zeminde buluştuğu, ulusal ve uluslararası meselelerin çok yönlü değerlendirildiği öncü bir düşünce ve tartışma platformu olmaktır.
             </p>

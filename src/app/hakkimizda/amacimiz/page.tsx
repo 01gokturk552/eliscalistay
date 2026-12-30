@@ -44,7 +44,7 @@ export default function AmacimizPage() {
               <div className="clean-row-meta">
                 <span className="row-index">02</span>
                 <div>
-                  <p className="clean-row-sub">Avrupa ve dünya gündemindeki siyasi, ekonomik, hukuki ve toplumsal gelişmeleri akademik çerçevede ele almayı,</p>
+                  <p className="clean-row-sub">Güncel siyasi, ekonomik, hukuki ve toplumsal gelişmeleri sorgulayıcı ve akademik bir çerçevede ele almayı,</p>
                 </div>
               </div>
             </div>

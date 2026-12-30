@@ -210,7 +210,7 @@ export default function FeedbackPage() {
                     />
                     <StarRatingRow
                       label="Genel Deneyim"
-                      description="Forumun size kattığı toplam deneyim."
+                      description="Çalıştayın size kattığı toplam deneyim."
                       value={overallRating}
                       onChange={setOverallRating}
                     />
